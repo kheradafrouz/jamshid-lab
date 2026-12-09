@@ -8,7 +8,7 @@ from transformers.integrations.tiktoken import convert_tiktoken_to_fast
 # Configuration
 # =========================================
 
-INPUT_DIR = "./tokenizer_files"
+INPUT_DIR = "./original_tokenizer_files"
 OUTPUT_DIR = "./hf_tokenizer"
 
 PKL_PATH = os.path.join(INPUT_DIR, "tokenizer.pkl")

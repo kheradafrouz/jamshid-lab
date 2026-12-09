@@ -1,2 +1,32 @@
-# Ignore all tokenizer files directories
-/tokenizer/**/tokenizer_files/
+# ==========================================
+# Tokenizer files and downloaded artifacts
+# ==========================================
+
+# Ignore every tokenizer_files directory at any depth
+**/tokenizer_files/
+
+# Ignore generated tokenizer directories
+/tokenizer/hf_tokenizer/
+/tokenizer/final_tokenizer/
+/tokenizer/original_tokenizer_files/
+
+# Hugging Face cache
+**/.cache/huggingface/
+
+# Tokenizer-related model and vocabulary files
+*.tiktoken
+*.model
+*.model.v3
+*.bpe
+*.vocab
+vocab.json
+merges.txt
+tokenizer.json
+tokenizer_config.json
+special_tokens_map.json
+added_tokens.json
+chat_template.jinja
+
+# Python generated files
+__pycache__/
+*.py[cod]
