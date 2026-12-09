@@ -1,0 +1,2 @@
+# Ignore all tokenizer files directories
+/tokenizer/**/tokenizer_files/
