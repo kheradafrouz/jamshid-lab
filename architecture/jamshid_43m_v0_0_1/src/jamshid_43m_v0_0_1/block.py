@@ -19,6 +19,7 @@ class TransformerBlock(nn.Module):
         intermediate_size: int,
         norm_eps: float = 1e-6,
         attention_dropout: float = 0.0,
+        bias: bool = False,
     ) -> None:
         super().__init__()
         if hidden_size % num_heads != 0:
@@ -30,11 +31,13 @@ class TransformerBlock(nn.Module):
             hidden_size=hidden_size,
             num_heads=num_heads,
             dropout=attention_dropout,
+            bias=bias,
         )
         self.mlp_norm = RMSNorm(hidden_size, eps=norm_eps)
         self.mlp = SwiGLU(
             hidden_size=hidden_size,
             intermediate_size=intermediate_size,
+            bias=bias,
         )
 
     def forward(

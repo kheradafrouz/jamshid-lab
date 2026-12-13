@@ -1,7 +1,7 @@
-from jamshid_43m_v1.attention import CausalSelfAttention
-from jamshid_43m_v1.block import TransformerBlock
-from jamshid_43m_v1.mlp import SwiGLU
-from jamshid_43m_v1.normalization import RMSNorm
+from jamshid_43m_v0_0_1.attention import CausalSelfAttention
+from jamshid_43m_v0_0_1.block import TransformerBlock
+from jamshid_43m_v0_0_1.mlp import SwiGLU
+from jamshid_43m_v0_0_1.normalization import RMSNorm
 
 def count(module):
     return sum(p.numel() for p in module.parameters())

@@ -14,7 +14,7 @@ def tiny_config():
 
 @pytest.fixture
 def rope_for(tiny_config):
-    from jamshid_43m_v1.rope import RotaryEmbedding
+    from rope import RotaryEmbedding
     return RotaryEmbedding(
         head_dim=tiny_config["head_dim"],
         max_position_embeddings=64,

@@ -1,8 +1,8 @@
 """Dedicated causal invariance checks for the attention and block contracts."""
 import torch
-from jamshid_43m_v1.attention import CausalSelfAttention
-from jamshid_43m_v1.block import TransformerBlock
-from jamshid_43m_v1.rope import RotaryEmbedding
+from jamshid_43m_v0_0_1.attention import CausalSelfAttention
+from jamshid_43m_v0_0_1.block import TransformerBlock
+from jamshid_43m_v0_0_1.rope import RotaryEmbedding
 
 def _check_prefix_invariant(module, x, cos, sin, changed_position):
     x_changed = x.clone()

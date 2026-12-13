@@ -13,6 +13,7 @@ class SwiGLU(nn.Module):
         self,
         hidden_size: int,
         intermediate_size: int,
+        bias: bool = False,
     ) -> None:
         super().__init__()
         if not isinstance(hidden_size, int) or hidden_size <= 0:
@@ -23,10 +24,10 @@ class SwiGLU(nn.Module):
         self.hidden_size = hidden_size
         self.intermediate_size = intermediate_size
         self.gate_up_proj = nn.Linear(
-            hidden_size, 2 * intermediate_size, bias=False
+            hidden_size, 2 * intermediate_size, bias=bias
         )
         self.down_proj = nn.Linear(
-            intermediate_size, hidden_size, bias=False
+            intermediate_size, hidden_size, bias=bias
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

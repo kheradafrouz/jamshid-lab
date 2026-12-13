@@ -102,11 +102,11 @@ optimizer, trainer, and checkpoint manager are not implemented here.
 
 ## Install / test
 
-From the directory containing `jamshid_43m_v1/`:
+From the directory containing `jamshid_43m_v0_0_1/`:
 
 ```bash
 python -m pip install torch pytest
-python -m pytest -q jamshid_43m_v1/tests
+python -m pytest -q jamshid_43m_v0_0_1/tests
 ```
 
 The tests use small dimensions for fast CPU validation, except the explicit

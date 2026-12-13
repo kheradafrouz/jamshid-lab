@@ -1,7 +1,7 @@
 import torch
 from torch import nn
 from torch.nn import functional as F
-from jamshid_43m_v1.mlp import SwiGLU
+from jamshid_43m_v0_0_1.mlp import SwiGLU
 
 def test_shape_and_gradient():
     mlp = SwiGLU(32, 64)

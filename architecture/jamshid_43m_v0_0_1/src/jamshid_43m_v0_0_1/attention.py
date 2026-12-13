@@ -16,6 +16,7 @@ class CausalSelfAttention(nn.Module):
         hidden_size: int,
         num_heads: int,
         dropout: float = 0.0,
+        bias: bool = False,
     ) -> None:
         super().__init__()
         if not isinstance(hidden_size, int) or hidden_size <= 0:
@@ -36,8 +37,8 @@ class CausalSelfAttention(nn.Module):
             raise ValueError("head_dim must be even for Split-Half RoPE")
         self.dropout = float(dropout)
 
-        self.qkv_proj = nn.Linear(hidden_size, 3 * hidden_size, bias=False)
-        self.o_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.qkv_proj = nn.Linear(hidden_size, 3 * hidden_size, bias=bias)
+        self.o_proj = nn.Linear(hidden_size, hidden_size, bias=bias)
 
     def forward(
         self,

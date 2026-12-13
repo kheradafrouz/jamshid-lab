@@ -1,6 +1,6 @@
 import pytest
 import torch
-from jamshid_43m_v1.rope import RotaryEmbedding, apply_rotary_emb, rotate_half
+from jamshid_43m_v0_0_1.rope import RotaryEmbedding, apply_rotary_emb, rotate_half
 
 def test_shapes_and_position_zero():
     rope = RotaryEmbedding(8, max_position_embeddings=16)

@@ -1,6 +1,6 @@
 import pytest
 import torch
-from jamshid_43m_v1.normalization import RMSNorm
+from jamshid_43m_v0_0_1.normalization import RMSNorm
 
 def test_shape_and_zero_vector():
     norm = RMSNorm(8)

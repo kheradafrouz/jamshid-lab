@@ -1,0 +1,3 @@
+/.pytest_cache
+/.benchmarks
+**/jamshid_43m_v0_0_1.egg-info

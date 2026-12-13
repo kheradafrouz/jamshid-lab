@@ -1,6 +1,6 @@
 import torch
-from jamshid_43m_v1.block import TransformerBlock
-from jamshid_43m_v1.rope import RotaryEmbedding
+from jamshid_43m_v0_0_1.block import TransformerBlock
+from jamshid_43m_v0_0_1.rope import RotaryEmbedding
 
 def test_all_block_parameters_receive_finite_gradients():
     block = TransformerBlock(32, 4, 64)

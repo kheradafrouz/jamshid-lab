@@ -1,7 +1,7 @@
 import pytest
 import torch
-from jamshid_43m_v1.attention import CausalSelfAttention
-from jamshid_43m_v1.rope import RotaryEmbedding
+from jamshid_43m_v0_0_1.attention import CausalSelfAttention
+from jamshid_43m_v0_0_1.rope import RotaryEmbedding
 
 def test_shapes_and_projection_dimensions():
     attn = CausalSelfAttention(32, 4)
