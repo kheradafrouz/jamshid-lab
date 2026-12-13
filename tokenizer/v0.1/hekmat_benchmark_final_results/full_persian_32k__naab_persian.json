@@ -1,0 +1,182 @@
+{
+  "tokenizer": "full_persian_32k",
+  "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k",
+  "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k\\hekmat.htok",
+  "model_format": "hekmat_native_htok",
+  "loader": "HekmatTokenizer.from_file",
+  "dataset": "naab_persian",
+  "documents": 10000,
+  "parquet_files": 1,
+  "documents_per_file": {
+    "part-000000.parquet": 10000
+  },
+  "bytes_per_file": {
+    "part-000000.parquet": 548304
+  },
+  "vocab_size": 32000,
+  "normalization_flags": 463,
+  "pretokenizer": "persian",
+  "zwnj_lexicon_present": true,
+  "tokens": 89888,
+  "words": 63214,
+  "characters_including_whitespace": 310911,
+  "non_whitespace_characters": 234701,
+  "utf8_bytes": 548304,
+  "tokens_per_word": 1.4219634891005157,
+  "tokens_per_nonspace_character": 0.3829894205819319,
+  "bytes_per_token": 6.099857600569598,
+  "tokens_per_kb": 167.87277130934663,
+  "unknown_token_status": "measured",
+  "unknown_token_id": 31999,
+  "unknown_token_count": 0,
+  "unknown_token_rate": 0.0,
+  "unique_token_ids_used": 5141,
+  "vocabulary_utilization": 0.16065625,
+  "average_tokens_per_sentence": 4.150461615237462,
+  "sentence_count": 12023,
+  "sentences_with_offset_alignment": 12023,
+  "words_with_offset_alignment": 63214,
+  "fragmented_word_count": 21210,
+  "fragmented_word_rate": 0.3355269402347581,
+  "average_pieces_per_aligned_word": 1.3469010029423862,
+  "raw_roundtrip_exact_documents": 8910,
+  "raw_roundtrip_exact_rate": 0.891,
+  "normalized_roundtrip_exact_documents": 10000,
+  "normalized_roundtrip_exact_rate": 1.0,
+  "roundtrip_documents_checked": 10000,
+  "raw_roundtrip_mismatch_examples": [
+    {
+      "input_preview": "' پس زودتر ردیفش کن دیگه ، خوب ؟ '",
+      "decoded_preview": "' پس زود\\u200cتر ردیفش کن دیگه ، خوب ؟ '"
+    },
+    {
+      "input_preview": "' من یکی از هوادارای پروپاقرص شما هستم '",
+      "decoded_preview": "' من یکی\\u200cاز هوادارای پروپاقرص شما هستم '"
+    },
+    {
+      "input_preview": "' فکر کردم اون ها می\\u200cخوان '",
+      "decoded_preview": "' فکر کردم اون\\u200cها می\\u200cخوان '"
+    },
+    {
+      "input_preview": "' خوبه ، واسه اینکه باید بگم ، عاشقش شدم '",
+      "decoded_preview": "' خوبه ، واسه این\\u200cکه باید بگم ، عاشقش شدم '"
+    },
+    {
+      "input_preview": "' ولی زیاد از اینکه داستان توی بدبختیه خوشم نیومد '",
+      "decoded_preview": "' ولی زیاد از این\\u200cکه داستان توی بدبختیه خوشم نیومد '"
+    },
+    {
+      "input_preview": "' آنتون راجع به این قضیه میدونه ؟ خوب ، اون هنوز توی راهه '",
+      "decoded_preview": "' آنتون راجع\\u200cبه این قضیه میدونه ؟ خوب ، اون هنوز توی راهه '"
+    },
+    {
+      "input_preview": "' تو تو یکی از اون دخترهایی که '",
+      "decoded_preview": "' تو تو یکی\\u200cاز اون دختر\\u200cهایی که '"
+    },
+    {
+      "input_preview": "' خیل خوشحالم که تو اینجایی '",
+      "decoded_preview": "' خیل خوشحالم که تو این\\u200cجایی '"
+    },
+    {
+      "input_preview": "' و یه بار از این که سردسته باشی لذت ببری ؟ '",
+      "decoded_preview": "' و یه بار از این\\u200cکه سردسته باشی لذت ببری ؟ '"
+    },
+    {
+      "input_preview": "' که داشتم این نقشه گنج ها رو میفروختم '",
+      "decoded_preview": "' که داشتم این نقشه گنج\\u200cها رو می\\u200cفروختم '"
+    }
+  ],
+  "normalized_roundtrip_mismatch_examples": [],
+  "encode_seconds": 0.030184999968696502,
+  "offset_encoding_seconds": 0.0690758999726313,
+  "decode_seconds": 0.009872500045275956,
+  "offset_id_mismatch_documents": 0,
+  "encode_bytes_per_second": 18164783.851867527,
+  "encode_MB_per_second": 18.164783851867526,
+  "encode_tokens_per_second": 2977902.935008076,
+  "decode_tokens_per_second": 9104887.271488227,
+  "decode_input_bytes_per_second": 55538515.825316854,
+  "top_20_token_ids": [
+    {
+      "token_id": 32,
+      "count": 10000
+    },
+    {
+      "token_id": 531,
+      "count": 3798
+    },
+    {
+      "token_id": 347,
+      "count": 1923
+    },
+    {
+      "token_id": 2040,
+      "count": 1890
+    },
+    {
+      "token_id": 547,
+      "count": 1668
+    },
+    {
+      "token_id": 563,
+      "count": 1393
+    },
+    {
+      "token_id": 283,
+      "count": 1198
+    },
+    {
+      "token_id": 2513,
+      "count": 1028
+    },
+    {
+      "token_id": 455,
+      "count": 1025
+    },
+    {
+      "token_id": 500,
+      "count": 1017
+    },
+    {
+      "token_id": 356,
+      "count": 853
+    },
+    {
+      "token_id": 264,
+      "count": 848
+    },
+    {
+      "token_id": 306,
+      "count": 837
+    },
+    {
+      "token_id": 327,
+      "count": 821
+    },
+    {
+      "token_id": 3334,
+      "count": 637
+    },
+    {
+      "token_id": 377,
+      "count": 583
+    },
+    {
+      "token_id": 280,
+      "count": 566
+    },
+    {
+      "token_id": 262,
+      "count": 473
+    },
+    {
+      "token_id": 318,
+      "count": 455
+    },
+    {
+      "token_id": 972,
+      "count": 450
+    }
+  ],
+  "parquet_batch_size": 16000
+}

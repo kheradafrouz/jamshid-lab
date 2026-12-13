@@ -1,0 +1,141 @@
+{
+  "tokenizer": "gpt2_32k",
+  "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k",
+  "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k\\hekmat.htok",
+  "model_format": "hekmat_native_htok",
+  "loader": "HekmatTokenizer.from_file",
+  "dataset": "culturax_persian",
+  "documents": 10000,
+  "parquet_files": 1,
+  "documents_per_file": {
+    "part-000000.parquet": 10000
+  },
+  "bytes_per_file": {
+    "part-000000.parquet": 51362371
+  },
+  "vocab_size": 32000,
+  "normalization_flags": 0,
+  "pretokenizer": "gpt2",
+  "zwnj_lexicon_present": false,
+  "tokens": 7461675,
+  "words": 5771646,
+  "characters_including_whitespace": 28971255,
+  "non_whitespace_characters": 23360472,
+  "utf8_bytes": 51362371,
+  "tokens_per_word": 1.2928157756037013,
+  "tokens_per_nonspace_character": 0.3194145649111884,
+  "bytes_per_token": 6.883490771174032,
+  "tokens_per_kb": 148.7617306451838,
+  "unknown_token_status": "measured",
+  "unknown_token_id": 31999,
+  "unknown_token_count": 0,
+  "unknown_token_rate": 0.0,
+  "unique_token_ids_used": 26915,
+  "vocabulary_utilization": 0.84109375,
+  "average_tokens_per_sentence": 15.736563687190882,
+  "sentence_count": 279020,
+  "sentences_with_offset_alignment": 279020,
+  "words_with_offset_alignment": 5771646,
+  "fragmented_word_count": 2149555,
+  "fragmented_word_rate": 0.3724336177236095,
+  "average_pieces_per_aligned_word": 1.4195789208139238,
+  "raw_roundtrip_exact_documents": 10000,
+  "raw_roundtrip_exact_rate": 1.0,
+  "normalized_roundtrip_exact_documents": 10000,
+  "normalized_roundtrip_exact_rate": 1.0,
+  "roundtrip_documents_checked": 10000,
+  "raw_roundtrip_mismatch_examples": [],
+  "normalized_roundtrip_mismatch_examples": [],
+  "encode_seconds": 0.8275166000103127,
+  "offset_encoding_seconds": 2.853137800015247,
+  "decode_seconds": 0.18690979997427348,
+  "offset_id_mismatch_documents": 0,
+  "encode_bytes_per_second": 62068085.40077614,
+  "encode_MB_per_second": 62.06808540077615,
+  "encode_tokens_per_second": 9016949.02544192,
+  "decode_tokens_per_second": 39921261.4909814,
+  "decode_input_bytes_per_second": 274797635.0467958,
+  "top_20_token_ids": [
+    {
+      "token_id": 282,
+      "count": 240861
+    },
+    {
+      "token_id": 294,
+      "count": 168988
+    },
+    {
+      "token_id": 46,
+      "count": 167357
+    },
+    {
+      "token_id": 292,
+      "count": 166049
+    },
+    {
+      "token_id": 10,
+      "count": 159559
+    },
+    {
+      "token_id": 307,
+      "count": 142330
+    },
+    {
+      "token_id": 312,
+      "count": 127324
+    },
+    {
+      "token_id": 320,
+      "count": 123143
+    },
+    {
+      "token_id": 321,
+      "count": 96578
+    },
+    {
+      "token_id": 346,
+      "count": 89741
+    },
+    {
+      "token_id": 367,
+      "count": 76155
+    },
+    {
+      "token_id": 359,
+      "count": 75784
+    },
+    {
+      "token_id": 336,
+      "count": 71217
+    },
+    {
+      "token_id": 374,
+      "count": 69255
+    },
+    {
+      "token_id": 58,
+      "count": 44437
+    },
+    {
+      "token_id": 422,
+      "count": 42549
+    },
+    {
+      "token_id": 434,
+      "count": 41419
+    },
+    {
+      "token_id": 379,
+      "count": 38217
+    },
+    {
+      "token_id": 414,
+      "count": 29434
+    },
+    {
+      "token_id": 425,
+      "count": 25238
+    }
+  ],
+  "parquet_batch_size": 16000
+}

@@ -1,0 +1,141 @@
+{
+  "tokenizer": "persian_32k",
+  "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+  "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+  "model_format": "hekmat_native_htok",
+  "loader": "HekmatTokenizer.from_file",
+  "dataset": "naab_persian",
+  "documents": 10000,
+  "parquet_files": 1,
+  "documents_per_file": {
+    "part-000000.parquet": 10000
+  },
+  "bytes_per_file": {
+    "part-000000.parquet": 548304
+  },
+  "vocab_size": 32000,
+  "normalization_flags": 207,
+  "pretokenizer": "persian",
+  "zwnj_lexicon_present": false,
+  "tokens": 90523,
+  "words": 63214,
+  "characters_including_whitespace": 310911,
+  "non_whitespace_characters": 234701,
+  "utf8_bytes": 548304,
+  "tokens_per_word": 1.4320087322428576,
+  "tokens_per_nonspace_character": 0.38569499064767515,
+  "bytes_per_token": 6.057068369364692,
+  "tokens_per_kb": 169.05868277451924,
+  "unknown_token_status": "measured",
+  "unknown_token_id": 31999,
+  "unknown_token_count": 0,
+  "unknown_token_rate": 0.0,
+  "unique_token_ids_used": 4997,
+  "vocabulary_utilization": 0.15615625,
+  "average_tokens_per_sentence": 4.185145138484571,
+  "sentence_count": 12023,
+  "sentences_with_offset_alignment": 12023,
+  "words_with_offset_alignment": 63214,
+  "fragmented_word_count": 21445,
+  "fragmented_word_rate": 0.33924447116145157,
+  "average_pieces_per_aligned_word": 1.3503179675388364,
+  "raw_roundtrip_exact_documents": 10000,
+  "raw_roundtrip_exact_rate": 1.0,
+  "normalized_roundtrip_exact_documents": 10000,
+  "normalized_roundtrip_exact_rate": 1.0,
+  "roundtrip_documents_checked": 10000,
+  "raw_roundtrip_mismatch_examples": [],
+  "normalized_roundtrip_mismatch_examples": [],
+  "encode_seconds": 0.0214318000134881,
+  "offset_encoding_seconds": 0.055135499968855584,
+  "decode_seconds": 0.0092488999816851,
+  "offset_id_mismatch_documents": 0,
+  "encode_bytes_per_second": 25583665.378312834,
+  "encode_MB_per_second": 25.583665378312833,
+  "encode_tokens_per_second": 4223770.282618789,
+  "decode_tokens_per_second": 9787434.200743428,
+  "decode_input_bytes_per_second": 59283158.11456121,
+  "top_20_token_ids": [
+    {
+      "token_id": 32,
+      "count": 10000
+    },
+    {
+      "token_id": 533,
+      "count": 3798
+    },
+    {
+      "token_id": 343,
+      "count": 2017
+    },
+    {
+      "token_id": 2021,
+      "count": 1890
+    },
+    {
+      "token_id": 553,
+      "count": 1668
+    },
+    {
+      "token_id": 443,
+      "count": 1402
+    },
+    {
+      "token_id": 282,
+      "count": 1170
+    },
+    {
+      "token_id": 2500,
+      "count": 1028
+    },
+    {
+      "token_id": 482,
+      "count": 1015
+    },
+    {
+      "token_id": 459,
+      "count": 1014
+    },
+    {
+      "token_id": 307,
+      "count": 930
+    },
+    {
+      "token_id": 353,
+      "count": 908
+    },
+    {
+      "token_id": 321,
+      "count": 892
+    },
+    {
+      "token_id": 269,
+      "count": 808
+    },
+    {
+      "token_id": 3188,
+      "count": 637
+    },
+    {
+      "token_id": 399,
+      "count": 608
+    },
+    {
+      "token_id": 374,
+      "count": 579
+    },
+    {
+      "token_id": 283,
+      "count": 550
+    },
+    {
+      "token_id": 314,
+      "count": 455
+    },
+    {
+      "token_id": 1508,
+      "count": 431
+    }
+  ],
+  "parquet_batch_size": 16000
+}

@@ -1,0 +1,3339 @@
+{
+  "results": [
+    {
+      "tokenizer": "full_persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 35289095
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 8687751,
+      "words": 5860772,
+      "characters_including_whitespace": 35168378,
+      "non_whitespace_characters": 29340802,
+      "utf8_bytes": 35289095,
+      "tokens_per_word": 1.4823560786872445,
+      "tokens_per_nonspace_character": 0.296097938972493,
+      "bytes_per_token": 4.061936742892378,
+      "tokens_per_kb": 252.09649111148926,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 14728,
+      "vocabulary_utilization": 0.46025,
+      "average_tokens_per_sentence": 23.56887759258354,
+      "sentence_count": 368262,
+      "sentences_with_offset_alignment": 368262,
+      "words_with_offset_alignment": 5860772,
+      "fragmented_word_count": 2844068,
+      "fragmented_word_rate": 0.48527190615843785,
+      "average_pieces_per_aligned_word": 1.7087480966671285,
+      "raw_roundtrip_exact_documents": 9986,
+      "raw_roundtrip_exact_rate": 0.9986,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'Brazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays! – تل2پلاس\\nBrazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays!\\nارسال شده در تاریخ 11/10/2021 11/10/2021 توسط tele2plus\\nCupid '",
+          "decoded_preview": "'Brazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays! – تل2پلاس\\nBrazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays!\\nارسال\\u200cشده در تاریخ 11/10/2021 11/10/2021 توسط tele2plus\\nCupid '"
+        },
+        {
+          "input_preview": "'Equipment For Stone Crushing Plant Southeast Asia. China cone crusher manufacturer jaw crusher impact . we have become one of the most important manufacturers and exporters of stone crushers and sand making equipment in china southeast asia'",
+          "decoded_preview": "'Equipment For Stone Crushing Plant Southeast Asia. China cone crusher manufacturer jaw crusher impact . we have become one of the most important manufacturers and exporters of stone crushers and sand making equipment in china southeast asia'"
+        },
+        {
+          "input_preview": "'In His Own Words: Nice guy meets abusive borderline personality disordered woman, Part I – High wycombe dating\\nDating a Woman with Borderline Personality Disorder…?\\nWe should divorce instead. The bad news is that there is no cure for a woma'",
+          "decoded_preview": "'In His Own Words: Nice guy meets abusive borderline personality disordered woman, Part I – High wycombe dating\\nDating a Woman with Borderline Personality Disorder…?\\nWe should divorce instead. The bad news is that there is no cure for a woma'"
+        },
+        {
+          "input_preview": "'Lollies Place | For the poppings. For the sake of Allah. | Page 2\\nMarch 29, 2014 · 5:50 pm\\nAt Tin 95: 4-6\\nAs you have read, in the previous three ayahs, Allah made an oath. When Allah gives an Oath, He is going to give a response (jawab) as'",
+          "decoded_preview": "'Lollies Place | For the poppings. For the sake of Allah. | Page 2\\nMarch 29, 2014 · 5:50 pm\\nAt Tin 95: 4-6\\nAs you have read, in the previous three ayahs, Allah made an oath. When Allah gives an Oath, He is going to give a response (jawab) as'"
+        },
+        {
+          "input_preview": "'Alaska - UK (3) - Amnesia (CD, Album)\\nLabel: Complex Dreams - UK3003 • Format: 2x, CD Album, Unofficial Release • Country: Japan • Genre: Rock • Style: Prog Rock\\nMatti Heinivaho - Sonny Boy / Anna, Tuula Ja Hanna (Vinyl), Du Sagst - Go! (2)'",
+          "decoded_preview": "'Alaska - UK (3) - Amnesia (CD, Album)\\nLabel: Complex Dreams - UK3003 • Format: 2x, CD Album, Unofficial Release • Country: Japan • Genre: Rock • Style: Prog Rock\\nMatti Heinivaho - Sonny Boy / Anna, Tuula Ja Hanna (Vinyl), Du Sagst - Go! (2)'"
+        },
+        {
+          "input_preview": "'العربية 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokmål Polski Русский Português Español Svenska Türkçe Tiếng Việt\\nEnglish\\nالعربية 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokm'",
+          "decoded_preview": "'العربیة 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokmål Polski Русский Português Español Svenska Türkçe Tiếng Việt\\nEnglish\\nالعربیة 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokm'"
+        },
+        {
+          "input_preview": "'The Internationalisation Of Legal Education 2016\\nBut Trey Songz, necessary The Internationalisation of Legal Education Teaching problems from his important product: follow-up, Pain, & Pleasure, did the processing radiation to skip. El Paso,'",
+          "decoded_preview": "'The Internationalisation Of Legal Education 2016\\nBut Trey Songz, necessary The Internationalisation of Legal Education Teaching problems from his important product: follow-up, Pain, & Pleasure, did the processing radiation to skip. El Paso,'"
+        },
+        {
+          "input_preview": "'Variations of the environment and the form in which the robot can exist have been embodied in several unique stiles.\\n\\n\\u200bWe all set goals for ourselves. We all have dreams we’d like to fulfill. On the other hand, we also know and expect that '",
+          "decoded_preview": "'Variations of the environment and the form in which the robot can exist have been embodied in several unique stiles.\\n\\n\\u200bWe all set goals for ourselves. We all have dreams we’d like to fulfill. On the other hand, we also know and expect that '"
+        },
+        {
+          "input_preview": "'Hades, according to various Christian denominations, is \"the place or state of departed spirits\",[1] borrowing the name of Hades, the Greek god of the underworld. It is often associated with the Jewish concept of Sheol.\\nContents\\n1 In the Bi'",
+          "decoded_preview": "'Hades, according to various Christian denominations, is \"the place or state of departed spirits\",[1] borrowing the name of Hades, the Greek god of the underworld. It is often associated with the Jewish concept of Sheol.\\nContents\\n1 In the Bi'"
+        },
+        {
+          "input_preview": "'christian dating service free – Dating apps for sextet high school\\nfilipinadating123\\nChristianFilipina focuses on matching non-Filipino men with Filipina women like many other dating websites in the Asian dating niche, but what makes them s'",
+          "decoded_preview": "'christian dating service free – Dating apps for sextet high school\\nfilipinadating123\\nChristianFilipina focuses on matching non-Filipino men with Filipina women like many other dating websites in the Asian dating niche, but what makes them s'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.9114343000283043,
+      "offset_encoding_seconds": 3.2876007000322716,
+      "decode_seconds": 0.22015079995162523,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 38718199.43456606,
+      "encode_MB_per_second": 38.71819943456606,
+      "encode_tokens_per_second": 9531955.292586865,
+      "decode_tokens_per_second": 39462727.375548944,
+      "decode_input_bytes_per_second": 160295102.30148715,
+      "top_20_token_ids": [
+        {
+          "token_id": 46,
+          "count": 284043
+        },
+        {
+          "token_id": 44,
+          "count": 278136
+        },
+        {
+          "token_id": 315,
+          "count": 249449
+        },
+        {
+          "token_id": 379,
+          "count": 158499
+        },
+        {
+          "token_id": 381,
+          "count": 156253
+        },
+        {
+          "token_id": 10,
+          "count": 153511
+        },
+        {
+          "token_id": 378,
+          "count": 138701
+        },
+        {
+          "token_id": 289,
+          "count": 118690
+        },
+        {
+          "token_id": 376,
+          "count": 93451
+        },
+        {
+          "token_id": 476,
+          "count": 67372
+        },
+        {
+          "token_id": 45,
+          "count": 64441
+        },
+        {
+          "token_id": 474,
+          "count": 60432
+        },
+        {
+          "token_id": 546,
+          "count": 53445
+        },
+        {
+          "token_id": 469,
+          "count": 49065
+        },
+        {
+          "token_id": 538,
+          "count": 43827
+        },
+        {
+          "token_id": 491,
+          "count": 42952
+        },
+        {
+          "token_id": 447,
+          "count": 37419
+        },
+        {
+          "token_id": 115,
+          "count": 35531
+        },
+        {
+          "token_id": 581,
+          "count": 35211
+        },
+        {
+          "token_id": 638,
+          "count": 34416
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_48k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 35289095
+      },
+      "vocab_size": 48000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 8268083,
+      "words": 5860772,
+      "characters_including_whitespace": 35168378,
+      "non_whitespace_characters": 29340802,
+      "utf8_bytes": 35289095,
+      "tokens_per_word": 1.4107498124820417,
+      "tokens_per_nonspace_character": 0.281794717131454,
+      "bytes_per_token": 4.268110878906271,
+      "tokens_per_kb": 239.91879054988516,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 47999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 22591,
+      "vocabulary_utilization": 0.4706458333333333,
+      "average_tokens_per_sentence": 22.448816331850693,
+      "sentence_count": 368262,
+      "sentences_with_offset_alignment": 368262,
+      "words_with_offset_alignment": 5860772,
+      "fragmented_word_count": 2701719,
+      "fragmented_word_rate": 0.4609834677069847,
+      "average_pieces_per_aligned_word": 1.65184671916942,
+      "raw_roundtrip_exact_documents": 9986,
+      "raw_roundtrip_exact_rate": 0.9986,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'Brazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays! – تل2پلاس\\nBrazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays!\\nارسال شده در تاریخ 11/10/2021 11/10/2021 توسط tele2plus\\nCupid '",
+          "decoded_preview": "'Brazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays! – تل2پلاس\\nBrazilcupid com Is A Total Fraud? View This Brazilcupid Review & Discover Nowadays!\\nارسال\\u200cشده در تاریخ 11/10/2021 11/10/2021 توسط tele2plus\\nCupid '"
+        },
+        {
+          "input_preview": "'Equipment For Stone Crushing Plant Southeast Asia. China cone crusher manufacturer jaw crusher impact . we have become one of the most important manufacturers and exporters of stone crushers and sand making equipment in china southeast asia'",
+          "decoded_preview": "'Equipment For Stone Crushing Plant Southeast Asia. China cone crusher manufacturer jaw crusher impact . we have become one of the most important manufacturers and exporters of stone crushers and sand making equipment in china southeast asia'"
+        },
+        {
+          "input_preview": "'In His Own Words: Nice guy meets abusive borderline personality disordered woman, Part I – High wycombe dating\\nDating a Woman with Borderline Personality Disorder…?\\nWe should divorce instead. The bad news is that there is no cure for a woma'",
+          "decoded_preview": "'In His Own Words: Nice guy meets abusive borderline personality disordered woman, Part I – High wycombe dating\\nDating a Woman with Borderline Personality Disorder…?\\nWe should divorce instead. The bad news is that there is no cure for a woma'"
+        },
+        {
+          "input_preview": "'Lollies Place | For the poppings. For the sake of Allah. | Page 2\\nMarch 29, 2014 · 5:50 pm\\nAt Tin 95: 4-6\\nAs you have read, in the previous three ayahs, Allah made an oath. When Allah gives an Oath, He is going to give a response (jawab) as'",
+          "decoded_preview": "'Lollies Place | For the poppings. For the sake of Allah. | Page 2\\nMarch 29, 2014 · 5:50 pm\\nAt Tin 95: 4-6\\nAs you have read, in the previous three ayahs, Allah made an oath. When Allah gives an Oath, He is going to give a response (jawab) as'"
+        },
+        {
+          "input_preview": "'Alaska - UK (3) - Amnesia (CD, Album)\\nLabel: Complex Dreams - UK3003 • Format: 2x, CD Album, Unofficial Release • Country: Japan • Genre: Rock • Style: Prog Rock\\nMatti Heinivaho - Sonny Boy / Anna, Tuula Ja Hanna (Vinyl), Du Sagst - Go! (2)'",
+          "decoded_preview": "'Alaska - UK (3) - Amnesia (CD, Album)\\nLabel: Complex Dreams - UK3003 • Format: 2x, CD Album, Unofficial Release • Country: Japan • Genre: Rock • Style: Prog Rock\\nMatti Heinivaho - Sonny Boy / Anna, Tuula Ja Hanna (Vinyl), Du Sagst - Go! (2)'"
+        },
+        {
+          "input_preview": "'العربية 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokmål Polski Русский Português Español Svenska Türkçe Tiếng Việt\\nEnglish\\nالعربية 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokm'",
+          "decoded_preview": "'العربیة 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokmål Polski Русский Português Español Svenska Türkçe Tiếng Việt\\nEnglish\\nالعربیة 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokm'"
+        },
+        {
+          "input_preview": "'The Internationalisation Of Legal Education 2016\\nBut Trey Songz, necessary The Internationalisation of Legal Education Teaching problems from his important product: follow-up, Pain, & Pleasure, did the processing radiation to skip. El Paso,'",
+          "decoded_preview": "'The Internationalisation Of Legal Education 2016\\nBut Trey Songz, necessary The Internationalisation of Legal Education Teaching problems from his important product: follow-up, Pain, & Pleasure, did the processing radiation to skip. El Paso,'"
+        },
+        {
+          "input_preview": "'Variations of the environment and the form in which the robot can exist have been embodied in several unique stiles.\\n\\n\\u200bWe all set goals for ourselves. We all have dreams we’d like to fulfill. On the other hand, we also know and expect that '",
+          "decoded_preview": "'Variations of the environment and the form in which the robot can exist have been embodied in several unique stiles.\\n\\n\\u200bWe all set goals for ourselves. We all have dreams we’d like to fulfill. On the other hand, we also know and expect that '"
+        },
+        {
+          "input_preview": "'Hades, according to various Christian denominations, is \"the place or state of departed spirits\",[1] borrowing the name of Hades, the Greek god of the underworld. It is often associated with the Jewish concept of Sheol.\\nContents\\n1 In the Bi'",
+          "decoded_preview": "'Hades, according to various Christian denominations, is \"the place or state of departed spirits\",[1] borrowing the name of Hades, the Greek god of the underworld. It is often associated with the Jewish concept of Sheol.\\nContents\\n1 In the Bi'"
+        },
+        {
+          "input_preview": "'christian dating service free – Dating apps for sextet high school\\nfilipinadating123\\nChristianFilipina focuses on matching non-Filipino men with Filipina women like many other dating websites in the Asian dating niche, but what makes them s'",
+          "decoded_preview": "'christian dating service free – Dating apps for sextet high school\\nfilipinadating123\\nChristianFilipina focuses on matching non-Filipino men with Filipina women like many other dating websites in the Asian dating niche, but what makes them s'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.88796190001176,
+      "offset_encoding_seconds": 3.2598016999745596,
+      "decode_seconds": 0.21784550004576886,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 39741676.979082815,
+      "encode_MB_per_second": 39.74167697908282,
+      "encode_tokens_per_second": 9311303.784419691,
+      "decode_tokens_per_second": 37953884.74062073,
+      "decode_input_bytes_per_second": 161991388.35819808,
+      "top_20_token_ids": [
+        {
+          "token_id": 46,
+          "count": 283646
+        },
+        {
+          "token_id": 44,
+          "count": 277805
+        },
+        {
+          "token_id": 315,
+          "count": 249168
+        },
+        {
+          "token_id": 379,
+          "count": 158402
+        },
+        {
+          "token_id": 381,
+          "count": 155657
+        },
+        {
+          "token_id": 10,
+          "count": 153511
+        },
+        {
+          "token_id": 378,
+          "count": 138701
+        },
+        {
+          "token_id": 289,
+          "count": 118105
+        },
+        {
+          "token_id": 376,
+          "count": 92761
+        },
+        {
+          "token_id": 476,
+          "count": 67342
+        },
+        {
+          "token_id": 45,
+          "count": 64301
+        },
+        {
+          "token_id": 474,
+          "count": 60175
+        },
+        {
+          "token_id": 546,
+          "count": 53445
+        },
+        {
+          "token_id": 469,
+          "count": 49065
+        },
+        {
+          "token_id": 538,
+          "count": 43771
+        },
+        {
+          "token_id": 491,
+          "count": 42807
+        },
+        {
+          "token_id": 447,
+          "count": 36884
+        },
+        {
+          "token_id": 581,
+          "count": 35153
+        },
+        {
+          "token_id": 638,
+          "count": 34362
+        },
+        {
+          "token_id": 58,
+          "count": 32250
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "gpt2_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 35289095
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 0,
+      "pretokenizer": "gpt2",
+      "zwnj_lexicon_present": false,
+      "tokens": 8630158,
+      "words": 5860772,
+      "characters_including_whitespace": 35168378,
+      "non_whitespace_characters": 29340802,
+      "utf8_bytes": 35289095,
+      "tokens_per_word": 1.4725292162875472,
+      "tokens_per_nonspace_character": 0.2941350410258043,
+      "bytes_per_token": 4.089043908581975,
+      "tokens_per_kb": 250.42528837874704,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 15518,
+      "vocabulary_utilization": 0.4849375,
+      "average_tokens_per_sentence": 23.41606790817407,
+      "sentence_count": 368262,
+      "sentences_with_offset_alignment": 368262,
+      "words_with_offset_alignment": 5860772,
+      "fragmented_word_count": 2825362,
+      "fragmented_word_rate": 0.48208017646821955,
+      "average_pieces_per_aligned_word": 1.7010030419200748,
+      "raw_roundtrip_exact_documents": 10000,
+      "raw_roundtrip_exact_rate": 1.0,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.8477976000667695,
+      "offset_encoding_seconds": 2.9810149000113597,
+      "decode_seconds": 0.20934650000253896,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 41624433.70589957,
+      "encode_MB_per_second": 41.62443370589957,
+      "encode_tokens_per_second": 10179502.74843939,
+      "decode_tokens_per_second": 41224276.49803237,
+      "decode_input_bytes_per_second": 168567876.69997832,
+      "top_20_token_ids": [
+        {
+          "token_id": 46,
+          "count": 283983
+        },
+        {
+          "token_id": 44,
+          "count": 277975
+        },
+        {
+          "token_id": 315,
+          "count": 249449
+        },
+        {
+          "token_id": 377,
+          "count": 158499
+        },
+        {
+          "token_id": 380,
+          "count": 156253
+        },
+        {
+          "token_id": 10,
+          "count": 153511
+        },
+        {
+          "token_id": 376,
+          "count": 138701
+        },
+        {
+          "token_id": 288,
+          "count": 118690
+        },
+        {
+          "token_id": 375,
+          "count": 93281
+        },
+        {
+          "token_id": 475,
+          "count": 67342
+        },
+        {
+          "token_id": 45,
+          "count": 64361
+        },
+        {
+          "token_id": 474,
+          "count": 60432
+        },
+        {
+          "token_id": 549,
+          "count": 53445
+        },
+        {
+          "token_id": 471,
+          "count": 49065
+        },
+        {
+          "token_id": 538,
+          "count": 43827
+        },
+        {
+          "token_id": 490,
+          "count": 42952
+        },
+        {
+          "token_id": 447,
+          "count": 37328
+        },
+        {
+          "token_id": 588,
+          "count": 35211
+        },
+        {
+          "token_id": 633,
+          "count": 34416
+        },
+        {
+          "token_id": 115,
+          "count": 34168
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 35289095
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 207,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": false,
+      "tokens": 8654759,
+      "words": 5860772,
+      "characters_including_whitespace": 35168378,
+      "non_whitespace_characters": 29340802,
+      "utf8_bytes": 35289095,
+      "tokens_per_word": 1.476726786164007,
+      "tokens_per_nonspace_character": 0.2949734979977712,
+      "bytes_per_token": 4.0774208733021915,
+      "tokens_per_kb": 251.13914698010817,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 15173,
+      "vocabulary_utilization": 0.47415625,
+      "average_tokens_per_sentence": 23.48079084999267,
+      "sentence_count": 368262,
+      "sentences_with_offset_alignment": 368262,
+      "words_with_offset_alignment": 5860772,
+      "fragmented_word_count": 2833022,
+      "fragmented_word_rate": 0.48338717151938343,
+      "average_pieces_per_aligned_word": 1.7043017541033842,
+      "raw_roundtrip_exact_documents": 9987,
+      "raw_roundtrip_exact_rate": 0.9987,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'Equipment For Stone Crushing Plant Southeast Asia. China cone crusher manufacturer jaw crusher impact . we have become one of the most important manufacturers and exporters of stone crushers and sand making equipment in china southeast asia'",
+          "decoded_preview": "'Equipment For Stone Crushing Plant Southeast Asia. China cone crusher manufacturer jaw crusher impact . we have become one of the most important manufacturers and exporters of stone crushers and sand making equipment in china southeast asia'"
+        },
+        {
+          "input_preview": "'In His Own Words: Nice guy meets abusive borderline personality disordered woman, Part I – High wycombe dating\\nDating a Woman with Borderline Personality Disorder…?\\nWe should divorce instead. The bad news is that there is no cure for a woma'",
+          "decoded_preview": "'In His Own Words: Nice guy meets abusive borderline personality disordered woman, Part I – High wycombe dating\\nDating a Woman with Borderline Personality Disorder…?\\nWe should divorce instead. The bad news is that there is no cure for a woma'"
+        },
+        {
+          "input_preview": "'Lollies Place | For the poppings. For the sake of Allah. | Page 2\\nMarch 29, 2014 · 5:50 pm\\nAt Tin 95: 4-6\\nAs you have read, in the previous three ayahs, Allah made an oath. When Allah gives an Oath, He is going to give a response (jawab) as'",
+          "decoded_preview": "'Lollies Place | For the poppings. For the sake of Allah. | Page 2\\nMarch 29, 2014 · 5:50 pm\\nAt Tin 95: 4-6\\nAs you have read, in the previous three ayahs, Allah made an oath. When Allah gives an Oath, He is going to give a response (jawab) as'"
+        },
+        {
+          "input_preview": "'Alaska - UK (3) - Amnesia (CD, Album)\\nLabel: Complex Dreams - UK3003 • Format: 2x, CD Album, Unofficial Release • Country: Japan • Genre: Rock • Style: Prog Rock\\nMatti Heinivaho - Sonny Boy / Anna, Tuula Ja Hanna (Vinyl), Du Sagst - Go! (2)'",
+          "decoded_preview": "'Alaska - UK (3) - Amnesia (CD, Album)\\nLabel: Complex Dreams - UK3003 • Format: 2x, CD Album, Unofficial Release • Country: Japan • Genre: Rock • Style: Prog Rock\\nMatti Heinivaho - Sonny Boy / Anna, Tuula Ja Hanna (Vinyl), Du Sagst - Go! (2)'"
+        },
+        {
+          "input_preview": "'العربية 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokmål Polski Русский Português Español Svenska Türkçe Tiếng Việt\\nEnglish\\nالعربية 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokm'",
+          "decoded_preview": "'العربیة 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokmål Polski Русский Português Español Svenska Türkçe Tiếng Việt\\nEnglish\\nالعربیة 简体中文 English Français Deutsch हिन्दी Bahasa Indonesia Italiano 日本語 Norsk bokm'"
+        },
+        {
+          "input_preview": "'The Internationalisation Of Legal Education 2016\\nBut Trey Songz, necessary The Internationalisation of Legal Education Teaching problems from his important product: follow-up, Pain, & Pleasure, did the processing radiation to skip. El Paso,'",
+          "decoded_preview": "'The Internationalisation Of Legal Education 2016\\nBut Trey Songz, necessary The Internationalisation of Legal Education Teaching problems from his important product: follow-up, Pain, & Pleasure, did the processing radiation to skip. El Paso,'"
+        },
+        {
+          "input_preview": "'Variations of the environment and the form in which the robot can exist have been embodied in several unique stiles.\\n\\n\\u200bWe all set goals for ourselves. We all have dreams we’d like to fulfill. On the other hand, we also know and expect that '",
+          "decoded_preview": "'Variations of the environment and the form in which the robot can exist have been embodied in several unique stiles.\\n\\n\\u200bWe all set goals for ourselves. We all have dreams we’d like to fulfill. On the other hand, we also know and expect that '"
+        },
+        {
+          "input_preview": "'Hades, according to various Christian denominations, is \"the place or state of departed spirits\",[1] borrowing the name of Hades, the Greek god of the underworld. It is often associated with the Jewish concept of Sheol.\\nContents\\n1 In the Bi'",
+          "decoded_preview": "'Hades, according to various Christian denominations, is \"the place or state of departed spirits\",[1] borrowing the name of Hades, the Greek god of the underworld. It is often associated with the Jewish concept of Sheol.\\nContents\\n1 In the Bi'"
+        },
+        {
+          "input_preview": "'christian dating service free – Dating apps for sextet high school\\nfilipinadating123\\nChristianFilipina focuses on matching non-Filipino men with Filipina women like many other dating websites in the Asian dating niche, but what makes them s'",
+          "decoded_preview": "'christian dating service free – Dating apps for sextet high school\\nfilipinadating123\\nChristianFilipina focuses on matching non-Filipino men with Filipina women like many other dating websites in the Asian dating niche, but what makes them s'"
+        },
+        {
+          "input_preview": "'Pennington County, United States Travel Journals & Blogs\\nTop 10 Travel Destinations Pennington County\\nTyree Basin\\nSeptember 26, 2019 in the United States ⋅ ⛅ 19 °C\\nUm halb 11 bin ich endlich wach geworden und war auch halbwegs ausgeschlafen'",
+          "decoded_preview": "'Pennington County, United States Travel Journals & Blogs\\nTop 10 Travel Destinations Pennington County\\nTyree Basin\\nSeptember 26, 2019 in the United States ⋅ ⛅ 19 °C\\nUm halb 11 bin ich endlich wach geworden und war auch halbwegs ausgeschlafen'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.8934531999420869,
+      "offset_encoding_seconds": 3.220775400007369,
+      "decode_seconds": 0.21772389995749108,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 39497418.557891354,
+      "encode_MB_per_second": 39.49741855789136,
+      "encode_tokens_per_second": 9686863.285688601,
+      "decode_tokens_per_second": 39751074.648625046,
+      "decode_input_bytes_per_second": 162081861.50849733,
+      "top_20_token_ids": [
+        {
+          "token_id": 46,
+          "count": 284043
+        },
+        {
+          "token_id": 44,
+          "count": 277975
+        },
+        {
+          "token_id": 315,
+          "count": 249449
+        },
+        {
+          "token_id": 378,
+          "count": 158499
+        },
+        {
+          "token_id": 380,
+          "count": 156253
+        },
+        {
+          "token_id": 10,
+          "count": 153511
+        },
+        {
+          "token_id": 377,
+          "count": 138701
+        },
+        {
+          "token_id": 288,
+          "count": 118690
+        },
+        {
+          "token_id": 375,
+          "count": 93281
+        },
+        {
+          "token_id": 477,
+          "count": 67372
+        },
+        {
+          "token_id": 45,
+          "count": 64441
+        },
+        {
+          "token_id": 476,
+          "count": 60432
+        },
+        {
+          "token_id": 551,
+          "count": 53445
+        },
+        {
+          "token_id": 473,
+          "count": 49065
+        },
+        {
+          "token_id": 539,
+          "count": 43827
+        },
+        {
+          "token_id": 492,
+          "count": 42952
+        },
+        {
+          "token_id": 448,
+          "count": 37363
+        },
+        {
+          "token_id": 587,
+          "count": 35211
+        },
+        {
+          "token_id": 115,
+          "count": 34582
+        },
+        {
+          "token_id": 637,
+          "count": 34416
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 51362371
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 6992035,
+      "words": 5771646,
+      "characters_including_whitespace": 28971255,
+      "non_whitespace_characters": 23360472,
+      "utf8_bytes": 51362371,
+      "tokens_per_word": 1.2114455737583352,
+      "tokens_per_nonspace_character": 0.2993105190682791,
+      "bytes_per_token": 7.345840088043038,
+      "tokens_per_kb": 139.39862394592336,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 27332,
+      "vocabulary_utilization": 0.854125,
+      "average_tokens_per_sentence": 14.806816715647624,
+      "sentence_count": 279020,
+      "sentences_with_offset_alignment": 279020,
+      "words_with_offset_alignment": 5771646,
+      "fragmented_word_count": 2016794,
+      "fragmented_word_rate": 0.3494313407301834,
+      "average_pieces_per_aligned_word": 1.3932938714536547,
+      "raw_roundtrip_exact_documents": 193,
+      "raw_roundtrip_exact_rate": 0.0193,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'ساعت: 16:22 منتشر شده در مورخ: 1398/04/30 شناسه خبر: 1505726\\nمعاون صنایع دستی اداره کل میراث فرهنگی صنایع دستی و گردشگری استان کرمانشاه از فروش ۲۸۰ میلیون تومانی نمایشگاه سراسری صنایع دستی خبر داد.\\nبه گزارش شبکه اطلاع رسانی راه دانا؛ پروانه'",
+          "decoded_preview": "'ساعت: 16:22 منتشر شده در مورخ: 1398/04/30 شناسه خبر: 1505726\\nمعاون صنایع\\u200cدستی اداره کل میراث فرهنگی صنایع\\u200cدستی و گردشگری استان کرمانشاه از فروش ۲۸۰ میلیون تومانی نمایشگاه سراسری صنایع\\u200cدستی خبر داد.\\nبه گزارش شبکه اطلاع\\u200cرسانی راه دانا؛ پروانه'"
+        },
+        {
+          "input_preview": "'به\\u200cروز شده در: ۳۰ مهر ۱۳۹۹ - ۲۲:۳۳\\nتاریخ انتشار: ۰۷ تير ۱۳۹۹ - ۱۴:۲۷\\nشهردار تهران هشدار در صورتی که در تهران بازچرخانی آب انجام نشود در آینده با قطعی آب مواجه خواهد شد.\\nبنا به اعلام پایگاه اطلاع رسانی شهرداری تهران، پیروز حناچی، شهردار تهرا'",
+          "decoded_preview": "'به\\u200cروز شده در: ۳۰ مهر ۱۳۹۹ - ۲۲:۳۳\\nتاریخ انتشار: ۰۷ تیر ۱۳۹۹ - ۱۴:۲۷\\nشهردار تهران هشدار در صورتی که در تهران بازچرخانی آب انجام نشود در آینده با قطعی آب مواجه خواهد شد.\\nبنا به اعلام پایگاه اطلاع\\u200cرسانی شهرداری تهران، پیروز حناچی، شهردار تهرا'"
+        },
+        {
+          "input_preview": "'ورامین نامه | در صورت تامین زمین فرماندهی شرق در ورامین می\\u200cماند\\nبه گزارش خبرگزاری فارس از جنوب استان تهران، سردار اسماعیل احمدی\\u200cمقدم صبح امروز در جمع خبرنگاران از فرصت دوباره به مسئولان شهرستان ورامین جهت تهیه و\\nبه گزارش خبرگزاری فارس از جن'",
+          "decoded_preview": "'ورامین نامه | در صورت تامین زمین فرماندهی شرق در ورامین می\\u200cماند\\nبه گزارش خبرگزاری فارس از جنوب استان تهران، سردار اسماعیل احمدی\\u200cمقدم صبح امروز در جمع خبرنگاران از فرصت دوباره به مسئولان شهرستان ورامین جهت تهیه و\\nبه گزارش خبرگزاری فارس از جن'"
+        },
+        {
+          "input_preview": "'خانه / چای خارجی / خرید چای خارجی به قیمت عمده\\nمریم خوشحال چای خارجی ارسال دیدگاه 71 بازدید\\nدر حال حاضر خرید چای خارجی به قیمت عمده و در حجم انبوه تنها از طریق وارد کنندگان اصلی و شرکت های بازرگانی فعال در این حوزه امکان پذیر است. چنانچه قص'",
+          "decoded_preview": "'خانه / چای خارجی / خرید چای خارجی به قیمت عمده\\nمریم خوشحال چای خارجی ارسال دیدگاه 71 بازدید\\nدر حال حاضر خرید چای خارجی به قیمت عمده و در حجم انبوه تنها از طریق وارد کنندگان اصلی و شرکت\\u200cهای بازرگانی فعال در این حوزه امکان\\u200cپذیر است. چنانچه قص'"
+        },
+        {
+          "input_preview": "'ایرج عرب: از وزیر خواهش کردم با استعفایم از پرسپولیس موافقت کند - خبرگزاری مهر | اخبار ایران و جهان | Mehr News Agency\\nhttps://mehrnews.com/news/4703754\\nکد خبر 4703754\\nبالای ۳۰۰ صفحه سند امضا کردم؛\\nبه گزارش خبرنگار مهر، ایرج عرب بعد از معرف'",
+          "decoded_preview": "'ایرج عرب: از وزیر خواهش کردم با استعفایم از پرسپولیس موافقت کند - خبرگزاری مهر | اخبار ایران و جهان | Mehr News Agency\\nhttps://mehrnews.com/news/4703754\\nکد خبر 4703754\\nبالای ۳۰۰ صفحه سند امضا کردم؛\\nبه گزارش خبرنگار مهر، ایرج عرب بعد از معرف'"
+        },
+        {
+          "input_preview": "'بارش باران در محورهای ۴استان | اقتصاد آنلاین\\nکد خبر 460450\\n۱۳۹۹/۰۵/۲۷ - ۱۱:۳۷\\nبارش باران در محورهای ۴استان\\nسازمان راهداری و حمل\\u200cونقل جاده\\u200c\\u200cای از کاهش ۲.۵ درصدی تردد وسایل نقلیه در محورهای برون\\u200cشهری کشور طی دیروز خبر داد.\\nبه گزارش اقتصادآنلا'",
+          "decoded_preview": "'بارش باران در محور\\u200cهای ۴استان | اقتصاد آنلاین\\nکد خبر 460450\\n۱۳۹۹/۰۵/۲۷ - ۱۱:۳۷\\nبارش باران در محور\\u200cهای ۴استان\\nسازمان راهداری و حمل\\u200cونقل جاده\\u200cای از کاهش ۲.۵ درصدی تردد وسایل نقلیه در محور\\u200cهای برون\\u200cشهری کشور طی دیروز خبر داد.\\nبه گزارش اقتصادآن'"
+        },
+        {
+          "input_preview": "'دسامبر 22, 2016 mfathi1 comment\\nدسامبر 22, 2016 mfathiبدون پیغام\\nفشار برنامه ریزی عروسی از یک طرف و تلاش برای تحقق بخشیدن به آرزوهای دوران تجرد گاهی عروس خانم\\u200cها را برده تصمیم\\u200cهای دور از عقلی می\\u200cکنند که نتیجه\\u200cای جز ایجاد تشنج و البته گاهی آ'",
+          "decoded_preview": "'دسامبر 22, 2016 mfathi1 comment\\nدسامبر 22, 2016 mfathiبدون پیغام\\nفشار برنامه\\u200cریزی عروسی از یک\\u200cطرف و تلاش برای تحقق بخشیدن به آرزو\\u200cهای دوران تجرد گاهی عروس خانم\\u200cها را برده تصمیم\\u200cهای دور از عقلی می\\u200cکنند که نتیجه\\u200cای جز ایجاد تشنج و البته گاهی '"
+        },
+        {
+          "input_preview": "'حلقه\\u200cی گمشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست - .:مرکز مشاوره و خدمات روانشناختی امام حسین یزد:.\\nحلقه\\u200cی گمشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست\\nیادگیری و آموختن، سفری است از دانستن تا عمل کردن که در نهایت به تغییر و اصلاح رفتار م'",
+          "decoded_preview": "'حلقه\\u200cی گم\\u200cشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست - .:مرکز مشاوره و خدمات روان\\u200cشناختی امام حسین یزد:.\\nحلقه\\u200cی گم\\u200cشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست\\nیادگیری و آموختن، سفری است از دانستن تا عمل کردن که در نهایت به تغییر و اصلاح رفتا'"
+        },
+        {
+          "input_preview": "'کد خبر : 98933 دوشنبه 28 بهمن 1398 - 13:00:33\\nسیناپرس:\\tدر قانون فعلی کشور، تمرکز اصلی دولت و مجلس برای توسعه کسب و کار ها به روی دو ابزار مجوز و وام است. در حالی که چالش شرکت های بزرگ و مشاغل خانگی تنها از جنس مجوز یا وام نیست و باید برای ر'",
+          "decoded_preview": "'کد خبر : 98933 دوشنبه 28 بهمن 1398 - 13:00:33\\nسیناپرس:\\tدر قانون فعلی کشور، تمرکز اصلی دولت و مجلس برای توسعه کسب و کار\\u200cها به روی دو ابزار مجوز و وام است. در حالی که چالش شرکت\\u200cهای بزرگ و مشاغل خانگی تنها از جنس مجوز یا وام نیست و باید برای ر'"
+        },
+        {
+          "input_preview": "'تاریخ انتشار: ۱۵:۲۱ - ۲۳ مهر ۱۳۹۹\\nاقتصاد۲۴-در هفته\\u200cهای اخیر تصاویر و ویدیو\\u200cهایی از تعطیلی برخی نانوایی\\u200cها و تشکیل صف\\u200cهای طویل برای خرید نان در برخی استان\\u200cها منتشر شد و این نگرانی را در بین مردم ایجاد کرد که نان کم شده است. موضوعی که رییس ات'",
+          "decoded_preview": "'تاریخ انتشار: ۱۵:۲۱ - ۲۳ مهر ۱۳۹۹\\nاقتصاد۲۴-در هفته\\u200cهای اخیر تصاویر و ویدیو\\u200cهایی از تعطیلی برخی نانوایی\\u200cها و تشکیل صف\\u200cهای طویل برای خرید نان در برخی استان\\u200cها منتشر شد و این نگرانی را در بین مردم ایجاد کرد که نان کم شده است. موضوعی که رییس ات'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.604518999960419,
+      "offset_encoding_seconds": 3.796366399957151,
+      "decode_seconds": 0.1772668000048725,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 32011070.60824274,
+      "encode_MB_per_second": 32.01107060824274,
+      "encode_tokens_per_second": 4357714.056469561,
+      "decode_tokens_per_second": 39443567.547943614,
+      "decode_input_bytes_per_second": 289746139.70911765,
+      "top_20_token_ids": [
+        {
+          "token_id": 283,
+          "count": 240847
+        },
+        {
+          "token_id": 294,
+          "count": 169036
+        },
+        {
+          "token_id": 46,
+          "count": 167432
+        },
+        {
+          "token_id": 10,
+          "count": 159559
+        },
+        {
+          "token_id": 306,
+          "count": 131538
+        },
+        {
+          "token_id": 313,
+          "count": 127882
+        },
+        {
+          "token_id": 327,
+          "count": 116692
+        },
+        {
+          "token_id": 347,
+          "count": 91214
+        },
+        {
+          "token_id": 371,
+          "count": 76142
+        },
+        {
+          "token_id": 356,
+          "count": 75296
+        },
+        {
+          "token_id": 336,
+          "count": 71402
+        },
+        {
+          "token_id": 377,
+          "count": 69447
+        },
+        {
+          "token_id": 58,
+          "count": 44592
+        },
+        {
+          "token_id": 421,
+          "count": 43546
+        },
+        {
+          "token_id": 418,
+          "count": 25573
+        },
+        {
+          "token_id": 425,
+          "count": 24278
+        },
+        {
+          "token_id": 401,
+          "count": 20927
+        },
+        {
+          "token_id": 483,
+          "count": 20468
+        },
+        {
+          "token_id": 343,
+          "count": 19770
+        },
+        {
+          "token_id": 535,
+          "count": 18305
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_48k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 51362371
+      },
+      "vocab_size": 48000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 6765223,
+      "words": 5771646,
+      "characters_including_whitespace": 28971255,
+      "non_whitespace_characters": 23360472,
+      "utf8_bytes": 51362371,
+      "tokens_per_word": 1.1721479453175057,
+      "tokens_per_nonspace_character": 0.28960129743953805,
+      "bytes_per_token": 7.5921179538353725,
+      "tokens_per_kb": 134.87672428517757,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 47999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 38618,
+      "vocabulary_utilization": 0.8045416666666667,
+      "average_tokens_per_sentence": 14.360536879076768,
+      "sentence_count": 279020,
+      "sentences_with_offset_alignment": 279020,
+      "words_with_offset_alignment": 5771646,
+      "fragmented_word_count": 1960154,
+      "fragmented_word_rate": 0.33961784905034026,
+      "average_pieces_per_aligned_word": 1.3804881657676165,
+      "raw_roundtrip_exact_documents": 193,
+      "raw_roundtrip_exact_rate": 0.0193,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'ساعت: 16:22 منتشر شده در مورخ: 1398/04/30 شناسه خبر: 1505726\\nمعاون صنایع دستی اداره کل میراث فرهنگی صنایع دستی و گردشگری استان کرمانشاه از فروش ۲۸۰ میلیون تومانی نمایشگاه سراسری صنایع دستی خبر داد.\\nبه گزارش شبکه اطلاع رسانی راه دانا؛ پروانه'",
+          "decoded_preview": "'ساعت: 16:22 منتشر شده در مورخ: 1398/04/30 شناسه خبر: 1505726\\nمعاون صنایع\\u200cدستی اداره کل میراث فرهنگی صنایع\\u200cدستی و گردشگری استان کرمانشاه از فروش ۲۸۰ میلیون تومانی نمایشگاه سراسری صنایع\\u200cدستی خبر داد.\\nبه گزارش شبکه اطلاع\\u200cرسانی راه دانا؛ پروانه'"
+        },
+        {
+          "input_preview": "'به\\u200cروز شده در: ۳۰ مهر ۱۳۹۹ - ۲۲:۳۳\\nتاریخ انتشار: ۰۷ تير ۱۳۹۹ - ۱۴:۲۷\\nشهردار تهران هشدار در صورتی که در تهران بازچرخانی آب انجام نشود در آینده با قطعی آب مواجه خواهد شد.\\nبنا به اعلام پایگاه اطلاع رسانی شهرداری تهران، پیروز حناچی، شهردار تهرا'",
+          "decoded_preview": "'به\\u200cروز شده در: ۳۰ مهر ۱۳۹۹ - ۲۲:۳۳\\nتاریخ انتشار: ۰۷ تیر ۱۳۹۹ - ۱۴:۲۷\\nشهردار تهران هشدار در صورتی که در تهران بازچرخانی آب انجام نشود در آینده با قطعی آب مواجه خواهد شد.\\nبنا به اعلام پایگاه اطلاع\\u200cرسانی شهرداری تهران، پیروز حناچی، شهردار تهرا'"
+        },
+        {
+          "input_preview": "'ورامین نامه | در صورت تامین زمین فرماندهی شرق در ورامین می\\u200cماند\\nبه گزارش خبرگزاری فارس از جنوب استان تهران، سردار اسماعیل احمدی\\u200cمقدم صبح امروز در جمع خبرنگاران از فرصت دوباره به مسئولان شهرستان ورامین جهت تهیه و\\nبه گزارش خبرگزاری فارس از جن'",
+          "decoded_preview": "'ورامین نامه | در صورت تامین زمین فرماندهی شرق در ورامین می\\u200cماند\\nبه گزارش خبرگزاری فارس از جنوب استان تهران، سردار اسماعیل احمدی\\u200cمقدم صبح امروز در جمع خبرنگاران از فرصت دوباره به مسئولان شهرستان ورامین جهت تهیه و\\nبه گزارش خبرگزاری فارس از جن'"
+        },
+        {
+          "input_preview": "'خانه / چای خارجی / خرید چای خارجی به قیمت عمده\\nمریم خوشحال چای خارجی ارسال دیدگاه 71 بازدید\\nدر حال حاضر خرید چای خارجی به قیمت عمده و در حجم انبوه تنها از طریق وارد کنندگان اصلی و شرکت های بازرگانی فعال در این حوزه امکان پذیر است. چنانچه قص'",
+          "decoded_preview": "'خانه / چای خارجی / خرید چای خارجی به قیمت عمده\\nمریم خوشحال چای خارجی ارسال دیدگاه 71 بازدید\\nدر حال حاضر خرید چای خارجی به قیمت عمده و در حجم انبوه تنها از طریق وارد کنندگان اصلی و شرکت\\u200cهای بازرگانی فعال در این حوزه امکان\\u200cپذیر است. چنانچه قص'"
+        },
+        {
+          "input_preview": "'ایرج عرب: از وزیر خواهش کردم با استعفایم از پرسپولیس موافقت کند - خبرگزاری مهر | اخبار ایران و جهان | Mehr News Agency\\nhttps://mehrnews.com/news/4703754\\nکد خبر 4703754\\nبالای ۳۰۰ صفحه سند امضا کردم؛\\nبه گزارش خبرنگار مهر، ایرج عرب بعد از معرف'",
+          "decoded_preview": "'ایرج عرب: از وزیر خواهش کردم با استعفایم از پرسپولیس موافقت کند - خبرگزاری مهر | اخبار ایران و جهان | Mehr News Agency\\nhttps://mehrnews.com/news/4703754\\nکد خبر 4703754\\nبالای ۳۰۰ صفحه سند امضا کردم؛\\nبه گزارش خبرنگار مهر، ایرج عرب بعد از معرف'"
+        },
+        {
+          "input_preview": "'بارش باران در محورهای ۴استان | اقتصاد آنلاین\\nکد خبر 460450\\n۱۳۹۹/۰۵/۲۷ - ۱۱:۳۷\\nبارش باران در محورهای ۴استان\\nسازمان راهداری و حمل\\u200cونقل جاده\\u200c\\u200cای از کاهش ۲.۵ درصدی تردد وسایل نقلیه در محورهای برون\\u200cشهری کشور طی دیروز خبر داد.\\nبه گزارش اقتصادآنلا'",
+          "decoded_preview": "'بارش باران در محور\\u200cهای ۴استان | اقتصاد آنلاین\\nکد خبر 460450\\n۱۳۹۹/۰۵/۲۷ - ۱۱:۳۷\\nبارش باران در محور\\u200cهای ۴استان\\nسازمان راهداری و حمل\\u200cونقل جاده\\u200cای از کاهش ۲.۵ درصدی تردد وسایل نقلیه در محور\\u200cهای برون\\u200cشهری کشور طی دیروز خبر داد.\\nبه گزارش اقتصادآن'"
+        },
+        {
+          "input_preview": "'دسامبر 22, 2016 mfathi1 comment\\nدسامبر 22, 2016 mfathiبدون پیغام\\nفشار برنامه ریزی عروسی از یک طرف و تلاش برای تحقق بخشیدن به آرزوهای دوران تجرد گاهی عروس خانم\\u200cها را برده تصمیم\\u200cهای دور از عقلی می\\u200cکنند که نتیجه\\u200cای جز ایجاد تشنج و البته گاهی آ'",
+          "decoded_preview": "'دسامبر 22, 2016 mfathi1 comment\\nدسامبر 22, 2016 mfathiبدون پیغام\\nفشار برنامه\\u200cریزی عروسی از یک\\u200cطرف و تلاش برای تحقق بخشیدن به آرزو\\u200cهای دوران تجرد گاهی عروس خانم\\u200cها را برده تصمیم\\u200cهای دور از عقلی می\\u200cکنند که نتیجه\\u200cای جز ایجاد تشنج و البته گاهی '"
+        },
+        {
+          "input_preview": "'حلقه\\u200cی گمشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست - .:مرکز مشاوره و خدمات روانشناختی امام حسین یزد:.\\nحلقه\\u200cی گمشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست\\nیادگیری و آموختن، سفری است از دانستن تا عمل کردن که در نهایت به تغییر و اصلاح رفتار م'",
+          "decoded_preview": "'حلقه\\u200cی گم\\u200cشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست - .:مرکز مشاوره و خدمات روان\\u200cشناختی امام حسین یزد:.\\nحلقه\\u200cی گم\\u200cشده در مسیر یادگیری شخصی چیست؟ - صفحه نخست\\nیادگیری و آموختن، سفری است از دانستن تا عمل کردن که در نهایت به تغییر و اصلاح رفتا'"
+        },
+        {
+          "input_preview": "'کد خبر : 98933 دوشنبه 28 بهمن 1398 - 13:00:33\\nسیناپرس:\\tدر قانون فعلی کشور، تمرکز اصلی دولت و مجلس برای توسعه کسب و کار ها به روی دو ابزار مجوز و وام است. در حالی که چالش شرکت های بزرگ و مشاغل خانگی تنها از جنس مجوز یا وام نیست و باید برای ر'",
+          "decoded_preview": "'کد خبر : 98933 دوشنبه 28 بهمن 1398 - 13:00:33\\nسیناپرس:\\tدر قانون فعلی کشور، تمرکز اصلی دولت و مجلس برای توسعه کسب و کار\\u200cها به روی دو ابزار مجوز و وام است. در حالی که چالش شرکت\\u200cهای بزرگ و مشاغل خانگی تنها از جنس مجوز یا وام نیست و باید برای ر'"
+        },
+        {
+          "input_preview": "'تاریخ انتشار: ۱۵:۲۱ - ۲۳ مهر ۱۳۹۹\\nاقتصاد۲۴-در هفته\\u200cهای اخیر تصاویر و ویدیو\\u200cهایی از تعطیلی برخی نانوایی\\u200cها و تشکیل صف\\u200cهای طویل برای خرید نان در برخی استان\\u200cها منتشر شد و این نگرانی را در بین مردم ایجاد کرد که نان کم شده است. موضوعی که رییس ات'",
+          "decoded_preview": "'تاریخ انتشار: ۱۵:۲۱ - ۲۳ مهر ۱۳۹۹\\nاقتصاد۲۴-در هفته\\u200cهای اخیر تصاویر و ویدیو\\u200cهایی از تعطیلی برخی نانوایی\\u200cها و تشکیل صف\\u200cهای طویل برای خرید نان در برخی استان\\u200cها منتشر شد و این نگرانی را در بین مردم ایجاد کرد که نان کم شده است. موضوعی که رییس ات'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.6013363000147365,
+      "offset_encoding_seconds": 3.7775046999840924,
+      "decode_seconds": 0.1769675000296047,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 32074693.491634037,
+      "encode_MB_per_second": 32.074693491634044,
+      "encode_tokens_per_second": 4224735.928322952,
+      "decode_tokens_per_second": 38228618.24271831,
+      "decode_input_bytes_per_second": 290236178.9108601,
+      "top_20_token_ids": [
+        {
+          "token_id": 283,
+          "count": 240127
+        },
+        {
+          "token_id": 294,
+          "count": 168542
+        },
+        {
+          "token_id": 46,
+          "count": 167271
+        },
+        {
+          "token_id": 10,
+          "count": 159559
+        },
+        {
+          "token_id": 306,
+          "count": 131313
+        },
+        {
+          "token_id": 313,
+          "count": 127734
+        },
+        {
+          "token_id": 327,
+          "count": 116436
+        },
+        {
+          "token_id": 347,
+          "count": 91210
+        },
+        {
+          "token_id": 371,
+          "count": 76083
+        },
+        {
+          "token_id": 356,
+          "count": 75035
+        },
+        {
+          "token_id": 336,
+          "count": 71062
+        },
+        {
+          "token_id": 377,
+          "count": 69162
+        },
+        {
+          "token_id": 58,
+          "count": 44542
+        },
+        {
+          "token_id": 421,
+          "count": 43546
+        },
+        {
+          "token_id": 418,
+          "count": 25206
+        },
+        {
+          "token_id": 425,
+          "count": 24172
+        },
+        {
+          "token_id": 483,
+          "count": 20320
+        },
+        {
+          "token_id": 535,
+          "count": 18271
+        },
+        {
+          "token_id": 44,
+          "count": 17572
+        },
+        {
+          "token_id": 338,
+          "count": 17444
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "gpt2_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 51362371
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 0,
+      "pretokenizer": "gpt2",
+      "zwnj_lexicon_present": false,
+      "tokens": 7461675,
+      "words": 5771646,
+      "characters_including_whitespace": 28971255,
+      "non_whitespace_characters": 23360472,
+      "utf8_bytes": 51362371,
+      "tokens_per_word": 1.2928157756037013,
+      "tokens_per_nonspace_character": 0.3194145649111884,
+      "bytes_per_token": 6.883490771174032,
+      "tokens_per_kb": 148.7617306451838,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 26915,
+      "vocabulary_utilization": 0.84109375,
+      "average_tokens_per_sentence": 15.736563687190882,
+      "sentence_count": 279020,
+      "sentences_with_offset_alignment": 279020,
+      "words_with_offset_alignment": 5771646,
+      "fragmented_word_count": 2149555,
+      "fragmented_word_rate": 0.3724336177236095,
+      "average_pieces_per_aligned_word": 1.4195789208139238,
+      "raw_roundtrip_exact_documents": 10000,
+      "raw_roundtrip_exact_rate": 1.0,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.8275166000103127,
+      "offset_encoding_seconds": 2.853137800015247,
+      "decode_seconds": 0.18690979997427348,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 62068085.40077614,
+      "encode_MB_per_second": 62.06808540077615,
+      "encode_tokens_per_second": 9016949.02544192,
+      "decode_tokens_per_second": 39921261.4909814,
+      "decode_input_bytes_per_second": 274797635.0467958,
+      "top_20_token_ids": [
+        {
+          "token_id": 282,
+          "count": 240861
+        },
+        {
+          "token_id": 294,
+          "count": 168988
+        },
+        {
+          "token_id": 46,
+          "count": 167357
+        },
+        {
+          "token_id": 292,
+          "count": 166049
+        },
+        {
+          "token_id": 10,
+          "count": 159559
+        },
+        {
+          "token_id": 307,
+          "count": 142330
+        },
+        {
+          "token_id": 312,
+          "count": 127324
+        },
+        {
+          "token_id": 320,
+          "count": 123143
+        },
+        {
+          "token_id": 321,
+          "count": 96578
+        },
+        {
+          "token_id": 346,
+          "count": 89741
+        },
+        {
+          "token_id": 367,
+          "count": 76155
+        },
+        {
+          "token_id": 359,
+          "count": 75784
+        },
+        {
+          "token_id": 336,
+          "count": 71217
+        },
+        {
+          "token_id": 374,
+          "count": 69255
+        },
+        {
+          "token_id": 58,
+          "count": 44437
+        },
+        {
+          "token_id": 422,
+          "count": 42549
+        },
+        {
+          "token_id": 434,
+          "count": 41419
+        },
+        {
+          "token_id": 379,
+          "count": 38217
+        },
+        {
+          "token_id": 414,
+          "count": 29434
+        },
+        {
+          "token_id": 425,
+          "count": 25238
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "culturax_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 51362371
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 207,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": false,
+      "tokens": 7164706,
+      "words": 5771646,
+      "characters_including_whitespace": 28971255,
+      "non_whitespace_characters": 23360472,
+      "utf8_bytes": 51362371,
+      "tokens_per_word": 1.2413626892571028,
+      "tokens_per_nonspace_character": 0.3067021077313849,
+      "bytes_per_token": 7.168803716440005,
+      "tokens_per_kb": 142.8411267073321,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 27098,
+      "vocabulary_utilization": 0.8468125,
+      "average_tokens_per_sentence": 15.15627195183141,
+      "sentence_count": 279020,
+      "sentences_with_offset_alignment": 279020,
+      "words_with_offset_alignment": 5771646,
+      "fragmented_word_count": 2074222,
+      "fragmented_word_rate": 0.35938136191997916,
+      "average_pieces_per_aligned_word": 1.4031891422308298,
+      "raw_roundtrip_exact_documents": 5698,
+      "raw_roundtrip_exact_rate": 0.5698,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'به\\u200cروز شده در: ۳۰ مهر ۱۳۹۹ - ۲۲:۳۳\\nتاریخ انتشار: ۰۷ تير ۱۳۹۹ - ۱۴:۲۷\\nشهردار تهران هشدار در صورتی که در تهران بازچرخانی آب انجام نشود در آینده با قطعی آب مواجه خواهد شد.\\nبنا به اعلام پایگاه اطلاع رسانی شهرداری تهران، پیروز حناچی، شهردار تهرا'",
+          "decoded_preview": "'به\\u200cروز شده در: ۳۰ مهر ۱۳۹۹ - ۲۲:۳۳\\nتاریخ انتشار: ۰۷ تیر ۱۳۹۹ - ۱۴:۲۷\\nشهردار تهران هشدار در صورتی که در تهران بازچرخانی آب انجام نشود در آینده با قطعی آب مواجه خواهد شد.\\nبنا به اعلام پایگاه اطلاع رسانی شهرداری تهران، پیروز حناچی، شهردار تهرا'"
+        },
+        {
+          "input_preview": "'بارش باران در محورهای ۴استان | اقتصاد آنلاین\\nکد خبر 460450\\n۱۳۹۹/۰۵/۲۷ - ۱۱:۳۷\\nبارش باران در محورهای ۴استان\\nسازمان راهداری و حمل\\u200cونقل جاده\\u200c\\u200cای از کاهش ۲.۵ درصدی تردد وسایل نقلیه در محورهای برون\\u200cشهری کشور طی دیروز خبر داد.\\nبه گزارش اقتصادآنلا'",
+          "decoded_preview": "'بارش باران در محورهای ۴استان | اقتصاد آنلاین\\nکد خبر 460450\\n۱۳۹۹/۰۵/۲۷ - ۱۱:۳۷\\nبارش باران در محورهای ۴استان\\nسازمان راهداری و حمل\\u200cونقل جاده\\u200cای از کاهش ۲.۵ درصدی تردد وسایل نقلیه در محورهای برون\\u200cشهری کشور طی دیروز خبر داد.\\nبه گزارش اقتصادآنلای'"
+        },
+        {
+          "input_preview": "'به گزارش فیدوس: این مشتریان معتقدند که خودروهای مانده در گمرک باید به قیمت قرارداد که ١٢٩ میلیون تومان بوده است آزاد شود.\\nلازم به توضیح است که بانک مرکزی اواخر فروردین امسال در بخشنامه\\u200cای را به پرداخت مابه\\u200cالتفاوت نرخ ارز براساس \"نرخ حواله '",
+          "decoded_preview": "'به گزارش فیدوس: این مشتریان معتقدند که خودروهای مانده در گمرک باید به قیمت قرارداد که ۱۲۹ میلیون تومان بوده است آزاد شود.\\nلازم به توضیح است که بانک مرکزی اواخر فروردین امسال در بخشنامه\\u200cای را به پرداخت مابه\\u200cالتفاوت نرخ ارز براساس \"نرخ حواله '"
+        },
+        {
+          "input_preview": "'آزمون کتبي از داوطلبان خبرگان ؛ ۱۵ دي - تحلیل ایران\\na/35575 :کد\\nآزمون کتبي از داوطلبان خبرگان ؛ ۱۵ دي\\nچهارشنبه ۰۹ دی ۱۳۹۴ — ۲۳:۲۷\\nسخنگوي شوراي نگهبان از برگزاري آزمون کتبي داوطلبان انتخابات مجلس خبرگان رهبري در ۱۵ دي خبر داد.\\nبه گزارش پايگا'",
+          "decoded_preview": "'آزمون کتبی از داوطلبان خبرگان ؛ ۱۵ دی - تحلیل ایران\\na/35575 :کد\\nآزمون کتبی از داوطلبان خبرگان ؛ ۱۵ دی\\nچهارشنبه ۰۹ دی ۱۳۹۴ — ۲۳:۲۷\\nسخنگوی شورای نگهبان از برگزاری آزمون کتبی داوطلبان انتخابات مجلس خبرگان رهبری در ۱۵ دی خبر داد.\\nبه گزارش پایگا'"
+        },
+        {
+          "input_preview": "'اعلام اسامی فیلم\\u200cهای حاضر در هفته فیلم اروپایی - مردم سالاری آنلاين\\nچهارشنبه ۷ آبان ۱۳۹۹ ساعت ۱۱:۱۸\\nبه گزارش روابط عمومی موسسه هنروتجربه، اسامی فیلم\\u200cهای حاضر در چهارمین دوره هفته فیلم اروپایی که قرار است به همت موسسه هنروتجربه سینمای ایرانی'",
+          "decoded_preview": "'اعلام اسامی فیلم\\u200cهای حاضر در هفته فیلم اروپایی - مردم سالاری آنلاین\\nچهارشنبه ۷ آبان ۱۳۹۹ ساعت ۱۱:۱۸\\nبه گزارش روابط عمومی موسسه هنروتجربه، اسامی فیلم\\u200cهای حاضر در چهارمین دوره هفته فیلم اروپایی که قرار است به همت موسسه هنروتجربه سینمای ایرانی'"
+        },
+        {
+          "input_preview": "'دانلود پایان نامه مدیریت با موضوع ارزیابی عملکرد – پایان نامه\\nژانویه 27, 2019 پایان نامه مدیریت\\tby 90\\n2-2-10 روش های کلی اندازه گیری کارایی 19\\n2-2-10-2 روش های غیرپارامتری 19\\n2-2-11-1 کارایی فنی یا تکنیکی 22\\n2-2-11-2 کارایی تخصیصی 23\\n2-2-11'",
+          "decoded_preview": "'دانلود پایان نامه مدیریت با موضوع ارزیابی عملکرد – پایان نامه\\nژانویه 27, 2019 پایان نامه مدیریت\\tby 90\\n2-2-10 روش های کلی اندازه گیری کارایی 19\\n2-2-10-2 روش های غیرپارامتری 19\\n2-2-11-1 کارایی فنی یا تکنیکی 22\\n2-2-11-2 کارایی تخصیصی 23\\n2-2-11'"
+        },
+        {
+          "input_preview": "'سفر نوروزی با مرگ\\u200cبارترین خودروی ایران | Page 2 | ایران اینترنشنال\\ndyyxplvvoaeud1p.jpg\\nیک شنبه, ۵ فروردین ۱۳۹۷ ۱۷:۰۹\\nسفر نوروزی با مرگ\\u200cبارترین خودروی ایران\\nحدود ۱۵ میلیون ایرانی، هر سال در تعطیلات سال نو به مسافرت می\\u200cروند و بیش\\u200cاز ۹۰درصد حم'",
+          "decoded_preview": "'سفر نوروزی با مرگ\\u200cبارترین خودروی ایران | Page 2 | ایران اینترنشنال\\ndyyxplvvoaeud1p.jpg\\nیک شنبه, ۵ فروردین ۱۳۹۷ ۱۷:۰۹\\nسفر نوروزی با مرگ\\u200cبارترین خودروی ایران\\nحدود ۱۵ میلیون ایرانی، هر سال در تعطیلات سال نو به مسافرت می\\u200cروند و بیش\\u200cاز ۹۰درصد حم'"
+        },
+        {
+          "input_preview": "'در این مطالعه، با استفاده از عملیات کرونا سطح فیلم پلی پروپیلن اصلاح شد و فیلم عمل شده با کرونا، در غلظت\\u200cهای مختلف رزین و نانوکامپوزیت نقره/دی اکسید تیتانیوم آغشته گردید و از روش تاگوچی برای تجزیه و تحلیل آماری استفاده\\nTitanium product Manu'",
+          "decoded_preview": "'در این مطالعه، با استفاده از عملیات کرونا سطح فیلم پلی پروپیلن اصلاح شد و فیلم عمل شده با کرونا، در غلظت\\u200cهای مختلف رزین و نانوکامپوزیت نقره/دی اکسید تیتانیوم آغشته گردید و از روش تاگوچی برای تجزیه و تحلیل آماری استفاده\\nTitanium product Manu'"
+        },
+        {
+          "input_preview": "'با وجود کرونا چگونه افطاری دهیم؟\\nهر روز یک کار خوب؛\\nتهیه پک\\u200cهای افطاری\\nاین پک\\u200cها را می\\u200cتوانید خودتان با رعایت اصول بهداشتی تهیه\\u200c کرده و یا از شرکت\\u200cهایی که در این زمینه تجربه دارند مثل \"مهمانو\" کمک بگیرید. بعد از آماده\\u200cسازی این پک\\u200cها، آن\\u200cها '",
+          "decoded_preview": "'با وجود کرونا چگونه افطاری دهیم؟\\nهر روز یک کار خوب؛\\nتهیه پک\\u200cهای افطاری\\nاین پک\\u200cها را می\\u200cتوانید خودتان با رعایت اصول بهداشتی تهیه کرده و یا از شرکت\\u200cهایی که در این زمینه تجربه دارند مثل \"مهمانو\" کمک بگیرید. بعد از آماده\\u200cسازی این پک\\u200cها، آن\\u200cها ر'"
+        },
+        {
+          "input_preview": "'چگونه می\\u200cتوانیم آدرس زمین را به فرازمینی\\u200cها بدهیم؟\\nسه\\u200cشنبه ۶ آذر ۱۳۹۷، ساعت ۰۸:۳۳\\n\\u200cTuesday, 27 November 2018, 08:33\\nمجله علمی ایلیاد - «جیم کلارک»، نویسنده\\u200cی اصلی این تحقیق و دانشجوی کارشناسی ارشد رشته\\u200cی هواشناسی و فضانوردی در موسسه\\u200cی فناور'",
+          "decoded_preview": "'چگونه می\\u200cتوانیم آدرس زمین را به فرازمینی\\u200cها بدهیم؟\\nسه\\u200cشنبه ۶ آذر ۱۳۹۷، ساعت ۰۸:۳۳\\nTuesday, 27 November 2018, 08:33\\nمجله علمی ایلیاد - «جیم کلارک»، نویسنده\\u200cی اصلی این تحقیق و دانشجوی کارشناسی ارشد رشته\\u200cی هواشناسی و فضانوردی در موسسه\\u200cی فناوری'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.190471600040837,
+      "offset_encoding_seconds": 4.285327399948073,
+      "decode_seconds": 0.2488776000109283,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 43144558.00393567,
+      "encode_MB_per_second": 43.14455800393567,
+      "encode_tokens_per_second": 6018376.246652358,
+      "decode_tokens_per_second": 28788070.92195278,
+      "decode_input_bytes_per_second": 206376029.81443354,
+      "top_20_token_ids": [
+        {
+          "token_id": 282,
+          "count": 240535
+        },
+        {
+          "token_id": 293,
+          "count": 168926
+        },
+        {
+          "token_id": 46,
+          "count": 167432
+        },
+        {
+          "token_id": 10,
+          "count": 159559
+        },
+        {
+          "token_id": 307,
+          "count": 139167
+        },
+        {
+          "token_id": 312,
+          "count": 127882
+        },
+        {
+          "token_id": 321,
+          "count": 123158
+        },
+        {
+          "token_id": 343,
+          "count": 93120
+        },
+        {
+          "token_id": 353,
+          "count": 76931
+        },
+        {
+          "token_id": 368,
+          "count": 76145
+        },
+        {
+          "token_id": 336,
+          "count": 71334
+        },
+        {
+          "token_id": 374,
+          "count": 69280
+        },
+        {
+          "token_id": 319,
+          "count": 56868
+        },
+        {
+          "token_id": 58,
+          "count": 44592
+        },
+        {
+          "token_id": 420,
+          "count": 43545
+        },
+        {
+          "token_id": 432,
+          "count": 42677
+        },
+        {
+          "token_id": 416,
+          "count": 27074
+        },
+        {
+          "token_id": 424,
+          "count": 26121
+        },
+        {
+          "token_id": 495,
+          "count": 22210
+        },
+        {
+          "token_id": 579,
+          "count": 20742
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "fineweb_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 36570992
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 8549868,
+      "words": 5907815,
+      "characters_including_whitespace": 36345483,
+      "non_whitespace_characters": 30433466,
+      "utf8_bytes": 36570992,
+      "tokens_per_word": 1.4472132251940861,
+      "tokens_per_nonspace_character": 0.2809363875938416,
+      "bytes_per_token": 4.277375042515276,
+      "tokens_per_kb": 239.3991618274943,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 14578,
+      "vocabulary_utilization": 0.4555625,
+      "average_tokens_per_sentence": 23.46336157952484,
+      "sentence_count": 365477,
+      "sentences_with_offset_alignment": 365477,
+      "words_with_offset_alignment": 5907815,
+      "fragmented_word_count": 3189826,
+      "fragmented_word_rate": 0.5399332917499956,
+      "average_pieces_per_aligned_word": 1.7839253598834763,
+      "raw_roundtrip_exact_documents": 9995,
+      "raw_roundtrip_exact_rate": 0.9995,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'",
+          "decoded_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'"
+        },
+        {
+          "input_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'",
+          "decoded_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'"
+        },
+        {
+          "input_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '",
+          "decoded_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '"
+        },
+        {
+          "input_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإيران تبني لحزب الله مصانع أسلحة في لبنان منهم واحد في الهرمل وآخر على الساحل بين صيدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'",
+          "decoded_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإیران تبنی لحزب الله مصانع أسلحة فی لبنان منهم واحد فی الهرمل وآخر علی الساحل بین صیدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'"
+        },
+        {
+          "input_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زيتون مشوي محشي لبنة سوري\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '",
+          "decoded_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زیتون مشوی محشی لبنة سوری\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.8908732000072632,
+      "offset_encoding_seconds": 3.240164300015749,
+      "decode_seconds": 0.2143428999961543,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 41050726.41056195,
+      "encode_MB_per_second": 41.05072641056195,
+      "encode_tokens_per_second": 9597177.24130695,
+      "decode_tokens_per_second": 39888739.02589449,
+      "decode_input_bytes_per_second": 170619096.7867662,
+      "top_20_token_ids": [
+        {
+          "token_id": 44,
+          "count": 295212
+        },
+        {
+          "token_id": 46,
+          "count": 287023
+        },
+        {
+          "token_id": 315,
+          "count": 254778
+        },
+        {
+          "token_id": 379,
+          "count": 183327
+        },
+        {
+          "token_id": 381,
+          "count": 168553
+        },
+        {
+          "token_id": 10,
+          "count": 167940
+        },
+        {
+          "token_id": 378,
+          "count": 142387
+        },
+        {
+          "token_id": 289,
+          "count": 124784
+        },
+        {
+          "token_id": 376,
+          "count": 91575
+        },
+        {
+          "token_id": 45,
+          "count": 81789
+        },
+        {
+          "token_id": 476,
+          "count": 65763
+        },
+        {
+          "token_id": 474,
+          "count": 65524
+        },
+        {
+          "token_id": 115,
+          "count": 55744
+        },
+        {
+          "token_id": 546,
+          "count": 54111
+        },
+        {
+          "token_id": 469,
+          "count": 53837
+        },
+        {
+          "token_id": 726,
+          "count": 53782
+        },
+        {
+          "token_id": 538,
+          "count": 48366
+        },
+        {
+          "token_id": 491,
+          "count": 40249
+        },
+        {
+          "token_id": 708,
+          "count": 39654
+        },
+        {
+          "token_id": 638,
+          "count": 36106
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_48k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "fineweb_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 36570992
+      },
+      "vocab_size": 48000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 8129325,
+      "words": 5907815,
+      "characters_including_whitespace": 36345483,
+      "non_whitespace_characters": 30433466,
+      "utf8_bytes": 36570992,
+      "tokens_per_word": 1.3760290395010677,
+      "tokens_per_nonspace_character": 0.26711794837958974,
+      "bytes_per_token": 4.498650502963038,
+      "tokens_per_kb": 227.62381725931854,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 47999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 22340,
+      "vocabulary_utilization": 0.46541666666666665,
+      "average_tokens_per_sentence": 22.33764641824246,
+      "sentence_count": 365477,
+      "sentences_with_offset_alignment": 365477,
+      "words_with_offset_alignment": 5907815,
+      "fragmented_word_count": 3060747,
+      "fragmented_word_rate": 0.5180844356162134,
+      "average_pieces_per_aligned_word": 1.7309682175220449,
+      "raw_roundtrip_exact_documents": 9995,
+      "raw_roundtrip_exact_rate": 0.9995,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'",
+          "decoded_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'"
+        },
+        {
+          "input_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'",
+          "decoded_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'"
+        },
+        {
+          "input_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '",
+          "decoded_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '"
+        },
+        {
+          "input_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإيران تبني لحزب الله مصانع أسلحة في لبنان منهم واحد في الهرمل وآخر على الساحل بين صيدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'",
+          "decoded_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإیران تبنی لحزب الله مصانع أسلحة فی لبنان منهم واحد فی الهرمل وآخر علی الساحل بین صیدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'"
+        },
+        {
+          "input_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زيتون مشوي محشي لبنة سوري\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '",
+          "decoded_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زیتون مشوی محشی لبنة سوری\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.9027850999764269,
+      "offset_encoding_seconds": 3.3130589999045696,
+      "decode_seconds": 0.21840550002343662,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 40509077.964351565,
+      "encode_MB_per_second": 40.50907796435156,
+      "encode_tokens_per_second": 9004717.734278368,
+      "decode_tokens_per_second": 37221246.71369384,
+      "decode_input_bytes_per_second": 167445380.2494701,
+      "top_20_token_ids": [
+        {
+          "token_id": 44,
+          "count": 295065
+        },
+        {
+          "token_id": 46,
+          "count": 286825
+        },
+        {
+          "token_id": 315,
+          "count": 254433
+        },
+        {
+          "token_id": 379,
+          "count": 183305
+        },
+        {
+          "token_id": 10,
+          "count": 167940
+        },
+        {
+          "token_id": 381,
+          "count": 167792
+        },
+        {
+          "token_id": 378,
+          "count": 142387
+        },
+        {
+          "token_id": 289,
+          "count": 124276
+        },
+        {
+          "token_id": 376,
+          "count": 90836
+        },
+        {
+          "token_id": 45,
+          "count": 81736
+        },
+        {
+          "token_id": 476,
+          "count": 65756
+        },
+        {
+          "token_id": 474,
+          "count": 65248
+        },
+        {
+          "token_id": 546,
+          "count": 54111
+        },
+        {
+          "token_id": 469,
+          "count": 53837
+        },
+        {
+          "token_id": 726,
+          "count": 53692
+        },
+        {
+          "token_id": 538,
+          "count": 48210
+        },
+        {
+          "token_id": 115,
+          "count": 46967
+        },
+        {
+          "token_id": 491,
+          "count": 40107
+        },
+        {
+          "token_id": 708,
+          "count": 39654
+        },
+        {
+          "token_id": 638,
+          "count": 36049
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "gpt2_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "fineweb_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 36570992
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 0,
+      "pretokenizer": "gpt2",
+      "zwnj_lexicon_present": false,
+      "tokens": 8490197,
+      "words": 5907815,
+      "characters_including_whitespace": 36345483,
+      "non_whitespace_characters": 30433466,
+      "utf8_bytes": 36570992,
+      "tokens_per_word": 1.437112875064639,
+      "tokens_per_nonspace_character": 0.27897568420238433,
+      "bytes_per_token": 4.307437389261993,
+      "tokens_per_kb": 237.72835388222447,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 15374,
+      "vocabulary_utilization": 0.4804375,
+      "average_tokens_per_sentence": 23.30408479876983,
+      "sentence_count": 365477,
+      "sentences_with_offset_alignment": 365477,
+      "words_with_offset_alignment": 5907815,
+      "fragmented_word_count": 3172121,
+      "fragmented_word_rate": 0.5369364138856751,
+      "average_pieces_per_aligned_word": 1.7764513614593551,
+      "raw_roundtrip_exact_documents": 10000,
+      "raw_roundtrip_exact_rate": 1.0,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.8670375000074273,
+      "offset_encoding_seconds": 3.0560619999951086,
+      "decode_seconds": 0.21606930002690206,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 42179250.60875305,
+      "encode_MB_per_second": 42.179250608753044,
+      "encode_tokens_per_second": 9792191.225785818,
+      "decode_tokens_per_second": 39293860.80735632,
+      "decode_input_bytes_per_second": 169255845.210063,
+      "top_20_token_ids": [
+        {
+          "token_id": 44,
+          "count": 295165
+        },
+        {
+          "token_id": 46,
+          "count": 286983
+        },
+        {
+          "token_id": 315,
+          "count": 254778
+        },
+        {
+          "token_id": 377,
+          "count": 183327
+        },
+        {
+          "token_id": 380,
+          "count": 168553
+        },
+        {
+          "token_id": 10,
+          "count": 167940
+        },
+        {
+          "token_id": 376,
+          "count": 142387
+        },
+        {
+          "token_id": 288,
+          "count": 124784
+        },
+        {
+          "token_id": 375,
+          "count": 91375
+        },
+        {
+          "token_id": 45,
+          "count": 81770
+        },
+        {
+          "token_id": 475,
+          "count": 65756
+        },
+        {
+          "token_id": 474,
+          "count": 65524
+        },
+        {
+          "token_id": 115,
+          "count": 54208
+        },
+        {
+          "token_id": 549,
+          "count": 54111
+        },
+        {
+          "token_id": 471,
+          "count": 53837
+        },
+        {
+          "token_id": 721,
+          "count": 53782
+        },
+        {
+          "token_id": 538,
+          "count": 48366
+        },
+        {
+          "token_id": 490,
+          "count": 40249
+        },
+        {
+          "token_id": 704,
+          "count": 39654
+        },
+        {
+          "token_id": 633,
+          "count": 36106
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "fineweb_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 36570992
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 207,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": false,
+      "tokens": 8515669,
+      "words": 5907815,
+      "characters_including_whitespace": 36345483,
+      "non_whitespace_characters": 30433466,
+      "utf8_bytes": 36570992,
+      "tokens_per_word": 1.441424452187484,
+      "tokens_per_nonspace_character": 0.27981265755270857,
+      "bytes_per_token": 4.294553017502206,
+      "tokens_per_kb": 238.4415783963421,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 15019,
+      "vocabulary_utilization": 0.46934375,
+      "average_tokens_per_sentence": 23.37186744993529,
+      "sentence_count": 365477,
+      "sentences_with_offset_alignment": 365477,
+      "words_with_offset_alignment": 5907815,
+      "fragmented_word_count": 3179405,
+      "fragmented_word_rate": 0.5381693570296294,
+      "average_pieces_per_aligned_word": 1.779643066006637,
+      "raw_roundtrip_exact_documents": 9995,
+      "raw_roundtrip_exact_rate": 0.9995,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'",
+          "decoded_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'"
+        },
+        {
+          "input_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'",
+          "decoded_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'"
+        },
+        {
+          "input_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '",
+          "decoded_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '"
+        },
+        {
+          "input_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإيران تبني لحزب الله مصانع أسلحة في لبنان منهم واحد في الهرمل وآخر على الساحل بين صيدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'",
+          "decoded_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإیران تبنی لحزب الله مصانع أسلحة فی لبنان منهم واحد فی الهرمل وآخر علی الساحل بین صیدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'"
+        },
+        {
+          "input_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زيتون مشوي محشي لبنة سوري\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '",
+          "decoded_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زیتون مشوی محشی لبنة سوری\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.8687440999910905,
+      "offset_encoding_seconds": 3.1256464999933087,
+      "decode_seconds": 0.21174019994487026,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 42096391.791754395,
+      "encode_MB_per_second": 42.09639179175439,
+      "encode_tokens_per_second": 9802275.49181322,
+      "decode_tokens_per_second": 40217535.46193487,
+      "decode_input_bytes_per_second": 172716338.27455443,
+      "top_20_token_ids": [
+        {
+          "token_id": 44,
+          "count": 295165
+        },
+        {
+          "token_id": 46,
+          "count": 287023
+        },
+        {
+          "token_id": 315,
+          "count": 254778
+        },
+        {
+          "token_id": 378,
+          "count": 183327
+        },
+        {
+          "token_id": 380,
+          "count": 168553
+        },
+        {
+          "token_id": 10,
+          "count": 167940
+        },
+        {
+          "token_id": 377,
+          "count": 142387
+        },
+        {
+          "token_id": 288,
+          "count": 124784
+        },
+        {
+          "token_id": 375,
+          "count": 91375
+        },
+        {
+          "token_id": 45,
+          "count": 81789
+        },
+        {
+          "token_id": 477,
+          "count": 65763
+        },
+        {
+          "token_id": 476,
+          "count": 65524
+        },
+        {
+          "token_id": 115,
+          "count": 54663
+        },
+        {
+          "token_id": 551,
+          "count": 54111
+        },
+        {
+          "token_id": 473,
+          "count": 53837
+        },
+        {
+          "token_id": 729,
+          "count": 53782
+        },
+        {
+          "token_id": 539,
+          "count": 48366
+        },
+        {
+          "token_id": 492,
+          "count": 40249
+        },
+        {
+          "token_id": 710,
+          "count": 39654
+        },
+        {
+          "token_id": 637,
+          "count": 36106
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "finewiki_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 50618752
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 11555702,
+      "words": 5062680,
+      "characters_including_whitespace": 50165122,
+      "non_whitespace_characters": 28490926,
+      "utf8_bytes": 50618752,
+      "tokens_per_word": 2.282526645966168,
+      "tokens_per_nonspace_character": 0.4055923629860258,
+      "bytes_per_token": 4.380413409760826,
+      "tokens_per_kb": 233.76788997089457,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 14509,
+      "vocabulary_utilization": 0.45340625,
+      "average_tokens_per_sentence": 19.418284612126808,
+      "sentence_count": 587937,
+      "sentences_with_offset_alignment": 587937,
+      "words_with_offset_alignment": 5062680,
+      "fragmented_word_count": 2682437,
+      "fragmented_word_rate": 0.5298452598228606,
+      "average_pieces_per_aligned_word": 1.879534949868449,
+      "raw_roundtrip_exact_documents": 9986,
+      "raw_roundtrip_exact_rate": 0.9986,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'# 12th Magritte Awards\\nThe 12th Magritte Awards ceremony, presented by the Académie André Delvaux, honored the best films of 2022 in Belgium. It took place on 4 March 2023, at the Théâtre National, in the historic site of Marais-Jacqmain, B'",
+          "decoded_preview": "'# 12th Magritte Awards\\nThe 12th Magritte Awards ceremony, presented by the Académie André Delvaux, honored the best films of 2022 in Belgium. It took place on 4 March 2023, at the Théâtre National, in the historic site of Marais-Jacqmain, B'"
+        },
+        {
+          "input_preview": "'# 10th Berlin International Film Festival\\nThe 10th annual Berlin International Film Festival was held from 24 June to 5 July 1960.\\nThe Golden Bear was awarded to El Lazarillo de Tormes directed by César Fernández Ardavín.\\n\\n## Juries\\nThe fol'",
+          "decoded_preview": "'# 10th Berlin International Film Festival\\nThe 10th annual Berlin International Film Festival was held from 24 June to 5 July 1960.\\nThe Golden Bear was awarded to El Lazarillo de Tormes directed by César Fernández Ardavín.\\n\\n## Juries\\nThe fol'"
+        },
+        {
+          "input_preview": "'# 12th Berlin International Film Festival\\nThe 12th annual Berlin International Film Festival was held from 22 June to 3 July 1962.\\nThe Golden Bear was awarded to A Kind of Loving directed by John Schlesinger.\\n\\n## Juries\\nThe following people'",
+          "decoded_preview": "'# 12th Berlin International Film Festival\\nThe 12th annual Berlin International Film Festival was held from 22 June to 3 July 1962.\\nThe Golden Bear was awarded to A Kind of Loving directed by John Schlesinger.\\n\\n## Juries\\nThe following people'"
+        },
+        {
+          "input_preview": "'# 17th Arabian Gulf Cup\\nThe 17th Arabian Gulf Cup (Arabic: كأس الخليج العربي) was held in Qatar between 10 and 24 December 2004.  It marked the return of the Iraqi National team back to the competition,\\nfollowing the fall of Saddam Hussein.'",
+          "decoded_preview": "'# 17th Arabian Gulf Cup\\nThe 17th Arabian Gulf Cup (Arabic: کأس الخلیج العربی) was held in Qatar between 10 and 24 December 2004.  It marked the return of the Iraqi National team back to the competition,\\nfollowing the fall of Saddam Hussein.'"
+        },
+        {
+          "input_preview": "'# 11th Arabian Gulf Cup\\nThe 11th Arabian Gulf Cup (Arabic: كأس الخليج العربي) was held in Qatar, in November 1992.\\nThe tournament was won by Qatar for the first time.\\nIraq were excluded from the tournament because of the invasion of Kuwait.'",
+          "decoded_preview": "'# 11th Arabian Gulf Cup\\nThe 11th Arabian Gulf Cup (Arabic: کأس الخلیج العربی) was held in Qatar, in November 1992.\\nThe tournament was won by Qatar for the first time.\\nIraq were excluded from the tournament because of the invasion of Kuwait.'"
+        },
+        {
+          "input_preview": "'# 18 February Stadium\\n18 February Stadium (Arabic: ملعب 18 فبراير), or Stade du 18-février, is a multi-use stadium in Biskra, Algeria. It is currently used mostly for football matches and it is the home ground of football club US Biskra. Th'",
+          "decoded_preview": "'# 18 February Stadium\\n18 February Stadium (Arabic: ملعب 18 فبرایر), or Stade du 18-février, is a multi-use stadium in Biskra, Algeria. It is currently used mostly for football matches and it is the home ground of football club US Biskra. Th'"
+        },
+        {
+          "input_preview": "\"# 1922–1924 Iraqi Constituent Assembly election\\nElections to a Constituent Assembly (Arabic: المجلس التأسيسي, al-Majlis al-Ta’seessy) were held in Iraq between 24 October 1922 and 25 February 1924, electing the country's first parliament. T\"",
+          "decoded_preview": "\"# 1922–1924 Iraqi Constituent Assembly election\\nElections to a Constituent Assembly (Arabic: المجلس التأسیسی, al-Majlis al-Ta’seessy) were held in Iraq between 24 October 1922 and 25 February 1924, electing the country's first parliament. T\""
+        },
+        {
+          "input_preview": "'# 1260s\\nThe 1260s is the decade starting January 1, 1260 and ending December 31, 1269.\\n\\n## Events\\n\\n### 1260\\n\\n#### By place\\n\\n###### Africa\\n- October 24 – Saif ad-Din Qutuz, Mamluk sultan of Egypt, is assassinated by Baibars, who seizes power'",
+          "decoded_preview": "'# 1260s\\nThe 1260s is the decade starting January 1, 1260 and ending December 31, 1269.\\n\\n## Events\\n\\n### 1260\\n\\n#### By place\\n\\n###### Africa\\n- October 24 – Saif ad-Din Qutuz, Mamluk sultan of Egypt, is assassinated by Baibars, who seizes power'"
+        },
+        {
+          "input_preview": "'# 18th Arabian Gulf Cup\\nThe 18th Arabian Gulf Cup (Arabic: was the كأس الخليج العربي) 18th edition of the Arabian Gulf Cup. It took place in Abu Dhabi, United Arab Emirates from 17 to 30 January 2007.\\nThe tournament was won by hosts UAE, wh'",
+          "decoded_preview": "'# 18th Arabian Gulf Cup\\nThe 18th Arabian Gulf Cup (Arabic: was the کأس الخلیج العربی) 18th edition of the Arabian Gulf Cup. It took place in Abu Dhabi, United Arab Emirates from 17 to 30 January 2007.\\nThe tournament was won by hosts UAE, wh'"
+        },
+        {
+          "input_preview": "'# 12th GCC Club Championship\\nThe 12th GCC Club Championship (Arabic: بطولة الأنديـة الخليجية أبطال الدوري) was the twelfth edition of the GCC Club Championship for clubs of the Gulf Cooperation Council nations. It started on 5 December and '",
+          "decoded_preview": "'# 12th GCC Club Championship\\nThe 12th GCC Club Championship (Arabic: بطولة الأندیة الخلیجیة أبطال الدوری) was the twelfth edition of the GCC Club Championship for clubs of the Gulf Cooperation Council nations. It started on 5 December and f'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.7645922000583596,
+      "offset_encoding_seconds": 4.994024599999648,
+      "decode_seconds": 0.2776036999775897,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 28685807.405431073,
+      "encode_MB_per_second": 28.685807405431074,
+      "encode_tokens_per_second": 6548652.997342856,
+      "decode_tokens_per_second": 41626613.76967549,
+      "decode_input_bytes_per_second": 182341777.15962118,
+      "top_20_token_ids": [
+        {
+          "token_id": 321,
+          "count": 1217400
+        },
+        {
+          "token_id": 10,
+          "count": 425048
+        },
+        {
+          "token_id": 46,
+          "count": 294080
+        },
+        {
+          "token_id": 44,
+          "count": 274730
+        },
+        {
+          "token_id": 32,
+          "count": 236636
+        },
+        {
+          "token_id": 315,
+          "count": 191536
+        },
+        {
+          "token_id": 45,
+          "count": 186313
+        },
+        {
+          "token_id": 124,
+          "count": 171412
+        },
+        {
+          "token_id": 378,
+          "count": 124693
+        },
+        {
+          "token_id": 405,
+          "count": 112560
+        },
+        {
+          "token_id": 41,
+          "count": 85146
+        },
+        {
+          "token_id": 379,
+          "count": 84418
+        },
+        {
+          "token_id": 759,
+          "count": 76131
+        },
+        {
+          "token_id": 376,
+          "count": 71849
+        },
+        {
+          "token_id": 259,
+          "count": 71799
+        },
+        {
+          "token_id": 962,
+          "count": 69996
+        },
+        {
+          "token_id": 267,
+          "count": 54436
+        },
+        {
+          "token_id": 381,
+          "count": 54417
+        },
+        {
+          "token_id": 543,
+          "count": 49161
+        },
+        {
+          "token_id": 409,
+          "count": 48698
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_48k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "finewiki_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 50618752
+      },
+      "vocab_size": 48000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 11050111,
+      "words": 5062680,
+      "characters_including_whitespace": 50165122,
+      "non_whitespace_characters": 28490926,
+      "utf8_bytes": 50618752,
+      "tokens_per_word": 2.1826603696066114,
+      "tokens_per_nonspace_character": 0.3878466779212441,
+      "bytes_per_token": 4.580836518293798,
+      "tokens_per_kb": 223.53995736599748,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 47999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 21894,
+      "vocabulary_utilization": 0.456125,
+      "average_tokens_per_sentence": 18.590707847949695,
+      "sentence_count": 587937,
+      "sentences_with_offset_alignment": 587937,
+      "words_with_offset_alignment": 5062680,
+      "fragmented_word_count": 2569171,
+      "fragmented_word_rate": 0.5074725244336992,
+      "average_pieces_per_aligned_word": 1.8176908277829134,
+      "raw_roundtrip_exact_documents": 9986,
+      "raw_roundtrip_exact_rate": 0.9986,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'# 12th Magritte Awards\\nThe 12th Magritte Awards ceremony, presented by the Académie André Delvaux, honored the best films of 2022 in Belgium. It took place on 4 March 2023, at the Théâtre National, in the historic site of Marais-Jacqmain, B'",
+          "decoded_preview": "'# 12th Magritte Awards\\nThe 12th Magritte Awards ceremony, presented by the Académie André Delvaux, honored the best films of 2022 in Belgium. It took place on 4 March 2023, at the Théâtre National, in the historic site of Marais-Jacqmain, B'"
+        },
+        {
+          "input_preview": "'# 10th Berlin International Film Festival\\nThe 10th annual Berlin International Film Festival was held from 24 June to 5 July 1960.\\nThe Golden Bear was awarded to El Lazarillo de Tormes directed by César Fernández Ardavín.\\n\\n## Juries\\nThe fol'",
+          "decoded_preview": "'# 10th Berlin International Film Festival\\nThe 10th annual Berlin International Film Festival was held from 24 June to 5 July 1960.\\nThe Golden Bear was awarded to El Lazarillo de Tormes directed by César Fernández Ardavín.\\n\\n## Juries\\nThe fol'"
+        },
+        {
+          "input_preview": "'# 12th Berlin International Film Festival\\nThe 12th annual Berlin International Film Festival was held from 22 June to 3 July 1962.\\nThe Golden Bear was awarded to A Kind of Loving directed by John Schlesinger.\\n\\n## Juries\\nThe following people'",
+          "decoded_preview": "'# 12th Berlin International Film Festival\\nThe 12th annual Berlin International Film Festival was held from 22 June to 3 July 1962.\\nThe Golden Bear was awarded to A Kind of Loving directed by John Schlesinger.\\n\\n## Juries\\nThe following people'"
+        },
+        {
+          "input_preview": "'# 17th Arabian Gulf Cup\\nThe 17th Arabian Gulf Cup (Arabic: كأس الخليج العربي) was held in Qatar between 10 and 24 December 2004.  It marked the return of the Iraqi National team back to the competition,\\nfollowing the fall of Saddam Hussein.'",
+          "decoded_preview": "'# 17th Arabian Gulf Cup\\nThe 17th Arabian Gulf Cup (Arabic: کأس الخلیج العربی) was held in Qatar between 10 and 24 December 2004.  It marked the return of the Iraqi National team back to the competition,\\nfollowing the fall of Saddam Hussein.'"
+        },
+        {
+          "input_preview": "'# 11th Arabian Gulf Cup\\nThe 11th Arabian Gulf Cup (Arabic: كأس الخليج العربي) was held in Qatar, in November 1992.\\nThe tournament was won by Qatar for the first time.\\nIraq were excluded from the tournament because of the invasion of Kuwait.'",
+          "decoded_preview": "'# 11th Arabian Gulf Cup\\nThe 11th Arabian Gulf Cup (Arabic: کأس الخلیج العربی) was held in Qatar, in November 1992.\\nThe tournament was won by Qatar for the first time.\\nIraq were excluded from the tournament because of the invasion of Kuwait.'"
+        },
+        {
+          "input_preview": "'# 18 February Stadium\\n18 February Stadium (Arabic: ملعب 18 فبراير), or Stade du 18-février, is a multi-use stadium in Biskra, Algeria. It is currently used mostly for football matches and it is the home ground of football club US Biskra. Th'",
+          "decoded_preview": "'# 18 February Stadium\\n18 February Stadium (Arabic: ملعب 18 فبرایر), or Stade du 18-février, is a multi-use stadium in Biskra, Algeria. It is currently used mostly for football matches and it is the home ground of football club US Biskra. Th'"
+        },
+        {
+          "input_preview": "\"# 1922–1924 Iraqi Constituent Assembly election\\nElections to a Constituent Assembly (Arabic: المجلس التأسيسي, al-Majlis al-Ta’seessy) were held in Iraq between 24 October 1922 and 25 February 1924, electing the country's first parliament. T\"",
+          "decoded_preview": "\"# 1922–1924 Iraqi Constituent Assembly election\\nElections to a Constituent Assembly (Arabic: المجلس التأسیسی, al-Majlis al-Ta’seessy) were held in Iraq between 24 October 1922 and 25 February 1924, electing the country's first parliament. T\""
+        },
+        {
+          "input_preview": "'# 1260s\\nThe 1260s is the decade starting January 1, 1260 and ending December 31, 1269.\\n\\n## Events\\n\\n### 1260\\n\\n#### By place\\n\\n###### Africa\\n- October 24 – Saif ad-Din Qutuz, Mamluk sultan of Egypt, is assassinated by Baibars, who seizes power'",
+          "decoded_preview": "'# 1260s\\nThe 1260s is the decade starting January 1, 1260 and ending December 31, 1269.\\n\\n## Events\\n\\n### 1260\\n\\n#### By place\\n\\n###### Africa\\n- October 24 – Saif ad-Din Qutuz, Mamluk sultan of Egypt, is assassinated by Baibars, who seizes power'"
+        },
+        {
+          "input_preview": "'# 18th Arabian Gulf Cup\\nThe 18th Arabian Gulf Cup (Arabic: was the كأس الخليج العربي) 18th edition of the Arabian Gulf Cup. It took place in Abu Dhabi, United Arab Emirates from 17 to 30 January 2007.\\nThe tournament was won by hosts UAE, wh'",
+          "decoded_preview": "'# 18th Arabian Gulf Cup\\nThe 18th Arabian Gulf Cup (Arabic: was the کأس الخلیج العربی) 18th edition of the Arabian Gulf Cup. It took place in Abu Dhabi, United Arab Emirates from 17 to 30 January 2007.\\nThe tournament was won by hosts UAE, wh'"
+        },
+        {
+          "input_preview": "'# 12th GCC Club Championship\\nThe 12th GCC Club Championship (Arabic: بطولة الأنديـة الخليجية أبطال الدوري) was the twelfth edition of the GCC Club Championship for clubs of the Gulf Cooperation Council nations. It started on 5 December and '",
+          "decoded_preview": "'# 12th GCC Club Championship\\nThe 12th GCC Club Championship (Arabic: بطولة الأندیة الخلیجیة أبطال الدوری) was the twelfth edition of the GCC Club Championship for clubs of the Gulf Cooperation Council nations. It started on 5 December and f'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.7201917999000216,
+      "offset_encoding_seconds": 4.849044500038872,
+      "decode_seconds": 0.26878069999020227,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 29426225.612133477,
+      "encode_MB_per_second": 29.42622561213348,
+      "encode_tokens_per_second": 6423766.815213419,
+      "decode_tokens_per_second": 41111995.766075484,
+      "decode_input_bytes_per_second": 188327331.5451786,
+      "top_20_token_ids": [
+        {
+          "token_id": 321,
+          "count": 1217400
+        },
+        {
+          "token_id": 10,
+          "count": 425047
+        },
+        {
+          "token_id": 46,
+          "count": 293632
+        },
+        {
+          "token_id": 44,
+          "count": 274407
+        },
+        {
+          "token_id": 32,
+          "count": 235494
+        },
+        {
+          "token_id": 315,
+          "count": 190965
+        },
+        {
+          "token_id": 45,
+          "count": 185641
+        },
+        {
+          "token_id": 124,
+          "count": 171412
+        },
+        {
+          "token_id": 378,
+          "count": 124693
+        },
+        {
+          "token_id": 405,
+          "count": 112471
+        },
+        {
+          "token_id": 41,
+          "count": 85037
+        },
+        {
+          "token_id": 379,
+          "count": 84418
+        },
+        {
+          "token_id": 759,
+          "count": 76131
+        },
+        {
+          "token_id": 259,
+          "count": 71799
+        },
+        {
+          "token_id": 376,
+          "count": 71532
+        },
+        {
+          "token_id": 962,
+          "count": 69996
+        },
+        {
+          "token_id": 267,
+          "count": 54359
+        },
+        {
+          "token_id": 381,
+          "count": 54223
+        },
+        {
+          "token_id": 543,
+          "count": 48901
+        },
+        {
+          "token_id": 409,
+          "count": 48698
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "gpt2_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "finewiki_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 50618752
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 0,
+      "pretokenizer": "gpt2",
+      "zwnj_lexicon_present": false,
+      "tokens": 11481666,
+      "words": 5062680,
+      "characters_including_whitespace": 50165122,
+      "non_whitespace_characters": 28490926,
+      "utf8_bytes": 50618752,
+      "tokens_per_word": 2.2679027708644433,
+      "tokens_per_nonspace_character": 0.40299378124810686,
+      "bytes_per_token": 4.4086591614840565,
+      "tokens_per_kb": 232.27016707168127,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 15286,
+      "vocabulary_utilization": 0.4776875,
+      "average_tokens_per_sentence": 19.29717129556398,
+      "sentence_count": 587937,
+      "sentences_with_offset_alignment": 587937,
+      "words_with_offset_alignment": 5062680,
+      "fragmented_word_count": 2665025,
+      "fragmented_word_rate": 0.5264059747011465,
+      "average_pieces_per_aligned_word": 1.8703834727851651,
+      "raw_roundtrip_exact_documents": 10000,
+      "raw_roundtrip_exact_rate": 1.0,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.7090356000189786,
+      "offset_encoding_seconds": 4.639330699986203,
+      "decode_seconds": 0.2718673999870589,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 29618313.39232365,
+      "encode_MB_per_second": 29.61831339232365,
+      "encode_tokens_per_second": 6718213.476578544,
+      "decode_tokens_per_second": 42232595.74537637,
+      "decode_input_bytes_per_second": 186189120.14610612,
+      "top_20_token_ids": [
+        {
+          "token_id": 322,
+          "count": 1217400
+        },
+        {
+          "token_id": 10,
+          "count": 425048
+        },
+        {
+          "token_id": 46,
+          "count": 293887
+        },
+        {
+          "token_id": 44,
+          "count": 274708
+        },
+        {
+          "token_id": 32,
+          "count": 236584
+        },
+        {
+          "token_id": 315,
+          "count": 191536
+        },
+        {
+          "token_id": 45,
+          "count": 186300
+        },
+        {
+          "token_id": 124,
+          "count": 171412
+        },
+        {
+          "token_id": 376,
+          "count": 124693
+        },
+        {
+          "token_id": 402,
+          "count": 112557
+        },
+        {
+          "token_id": 41,
+          "count": 85133
+        },
+        {
+          "token_id": 377,
+          "count": 84418
+        },
+        {
+          "token_id": 753,
+          "count": 76131
+        },
+        {
+          "token_id": 375,
+          "count": 71833
+        },
+        {
+          "token_id": 259,
+          "count": 71799
+        },
+        {
+          "token_id": 950,
+          "count": 69996
+        },
+        {
+          "token_id": 267,
+          "count": 54436
+        },
+        {
+          "token_id": 380,
+          "count": 54417
+        },
+        {
+          "token_id": 545,
+          "count": 49047
+        },
+        {
+          "token_id": 407,
+          "count": 48698
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "finewiki_english",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 50618752
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 207,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": false,
+      "tokens": 11517847,
+      "words": 5062680,
+      "characters_including_whitespace": 50165122,
+      "non_whitespace_characters": 28490926,
+      "utf8_bytes": 50618752,
+      "tokens_per_word": 2.275049380960282,
+      "tokens_per_nonspace_character": 0.4042636943425426,
+      "bytes_per_token": 4.394810245352278,
+      "tokens_per_kb": 233.0020962982256,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 14928,
+      "vocabulary_utilization": 0.4665,
+      "average_tokens_per_sentence": 19.35621163492007,
+      "sentence_count": 587937,
+      "sentences_with_offset_alignment": 587937,
+      "words_with_offset_alignment": 5062680,
+      "fragmented_word_count": 2673790,
+      "fragmented_word_rate": 0.5281372711686301,
+      "average_pieces_per_aligned_word": 1.8749895312364202,
+      "raw_roundtrip_exact_documents": 9986,
+      "raw_roundtrip_exact_rate": 0.9986,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "'# 12th Magritte Awards\\nThe 12th Magritte Awards ceremony, presented by the Académie André Delvaux, honored the best films of 2022 in Belgium. It took place on 4 March 2023, at the Théâtre National, in the historic site of Marais-Jacqmain, B'",
+          "decoded_preview": "'# 12th Magritte Awards\\nThe 12th Magritte Awards ceremony, presented by the Académie André Delvaux, honored the best films of 2022 in Belgium. It took place on 4 March 2023, at the Théâtre National, in the historic site of Marais-Jacqmain, B'"
+        },
+        {
+          "input_preview": "'# 10th Berlin International Film Festival\\nThe 10th annual Berlin International Film Festival was held from 24 June to 5 July 1960.\\nThe Golden Bear was awarded to El Lazarillo de Tormes directed by César Fernández Ardavín.\\n\\n## Juries\\nThe fol'",
+          "decoded_preview": "'# 10th Berlin International Film Festival\\nThe 10th annual Berlin International Film Festival was held from 24 June to 5 July 1960.\\nThe Golden Bear was awarded to El Lazarillo de Tormes directed by César Fernández Ardavín.\\n\\n## Juries\\nThe fol'"
+        },
+        {
+          "input_preview": "'# 12th Berlin International Film Festival\\nThe 12th annual Berlin International Film Festival was held from 22 June to 3 July 1962.\\nThe Golden Bear was awarded to A Kind of Loving directed by John Schlesinger.\\n\\n## Juries\\nThe following people'",
+          "decoded_preview": "'# 12th Berlin International Film Festival\\nThe 12th annual Berlin International Film Festival was held from 22 June to 3 July 1962.\\nThe Golden Bear was awarded to A Kind of Loving directed by John Schlesinger.\\n\\n## Juries\\nThe following people'"
+        },
+        {
+          "input_preview": "'# 17th Arabian Gulf Cup\\nThe 17th Arabian Gulf Cup (Arabic: كأس الخليج العربي) was held in Qatar between 10 and 24 December 2004.  It marked the return of the Iraqi National team back to the competition,\\nfollowing the fall of Saddam Hussein.'",
+          "decoded_preview": "'# 17th Arabian Gulf Cup\\nThe 17th Arabian Gulf Cup (Arabic: کأس الخلیج العربی) was held in Qatar between 10 and 24 December 2004.  It marked the return of the Iraqi National team back to the competition,\\nfollowing the fall of Saddam Hussein.'"
+        },
+        {
+          "input_preview": "'# 11th Arabian Gulf Cup\\nThe 11th Arabian Gulf Cup (Arabic: كأس الخليج العربي) was held in Qatar, in November 1992.\\nThe tournament was won by Qatar for the first time.\\nIraq were excluded from the tournament because of the invasion of Kuwait.'",
+          "decoded_preview": "'# 11th Arabian Gulf Cup\\nThe 11th Arabian Gulf Cup (Arabic: کأس الخلیج العربی) was held in Qatar, in November 1992.\\nThe tournament was won by Qatar for the first time.\\nIraq were excluded from the tournament because of the invasion of Kuwait.'"
+        },
+        {
+          "input_preview": "'# 18 February Stadium\\n18 February Stadium (Arabic: ملعب 18 فبراير), or Stade du 18-février, is a multi-use stadium in Biskra, Algeria. It is currently used mostly for football matches and it is the home ground of football club US Biskra. Th'",
+          "decoded_preview": "'# 18 February Stadium\\n18 February Stadium (Arabic: ملعب 18 فبرایر), or Stade du 18-février, is a multi-use stadium in Biskra, Algeria. It is currently used mostly for football matches and it is the home ground of football club US Biskra. Th'"
+        },
+        {
+          "input_preview": "\"# 1922–1924 Iraqi Constituent Assembly election\\nElections to a Constituent Assembly (Arabic: المجلس التأسيسي, al-Majlis al-Ta’seessy) were held in Iraq between 24 October 1922 and 25 February 1924, electing the country's first parliament. T\"",
+          "decoded_preview": "\"# 1922–1924 Iraqi Constituent Assembly election\\nElections to a Constituent Assembly (Arabic: المجلس التأسیسی, al-Majlis al-Ta’seessy) were held in Iraq between 24 October 1922 and 25 February 1924, electing the country's first parliament. T\""
+        },
+        {
+          "input_preview": "'# 1260s\\nThe 1260s is the decade starting January 1, 1260 and ending December 31, 1269.\\n\\n## Events\\n\\n### 1260\\n\\n#### By place\\n\\n###### Africa\\n- October 24 – Saif ad-Din Qutuz, Mamluk sultan of Egypt, is assassinated by Baibars, who seizes power'",
+          "decoded_preview": "'# 1260s\\nThe 1260s is the decade starting January 1, 1260 and ending December 31, 1269.\\n\\n## Events\\n\\n### 1260\\n\\n#### By place\\n\\n###### Africa\\n- October 24 – Saif ad-Din Qutuz, Mamluk sultan of Egypt, is assassinated by Baibars, who seizes power'"
+        },
+        {
+          "input_preview": "'# 18th Arabian Gulf Cup\\nThe 18th Arabian Gulf Cup (Arabic: was the كأس الخليج العربي) 18th edition of the Arabian Gulf Cup. It took place in Abu Dhabi, United Arab Emirates from 17 to 30 January 2007.\\nThe tournament was won by hosts UAE, wh'",
+          "decoded_preview": "'# 18th Arabian Gulf Cup\\nThe 18th Arabian Gulf Cup (Arabic: was the کأس الخلیج العربی) 18th edition of the Arabian Gulf Cup. It took place in Abu Dhabi, United Arab Emirates from 17 to 30 January 2007.\\nThe tournament was won by hosts UAE, wh'"
+        },
+        {
+          "input_preview": "'# 12th GCC Club Championship\\nThe 12th GCC Club Championship (Arabic: بطولة الأنديـة الخليجية أبطال الدوري) was the twelfth edition of the GCC Club Championship for clubs of the Gulf Cooperation Council nations. It started on 5 December and '",
+          "decoded_preview": "'# 12th GCC Club Championship\\nThe 12th GCC Club Championship (Arabic: بطولة الأندیة الخلیجیة أبطال الدوری) was the twelfth edition of the GCC Club Championship for clubs of the Gulf Cooperation Council nations. It started on 5 December and f'"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 1.7738347000431531,
+      "offset_encoding_seconds": 5.003054700018765,
+      "decode_seconds": 0.2835095000200454,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 28536341.068741392,
+      "encode_MB_per_second": 28.536341068741393,
+      "encode_tokens_per_second": 6493190.712595598,
+      "decode_tokens_per_second": 40625964.91188351,
+      "decode_input_bytes_per_second": 178543406.8220678,
+      "top_20_token_ids": [
+        {
+          "token_id": 322,
+          "count": 1217400
+        },
+        {
+          "token_id": 10,
+          "count": 425048
+        },
+        {
+          "token_id": 46,
+          "count": 294080
+        },
+        {
+          "token_id": 44,
+          "count": 274708
+        },
+        {
+          "token_id": 32,
+          "count": 236584
+        },
+        {
+          "token_id": 315,
+          "count": 191536
+        },
+        {
+          "token_id": 45,
+          "count": 186313
+        },
+        {
+          "token_id": 124,
+          "count": 171412
+        },
+        {
+          "token_id": 377,
+          "count": 124693
+        },
+        {
+          "token_id": 401,
+          "count": 112557
+        },
+        {
+          "token_id": 41,
+          "count": 85146
+        },
+        {
+          "token_id": 378,
+          "count": 84418
+        },
+        {
+          "token_id": 761,
+          "count": 76131
+        },
+        {
+          "token_id": 375,
+          "count": 71833
+        },
+        {
+          "token_id": 259,
+          "count": 71799
+        },
+        {
+          "token_id": 954,
+          "count": 69996
+        },
+        {
+          "token_id": 267,
+          "count": 54436
+        },
+        {
+          "token_id": 380,
+          "count": 54417
+        },
+        {
+          "token_id": 548,
+          "count": 49161
+        },
+        {
+          "token_id": 407,
+          "count": 48698
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "naab_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 548304
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 89888,
+      "words": 63214,
+      "characters_including_whitespace": 310911,
+      "non_whitespace_characters": 234701,
+      "utf8_bytes": 548304,
+      "tokens_per_word": 1.4219634891005157,
+      "tokens_per_nonspace_character": 0.3829894205819319,
+      "bytes_per_token": 6.099857600569598,
+      "tokens_per_kb": 167.87277130934663,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 5141,
+      "vocabulary_utilization": 0.16065625,
+      "average_tokens_per_sentence": 4.150461615237462,
+      "sentence_count": 12023,
+      "sentences_with_offset_alignment": 12023,
+      "words_with_offset_alignment": 63214,
+      "fragmented_word_count": 21210,
+      "fragmented_word_rate": 0.3355269402347581,
+      "average_pieces_per_aligned_word": 1.3469010029423862,
+      "raw_roundtrip_exact_documents": 8910,
+      "raw_roundtrip_exact_rate": 0.891,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "' پس زودتر ردیفش کن دیگه ، خوب ؟ '",
+          "decoded_preview": "' پس زود\\u200cتر ردیفش کن دیگه ، خوب ؟ '"
+        },
+        {
+          "input_preview": "' من یکی از هوادارای پروپاقرص شما هستم '",
+          "decoded_preview": "' من یکی\\u200cاز هوادارای پروپاقرص شما هستم '"
+        },
+        {
+          "input_preview": "' فکر کردم اون ها می\\u200cخوان '",
+          "decoded_preview": "' فکر کردم اون\\u200cها می\\u200cخوان '"
+        },
+        {
+          "input_preview": "' خوبه ، واسه اینکه باید بگم ، عاشقش شدم '",
+          "decoded_preview": "' خوبه ، واسه این\\u200cکه باید بگم ، عاشقش شدم '"
+        },
+        {
+          "input_preview": "' ولی زیاد از اینکه داستان توی بدبختیه خوشم نیومد '",
+          "decoded_preview": "' ولی زیاد از این\\u200cکه داستان توی بدبختیه خوشم نیومد '"
+        },
+        {
+          "input_preview": "' آنتون راجع به این قضیه میدونه ؟ خوب ، اون هنوز توی راهه '",
+          "decoded_preview": "' آنتون راجع\\u200cبه این قضیه میدونه ؟ خوب ، اون هنوز توی راهه '"
+        },
+        {
+          "input_preview": "' تو تو یکی از اون دخترهایی که '",
+          "decoded_preview": "' تو تو یکی\\u200cاز اون دختر\\u200cهایی که '"
+        },
+        {
+          "input_preview": "' خیل خوشحالم که تو اینجایی '",
+          "decoded_preview": "' خیل خوشحالم که تو این\\u200cجایی '"
+        },
+        {
+          "input_preview": "' و یه بار از این که سردسته باشی لذت ببری ؟ '",
+          "decoded_preview": "' و یه بار از این\\u200cکه سردسته باشی لذت ببری ؟ '"
+        },
+        {
+          "input_preview": "' که داشتم این نقشه گنج ها رو میفروختم '",
+          "decoded_preview": "' که داشتم این نقشه گنج\\u200cها رو می\\u200cفروختم '"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.030184999968696502,
+      "offset_encoding_seconds": 0.0690758999726313,
+      "decode_seconds": 0.009872500045275956,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 18164783.851867527,
+      "encode_MB_per_second": 18.164783851867526,
+      "encode_tokens_per_second": 2977902.935008076,
+      "decode_tokens_per_second": 9104887.271488227,
+      "decode_input_bytes_per_second": 55538515.825316854,
+      "top_20_token_ids": [
+        {
+          "token_id": 32,
+          "count": 10000
+        },
+        {
+          "token_id": 531,
+          "count": 3798
+        },
+        {
+          "token_id": 347,
+          "count": 1923
+        },
+        {
+          "token_id": 2040,
+          "count": 1890
+        },
+        {
+          "token_id": 547,
+          "count": 1668
+        },
+        {
+          "token_id": 563,
+          "count": 1393
+        },
+        {
+          "token_id": 283,
+          "count": 1198
+        },
+        {
+          "token_id": 2513,
+          "count": 1028
+        },
+        {
+          "token_id": 455,
+          "count": 1025
+        },
+        {
+          "token_id": 500,
+          "count": 1017
+        },
+        {
+          "token_id": 356,
+          "count": 853
+        },
+        {
+          "token_id": 264,
+          "count": 848
+        },
+        {
+          "token_id": 306,
+          "count": 837
+        },
+        {
+          "token_id": 327,
+          "count": 821
+        },
+        {
+          "token_id": 3334,
+          "count": 637
+        },
+        {
+          "token_id": 377,
+          "count": 583
+        },
+        {
+          "token_id": 280,
+          "count": 566
+        },
+        {
+          "token_id": 262,
+          "count": 473
+        },
+        {
+          "token_id": 318,
+          "count": 455
+        },
+        {
+          "token_id": 972,
+          "count": 450
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "full_persian_48k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\full_persian_48k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "naab_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 548304
+      },
+      "vocab_size": 48000,
+      "normalization_flags": 463,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": true,
+      "tokens": 85826,
+      "words": 63214,
+      "characters_including_whitespace": 310911,
+      "non_whitespace_characters": 234701,
+      "utf8_bytes": 548304,
+      "tokens_per_word": 1.357705571550606,
+      "tokens_per_nonspace_character": 0.3656822936416973,
+      "bytes_per_token": 6.388553585160674,
+      "tokens_per_kb": 160.286673086463,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 47999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 5729,
+      "vocabulary_utilization": 0.11935416666666666,
+      "average_tokens_per_sentence": 3.961906346169841,
+      "sentence_count": 12023,
+      "sentences_with_offset_alignment": 12023,
+      "words_with_offset_alignment": 63214,
+      "fragmented_word_count": 20016,
+      "fragmented_word_rate": 0.31663871927104753,
+      "average_pieces_per_aligned_word": 1.3262093839972158,
+      "raw_roundtrip_exact_documents": 8910,
+      "raw_roundtrip_exact_rate": 0.891,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [
+        {
+          "input_preview": "' پس زودتر ردیفش کن دیگه ، خوب ؟ '",
+          "decoded_preview": "' پس زود\\u200cتر ردیفش کن دیگه ، خوب ؟ '"
+        },
+        {
+          "input_preview": "' من یکی از هوادارای پروپاقرص شما هستم '",
+          "decoded_preview": "' من یکی\\u200cاز هوادارای پروپاقرص شما هستم '"
+        },
+        {
+          "input_preview": "' فکر کردم اون ها می\\u200cخوان '",
+          "decoded_preview": "' فکر کردم اون\\u200cها می\\u200cخوان '"
+        },
+        {
+          "input_preview": "' خوبه ، واسه اینکه باید بگم ، عاشقش شدم '",
+          "decoded_preview": "' خوبه ، واسه این\\u200cکه باید بگم ، عاشقش شدم '"
+        },
+        {
+          "input_preview": "' ولی زیاد از اینکه داستان توی بدبختیه خوشم نیومد '",
+          "decoded_preview": "' ولی زیاد از این\\u200cکه داستان توی بدبختیه خوشم نیومد '"
+        },
+        {
+          "input_preview": "' آنتون راجع به این قضیه میدونه ؟ خوب ، اون هنوز توی راهه '",
+          "decoded_preview": "' آنتون راجع\\u200cبه این قضیه میدونه ؟ خوب ، اون هنوز توی راهه '"
+        },
+        {
+          "input_preview": "' تو تو یکی از اون دخترهایی که '",
+          "decoded_preview": "' تو تو یکی\\u200cاز اون دختر\\u200cهایی که '"
+        },
+        {
+          "input_preview": "' خیل خوشحالم که تو اینجایی '",
+          "decoded_preview": "' خیل خوشحالم که تو این\\u200cجایی '"
+        },
+        {
+          "input_preview": "' و یه بار از این که سردسته باشی لذت ببری ؟ '",
+          "decoded_preview": "' و یه بار از این\\u200cکه سردسته باشی لذت ببری ؟ '"
+        },
+        {
+          "input_preview": "' که داشتم این نقشه گنج ها رو میفروختم '",
+          "decoded_preview": "' که داشتم این نقشه گنج\\u200cها رو می\\u200cفروختم '"
+        }
+      ],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.029111099965120957,
+      "offset_encoding_seconds": 0.06710959998690669,
+      "decode_seconds": 0.009430299993255176,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 18834877.44045888,
+      "encode_MB_per_second": 18.83487744045888,
+      "encode_tokens_per_second": 2948222.5028539347,
+      "decode_tokens_per_second": 9101089.049275765,
+      "decode_input_bytes_per_second": 58142795.07461724,
+      "top_20_token_ids": [
+        {
+          "token_id": 32,
+          "count": 10000
+        },
+        {
+          "token_id": 531,
+          "count": 3798
+        },
+        {
+          "token_id": 347,
+          "count": 1923
+        },
+        {
+          "token_id": 2040,
+          "count": 1890
+        },
+        {
+          "token_id": 547,
+          "count": 1668
+        },
+        {
+          "token_id": 563,
+          "count": 1388
+        },
+        {
+          "token_id": 283,
+          "count": 1195
+        },
+        {
+          "token_id": 2513,
+          "count": 1028
+        },
+        {
+          "token_id": 500,
+          "count": 1012
+        },
+        {
+          "token_id": 455,
+          "count": 1007
+        },
+        {
+          "token_id": 306,
+          "count": 819
+        },
+        {
+          "token_id": 327,
+          "count": 817
+        },
+        {
+          "token_id": 356,
+          "count": 810
+        },
+        {
+          "token_id": 3334,
+          "count": 614
+        },
+        {
+          "token_id": 377,
+          "count": 578
+        },
+        {
+          "token_id": 264,
+          "count": 464
+        },
+        {
+          "token_id": 280,
+          "count": 461
+        },
+        {
+          "token_id": 1011,
+          "count": 417
+        },
+        {
+          "token_id": 35471,
+          "count": 375
+        },
+        {
+          "token_id": 5553,
+          "count": 371
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "gpt2_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\gpt2_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "naab_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 548304
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 0,
+      "pretokenizer": "gpt2",
+      "zwnj_lexicon_present": false,
+      "tokens": 97112,
+      "words": 63214,
+      "characters_including_whitespace": 310911,
+      "non_whitespace_characters": 234701,
+      "utf8_bytes": 548304,
+      "tokens_per_word": 1.5362419717151263,
+      "tokens_per_nonspace_character": 0.41376900822748947,
+      "bytes_per_token": 5.646099349205041,
+      "tokens_per_kb": 181.3641483556567,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 4797,
+      "vocabulary_utilization": 0.14990625,
+      "average_tokens_per_sentence": 4.455460367628712,
+      "sentence_count": 12023,
+      "sentences_with_offset_alignment": 12023,
+      "words_with_offset_alignment": 63214,
+      "fragmented_word_count": 23036,
+      "fragmented_word_rate": 0.3644129464991932,
+      "average_pieces_per_aligned_word": 1.3798842028664535,
+      "raw_roundtrip_exact_documents": 10000,
+      "raw_roundtrip_exact_rate": 1.0,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.019672800000080315,
+      "offset_encoding_seconds": 0.04811109998172469,
+      "decode_seconds": 0.009173899920824624,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 27871172.38002529,
+      "encode_MB_per_second": 27.871172380025293,
+      "encode_tokens_per_second": 4936358.830446278,
+      "decode_tokens_per_second": 10585683.38853982,
+      "decode_input_bytes_per_second": 59767820.0909253,
+      "top_20_token_ids": [
+        {
+          "token_id": 32,
+          "count": 10000
+        },
+        {
+          "token_id": 292,
+          "count": 4545
+        },
+        {
+          "token_id": 532,
+          "count": 3798
+        },
+        {
+          "token_id": 321,
+          "count": 2879
+        },
+        {
+          "token_id": 346,
+          "count": 2017
+        },
+        {
+          "token_id": 2014,
+          "count": 1890
+        },
+        {
+          "token_id": 551,
+          "count": 1668
+        },
+        {
+          "token_id": 440,
+          "count": 1402
+        },
+        {
+          "token_id": 282,
+          "count": 1167
+        },
+        {
+          "token_id": 2520,
+          "count": 1029
+        },
+        {
+          "token_id": 480,
+          "count": 1015
+        },
+        {
+          "token_id": 457,
+          "count": 1014
+        },
+        {
+          "token_id": 307,
+          "count": 959
+        },
+        {
+          "token_id": 359,
+          "count": 932
+        },
+        {
+          "token_id": 320,
+          "count": 892
+        },
+        {
+          "token_id": 269,
+          "count": 776
+        },
+        {
+          "token_id": 3174,
+          "count": 621
+        },
+        {
+          "token_id": 374,
+          "count": 580
+        },
+        {
+          "token_id": 283,
+          "count": 554
+        },
+        {
+          "token_id": 974,
+          "count": 551
+        }
+      ],
+      "parquet_batch_size": 16000
+    },
+    {
+      "tokenizer": "persian_32k",
+      "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+      "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+      "model_format": "hekmat_native_htok",
+      "loader": "HekmatTokenizer.from_file",
+      "dataset": "naab_persian",
+      "documents": 10000,
+      "parquet_files": 1,
+      "documents_per_file": {
+        "part-000000.parquet": 10000
+      },
+      "bytes_per_file": {
+        "part-000000.parquet": 548304
+      },
+      "vocab_size": 32000,
+      "normalization_flags": 207,
+      "pretokenizer": "persian",
+      "zwnj_lexicon_present": false,
+      "tokens": 90523,
+      "words": 63214,
+      "characters_including_whitespace": 310911,
+      "non_whitespace_characters": 234701,
+      "utf8_bytes": 548304,
+      "tokens_per_word": 1.4320087322428576,
+      "tokens_per_nonspace_character": 0.38569499064767515,
+      "bytes_per_token": 6.057068369364692,
+      "tokens_per_kb": 169.05868277451924,
+      "unknown_token_status": "measured",
+      "unknown_token_id": 31999,
+      "unknown_token_count": 0,
+      "unknown_token_rate": 0.0,
+      "unique_token_ids_used": 4997,
+      "vocabulary_utilization": 0.15615625,
+      "average_tokens_per_sentence": 4.185145138484571,
+      "sentence_count": 12023,
+      "sentences_with_offset_alignment": 12023,
+      "words_with_offset_alignment": 63214,
+      "fragmented_word_count": 21445,
+      "fragmented_word_rate": 0.33924447116145157,
+      "average_pieces_per_aligned_word": 1.3503179675388364,
+      "raw_roundtrip_exact_documents": 10000,
+      "raw_roundtrip_exact_rate": 1.0,
+      "normalized_roundtrip_exact_documents": 10000,
+      "normalized_roundtrip_exact_rate": 1.0,
+      "roundtrip_documents_checked": 10000,
+      "raw_roundtrip_mismatch_examples": [],
+      "normalized_roundtrip_mismatch_examples": [],
+      "encode_seconds": 0.0214318000134881,
+      "offset_encoding_seconds": 0.055135499968855584,
+      "decode_seconds": 0.0092488999816851,
+      "offset_id_mismatch_documents": 0,
+      "encode_bytes_per_second": 25583665.378312834,
+      "encode_MB_per_second": 25.583665378312833,
+      "encode_tokens_per_second": 4223770.282618789,
+      "decode_tokens_per_second": 9787434.200743428,
+      "decode_input_bytes_per_second": 59283158.11456121,
+      "top_20_token_ids": [
+        {
+          "token_id": 32,
+          "count": 10000
+        },
+        {
+          "token_id": 533,
+          "count": 3798
+        },
+        {
+          "token_id": 343,
+          "count": 2017
+        },
+        {
+          "token_id": 2021,
+          "count": 1890
+        },
+        {
+          "token_id": 553,
+          "count": 1668
+        },
+        {
+          "token_id": 443,
+          "count": 1402
+        },
+        {
+          "token_id": 282,
+          "count": 1170
+        },
+        {
+          "token_id": 2500,
+          "count": 1028
+        },
+        {
+          "token_id": 482,
+          "count": 1015
+        },
+        {
+          "token_id": 459,
+          "count": 1014
+        },
+        {
+          "token_id": 307,
+          "count": 930
+        },
+        {
+          "token_id": 353,
+          "count": 908
+        },
+        {
+          "token_id": 321,
+          "count": 892
+        },
+        {
+          "token_id": 269,
+          "count": 808
+        },
+        {
+          "token_id": 3188,
+          "count": 637
+        },
+        {
+          "token_id": 399,
+          "count": 608
+        },
+        {
+          "token_id": 374,
+          "count": 579
+        },
+        {
+          "token_id": 283,
+          "count": 550
+        },
+        {
+          "token_id": 314,
+          "count": 455
+        },
+        {
+          "token_id": 1508,
+          "count": 431
+        }
+      ],
+      "parquet_batch_size": 16000
+    }
+  ],
+  "failures": []
+}

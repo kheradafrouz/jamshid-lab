@@ -1,0 +1,162 @@
+{
+  "tokenizer": "persian_32k",
+  "tokenizer_path": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k",
+  "model_file": "E:\\Project\\Jamshid\\laboratory\\tokenizer\\v0.1\\tokenizer_dataset\\models\\persian_32k\\hekmat.htok",
+  "model_format": "hekmat_native_htok",
+  "loader": "HekmatTokenizer.from_file",
+  "dataset": "fineweb_english",
+  "documents": 10000,
+  "parquet_files": 1,
+  "documents_per_file": {
+    "part-000000.parquet": 10000
+  },
+  "bytes_per_file": {
+    "part-000000.parquet": 36570992
+  },
+  "vocab_size": 32000,
+  "normalization_flags": 207,
+  "pretokenizer": "persian",
+  "zwnj_lexicon_present": false,
+  "tokens": 8515669,
+  "words": 5907815,
+  "characters_including_whitespace": 36345483,
+  "non_whitespace_characters": 30433466,
+  "utf8_bytes": 36570992,
+  "tokens_per_word": 1.441424452187484,
+  "tokens_per_nonspace_character": 0.27981265755270857,
+  "bytes_per_token": 4.294553017502206,
+  "tokens_per_kb": 238.4415783963421,
+  "unknown_token_status": "measured",
+  "unknown_token_id": 31999,
+  "unknown_token_count": 0,
+  "unknown_token_rate": 0.0,
+  "unique_token_ids_used": 15019,
+  "vocabulary_utilization": 0.46934375,
+  "average_tokens_per_sentence": 23.37186744993529,
+  "sentence_count": 365477,
+  "sentences_with_offset_alignment": 365477,
+  "words_with_offset_alignment": 5907815,
+  "fragmented_word_count": 3179405,
+  "fragmented_word_rate": 0.5381693570296294,
+  "average_pieces_per_aligned_word": 1.779643066006637,
+  "raw_roundtrip_exact_documents": 9995,
+  "raw_roundtrip_exact_rate": 0.9995,
+  "normalized_roundtrip_exact_documents": 10000,
+  "normalized_roundtrip_exact_rate": 1.0,
+  "roundtrip_documents_checked": 10000,
+  "raw_roundtrip_mismatch_examples": [
+    {
+      "input_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'",
+      "decoded_preview": "'Mostbet App is a great betting platform with many bonuses for users. These requirements are designed to ensure that users have a seamless experience with the Mostbet app on their iOS devices. Download the Mostbet app for free from our websi'"
+    },
+    {
+      "input_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'",
+      "decoded_preview": "'CLASSIFICATIONS OF VERBS IN ARABIC LANGUAGE\\nBy: Yusuf Basirat Bolanle (Obakids Link TV)\\nIn our previous lessons we discussed The formation of A Complete Sentence and Parts of A Complete Sentence in Arabic Language. Today, we shall talk on t'"
+    },
+    {
+      "input_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '",
+      "decoded_preview": "'The game of Pai Gow is a centuries-old game that is widely popular in Morocco. The game originated in China and is believed to have been played in Morocco since the 15th century. As the game spread, it also became popular in other parts of '"
+    },
+    {
+      "input_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإيران تبني لحزب الله مصانع أسلحة في لبنان منهم واحد في الهرمل وآخر على الساحل بين صيدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'",
+      "decoded_preview": "'Report: Iran arms factory in Lebanon fortified against Israeli airstrikes\\nإیران تبنی لحزب الله مصانع أسلحة فی لبنان منهم واحد فی الهرمل وآخر علی الساحل بین صیدا وصور\\nFrench magazine Intelligence Online reports factory IRGC is building for H'"
+    },
+    {
+      "input_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زيتون مشوي محشي لبنة سوري\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '",
+      "decoded_preview": "'Grilled Olives Stuffed with Labneh Syria 250g | زیتون مشوی محشی لبنة سوری\\nIndulge in the bold flavors of Syria with our Grilled Olives Stuffed with Labneh. These savory olives are grilled to perfection, infusing them with a smoky aroma and '"
+    }
+  ],
+  "normalized_roundtrip_mismatch_examples": [],
+  "encode_seconds": 0.8687440999910905,
+  "offset_encoding_seconds": 3.1256464999933087,
+  "decode_seconds": 0.21174019994487026,
+  "offset_id_mismatch_documents": 0,
+  "encode_bytes_per_second": 42096391.791754395,
+  "encode_MB_per_second": 42.09639179175439,
+  "encode_tokens_per_second": 9802275.49181322,
+  "decode_tokens_per_second": 40217535.46193487,
+  "decode_input_bytes_per_second": 172716338.27455443,
+  "top_20_token_ids": [
+    {
+      "token_id": 44,
+      "count": 295165
+    },
+    {
+      "token_id": 46,
+      "count": 287023
+    },
+    {
+      "token_id": 315,
+      "count": 254778
+    },
+    {
+      "token_id": 378,
+      "count": 183327
+    },
+    {
+      "token_id": 380,
+      "count": 168553
+    },
+    {
+      "token_id": 10,
+      "count": 167940
+    },
+    {
+      "token_id": 377,
+      "count": 142387
+    },
+    {
+      "token_id": 288,
+      "count": 124784
+    },
+    {
+      "token_id": 375,
+      "count": 91375
+    },
+    {
+      "token_id": 45,
+      "count": 81789
+    },
+    {
+      "token_id": 477,
+      "count": 65763
+    },
+    {
+      "token_id": 476,
+      "count": 65524
+    },
+    {
+      "token_id": 115,
+      "count": 54663
+    },
+    {
+      "token_id": 551,
+      "count": 54111
+    },
+    {
+      "token_id": 473,
+      "count": 53837
+    },
+    {
+      "token_id": 729,
+      "count": 53782
+    },
+    {
+      "token_id": 539,
+      "count": 48366
+    },
+    {
+      "token_id": 492,
+      "count": 40249
+    },
+    {
+      "token_id": 710,
+      "count": 39654
+    },
+    {
+      "token_id": 637,
+      "count": 36106
+    }
+  ],
+  "parquet_batch_size": 16000
+}

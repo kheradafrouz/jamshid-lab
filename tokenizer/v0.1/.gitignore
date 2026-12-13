@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+tokenizer_dataset/
+tokenizer_benchmark_dataset/
+jamshid_tokenizer/
+benchmark_results/
+*.tmp
