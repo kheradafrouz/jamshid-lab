@@ -13,50 +13,119 @@ from datasets import load_dataset
 from tqdm.auto import tqdm
 
 
-# ==========================================
 # CONFIGURATION
-# ==========================================
 
-DATASET_NAME = "Zoomit Persian"
-
-DATASET_REPO = "AIgenius1/zoomit-persian-pretraining-dataset"
-
-DATASET_CONFIG = None
-
-DATASET_SPLIT = "train"
-
-DATASET_LIMIT = None
-# None = Download all available rows
+DATASET_LIMITS = {
+    "FineWeb English": 50_000,
+    "FineWiki English": 50_000,
+    "CulturaX English": 50_000,
+    "CulturaX Persian": 250_000,
+    "FineWiki Persian": 200_000,
+    "Naab Persian": 300_000,
+    "Zoomit Persian": None,  # Download all available rows
+}
 
 
-# ==========================================
+DATASETS = {
+    "FineWeb English": {
+        "type": "parquet",
+        "repo": "HuggingFaceFW/fineweb",
+        "files": [
+            "data/CC-MAIN-2025-26/000_00000.parquet"
+        ],
+    },
+
+    "FineWiki English": {
+        "type": "parquet",
+        "repo": "HuggingFaceFW/finewiki",
+        "files": [
+            "data/enwiki/000_00000.parquet"
+        ],
+    },
+
+    "CulturaX English": {
+        "type": "parquet",
+        "repo": "uonlp/CulturaX",
+        "files": [
+            "en/en_part_00000.parquet"
+        ],
+    },
+
+    "CulturaX Persian": {
+        "type": "parquet",
+        "repo": "uonlp/CulturaX",
+        "files": [
+            "fa/fa_part_00001.parquet",
+            "fa/fa_part_00000.parquet",
+        ],
+    },
+
+    "FineWiki Persian": {
+        "type": "parquet",
+        "repo": "HuggingFaceFW/finewiki",
+        "files": [
+            "data/fawiki/000_00000.parquet",
+            "data/fawiki/000_00001.parquet",
+        ],
+    },
+
+    "Naab Persian": {
+        "type": "text",
+        "repo": "SLPL/naab",
+        "files": [
+            f"data/train-{i:05d}-of-00126.txt"
+            for i in [5, 4, 3, 2, 1]
+        ],
+    },
+
+    "Zoomit Persian": {
+        "type": "hub",
+        "repo": "AIgenius1/zoomit-persian-pretraining-dataset",
+        "split": "train",
+        "config": None,
+        "files": ["__hub_dataset__"],
+    },
+}
+
+
 # STORAGE CONFIGURATION
-# ==========================================
 
+# Public datasets can be downloaded without a token.
+# Set HF_TOKEN when authentication is required.
 HF_TOKEN = os.getenv("HF_TOKEN")
 
-OUTPUT_DIR = Path("zoomit_persian_dataset")
+
+OUTPUT_DIR = Path("tokenizer_dataset")
 
 MANIFEST_PATH = OUTPUT_DIR / "manifest.json"
 
 MAX_ROWS_PER_FILE = 50_000
 
-BATCH_SIZE = 512
+PARQUET_BATCH_SIZE = 512
 
 COMPRESSION = "zstd"
 
 
-# ==========================================
-# DATASET SIGNATURE
-# ==========================================
+# PATH HELPERS
 
-def dataset_signature():
+def dataset_folder(name):
+
+    return (
+        OUTPUT_DIR /
+        name.lower().replace(" ", "_")
+    )
+
+
+def dataset_signature(name, config):
 
     payload = {
-        "repo": DATASET_REPO,
-        "config": DATASET_CONFIG,
-        "split": DATASET_SPLIT,
-        "limit": DATASET_LIMIT,
+        "name": name,
+        "repo": config["repo"],
+        "type": config["type"],
+        "files": config["files"],
+        "split": config.get("split"),
+        "config": config.get("config"),
+        "limit": DATASET_LIMITS.get(name),
     }
 
     encoded = json.dumps(
@@ -67,9 +136,7 @@ def dataset_signature():
     return hashlib.sha256(encoded).hexdigest()
 
 
-# ==========================================
 # MANIFEST
-# ==========================================
 
 def load_manifest():
 
@@ -108,33 +175,35 @@ def save_manifest(manifest):
     os.replace(temp, MANIFEST_PATH)
 
 
-def initialize_dataset(manifest):
+def initialize_dataset(name, config, manifest):
 
-    signature = dataset_signature()
+    signature = dataset_signature(
+        name,
+        config
+    )
 
-    if DATASET_NAME not in manifest:
+    if name not in manifest:
 
-        manifest[DATASET_NAME] = {
+        manifest[name] = {
             "signature": signature,
+            "source_index": 0,
             "row_offset": 0,
             "total_documents": 0,
             "next_part": 0,
             "status": "pending",
         }
 
-    elif manifest[DATASET_NAME]["signature"] != signature:
+    elif manifest[name]["signature"] != signature:
 
         raise ValueError(
-            "Dataset configuration changed. "
-            "Use a new output directory or reset the dataset."
+            f"Dataset configuration changed: {name}. "
+            "Use a new output directory or reset this dataset."
         )
 
-    return manifest[DATASET_NAME]
+    return manifest[name]
 
 
-# ==========================================
 # PARQUET VALIDATION
-# ==========================================
 
 def read_part_metadata(path):
 
@@ -145,9 +214,13 @@ def read_part_metadata(path):
         if metadata.num_rows <= 0:
             return None
 
+        if "text" not in metadata.schema.names:
+            return None
+
         custom = metadata.metadata or {}
 
         required = [
+            b"source_index",
             b"next_row_offset",
             b"total_documents",
             b"part_index",
@@ -157,32 +230,36 @@ def read_part_metadata(path):
             return None
 
         return {
+            "source_index": int(custom[b"source_index"]),
             "row_offset": int(custom[b"next_row_offset"]),
             "total_documents": int(custom[b"total_documents"]),
             "part_index": int(custom[b"part_index"]),
         }
 
     except Exception:
-
         return None
 
 
-# ==========================================
 # RECOVERY
-# ==========================================
 
-def recover_state(info):
+def recover_state(name, config, info):
 
-    OUTPUT_DIR.mkdir(
+    folder = dataset_folder(name)
+
+    folder.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    for path in OUTPUT_DIR.glob("*.tmp"):
+    # Remove unfinished temporary files
+
+    for path in folder.glob("*.tmp"):
         path.unlink(missing_ok=True)
 
+    # Read existing parquet files
+
     parts = sorted(
-        OUTPUT_DIR.glob("part-*.parquet")
+        folder.glob("part-*.parquet")
     )
 
     recovered = []
@@ -194,10 +271,13 @@ def recover_state(info):
         if metadata is None:
 
             raise RuntimeError(
-                f"Invalid Parquet file: {path}"
+                f"Invalid or legacy Parquet file: {path}. "
+                "Back up or remove this file before resuming."
             )
 
         recovered.append(metadata)
+
+    # Recover the latest committed position
 
     recovered.sort(
         key=lambda x: x["part_index"]
@@ -205,15 +285,27 @@ def recover_state(info):
 
     for item in recovered:
 
-        info["next_part"] = max(
-            info["next_part"],
-            item["part_index"] + 1
+        if item["part_index"] >= info["next_part"]:
+
+            info["next_part"] = item["part_index"] + 1
+
+        # A committed parquet file is authoritative
+        # for its corresponding checkpoint.
+
+        current_position = (
+            info["source_index"],
+            info["row_offset"]
         )
 
-        info["row_offset"] = max(
-            info["row_offset"],
+        recovered_position = (
+            item["source_index"],
             item["row_offset"]
         )
+
+        if recovered_position > current_position:
+
+            info["source_index"] = item["source_index"]
+            info["row_offset"] = item["row_offset"]
 
         info["total_documents"] = max(
             info["total_documents"],
@@ -223,15 +315,16 @@ def recover_state(info):
     return info
 
 
-# ==========================================
-# ATOMIC PARQUET WRITER
-# ==========================================
+# ATOMIC CHECKPOINT WRITER
 
 def write_batch(
     batch,
+    folder,
     info,
     manifest,
-    next_row_offset
+    name,
+    source_index,
+    next_row_offset,
 ):
 
     if not batch:
@@ -241,33 +334,26 @@ def write_batch(
 
     filename = f"part-{part_index:06d}.parquet"
 
-    final_path = OUTPUT_DIR / filename
+    final_path = folder / filename
 
-    temp_path = OUTPUT_DIR / f"{filename}.tmp"
+    temp_path = folder / f"{filename}.tmp"
 
     total_after = (
         info["total_documents"] + len(batch)
     )
 
-    table = pa.Table.from_pylist(batch)
+    table = pa.Table.from_pydict({
+        "text": batch
+    })
 
     metadata = {
-        b"next_row_offset": str(
-            next_row_offset
-        ).encode(),
-
-        b"total_documents": str(
-            total_after
-        ).encode(),
-
-        b"part_index": str(
-            part_index
-        ).encode(),
+        b"source_index": str(source_index).encode(),
+        b"next_row_offset": str(next_row_offset).encode(),
+        b"total_documents": str(total_after).encode(),
+        b"part_index": str(part_index).encode(),
     }
 
-    table = table.replace_schema_metadata(
-        metadata
-    )
+    table = table.replace_schema_metadata(metadata)
 
     try:
 
@@ -278,7 +364,7 @@ def write_batch(
             use_dictionary=False,
         )
 
-        # Validate output
+        # Validate temporary file
 
         if read_part_metadata(temp_path) is None:
 
@@ -286,16 +372,18 @@ def write_batch(
                 f"Parquet validation failed: {filename}"
             )
 
-        # Atomic commit
+        # Commit output
 
         os.replace(
             temp_path,
             final_path
         )
 
-        # Update checkpoint
+        # Update checkpoint only after commit
 
         info["total_documents"] = total_after
+
+        info["source_index"] = source_index
 
         info["row_offset"] = next_row_offset
 
@@ -313,32 +401,324 @@ def write_batch(
             temp_path.unlink(missing_ok=True)
 
 
-# ==========================================
-# LOAD DATASET
-# ==========================================
+# STREAM SINGLE SOURCE FILE
 
-def load_zoomit_dataset():
+def extract_text(row):
+    """
+    Convert a dataset row into one training document.
+    Prefer common content fields, then fall back to all non-empty strings.
+    """
 
-    kwargs = {
-        "path": DATASET_REPO,
-        "split": DATASET_SPLIT,
-        "streaming": True,
-        "token": HF_TOKEN,
-    }
+    for field in (
+        "text", "content", "article", "body", "document", "raw_text"
+    ):
+        value = row.get(field)
 
-    if DATASET_CONFIG is not None:
-        kwargs["name"] = DATASET_CONFIG
+        if isinstance(value, str) and value.strip():
+            return value.strip()
 
-    dataset = load_dataset(**kwargs)
+    values = [
+        value.strip()
+        for value in row.values()
+        if isinstance(value, str) and value.strip()
+    ]
 
-    return dataset
+    return "\\n\\n".join(values) if values else None
 
 
-# ==========================================
-# PROCESS DATASET
-# ==========================================
+# STREAM SINGLE SOURCE FILE
 
-def save_zoomit_dataset():
+def stream_source_file(
+    name,
+    config,
+    source_file,
+    row_offset
+):
+
+    if config["type"] == "hub":
+
+        kwargs = {
+            "split": config.get("split", "train"),
+            "streaming": True,
+            "token": HF_TOKEN,
+        }
+
+        if config.get("config") is not None:
+            kwargs["name"] = config["config"]
+
+        dataset = load_dataset(
+            config["repo"],
+            **kwargs
+        )
+
+    else:
+
+        uri = (
+            f"hf://datasets/"
+            f"{config['repo']}/"
+            f"{source_file}"
+        )
+
+        if config["type"] == "parquet":
+
+            dataset = load_dataset(
+                "parquet",
+                data_files={"train": [uri]},
+                split="train",
+                streaming=True,
+                columns=["text"],
+                batch_size=PARQUET_BATCH_SIZE,
+                token=HF_TOKEN,
+            )
+
+        elif config["type"] == "text":
+
+            dataset = load_dataset(
+                "text",
+                data_files={"train": [uri]},
+                split="train",
+                streaming=True,
+                token=HF_TOKEN,
+            )
+
+        else:
+
+            raise ValueError(
+                f"Unknown dataset type: {config['type']}"
+            )
+
+    try:
+
+        for row_index, row in enumerate(dataset):
+
+            if row_index < row_offset:
+                continue
+
+            text = extract_text(row)
+
+            if not isinstance(text, str) or not text.strip():
+                continue
+
+            yield row_index + 1, text
+
+    finally:
+
+        del dataset
+        gc.collect()
+
+
+# PROCESS ONE DATASET
+
+def save_dataset(name, config, manifest):
+
+    folder = dataset_folder(name)
+
+    folder.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    info = initialize_dataset(
+        name,
+        config,
+        manifest
+    )
+
+    # Recover previous progress
+
+    recover_state(
+        name,
+        config,
+        info
+    )
+
+    save_manifest(manifest)
+
+    limit = DATASET_LIMITS.get(name)
+
+    total = info["total_documents"]
+
+    source_index = info["source_index"]
+
+    row_offset = info["row_offset"]
+
+    print("\n" + "=" * 65)
+    print(f"Dataset: {name}")
+    print(f"Saved documents: {total:,}")
+    print(f"Source file index: {source_index}")
+    print(f"Source row offset: {row_offset:,}")
+    print(f"Next output part: {info['next_part']}")
+    print("=" * 65)
+
+    # Already completed
+
+    if limit is not None and total >= limit:
+
+        info["status"] = "completed"
+
+        save_manifest(manifest)
+
+        print(f"{name}: Already completed.")
+
+        return
+
+    files = config["files"]
+
+    if source_index >= len(files):
+
+        info["status"] = "completed"
+
+        save_manifest(manifest)
+
+        return
+
+    batch = []
+
+    try:
+
+        for current_source in range(
+            source_index,
+            len(files)
+        ):
+
+            source_file = files[current_source]
+
+            current_offset = (
+                row_offset
+                if current_source == source_index
+                else 0
+            )
+
+            print(
+                f"\nSource {current_source + 1}/{len(files)}: "
+                f"{source_file}"
+            )
+
+            progress = tqdm(
+                desc=f"{name} | file {current_source + 1}",
+                unit="docs"
+            )
+
+            last_row_offset = current_offset
+
+            try:
+
+                stream = stream_source_file(
+                    name,
+                    config,
+                    source_file,
+                    current_offset
+                )
+
+                for next_row, text in stream:
+
+                    batch.append(text)
+
+                    last_row_offset = next_row
+
+                    progress.update(1)
+
+                    reached_limit = (
+                        limit is not None
+                        and total + len(batch) >= limit
+                    )
+
+                    should_save = (
+                        len(batch) >= MAX_ROWS_PER_FILE
+                        or reached_limit
+                    )
+
+                    if should_save:
+
+                        write_batch(
+                            batch=batch,
+                            folder=folder,
+                            info=info,
+                            manifest=manifest,
+                            name=name,
+                            source_index=current_source,
+                            next_row_offset=last_row_offset,
+                        )
+
+                        total = info["total_documents"]
+
+                        batch.clear()
+
+                        gc.collect()
+
+                    if (
+                        limit is not None
+                        and total >= limit
+                    ):
+                        break
+
+            finally:
+
+                progress.close()
+
+            # Dataset limit reached
+
+            if limit is not None and total >= limit:
+
+                info["status"] = "completed"
+
+                save_manifest(manifest)
+
+                break
+
+            # Save any remaining documents from this source
+
+            if batch:
+
+                write_batch(
+                    batch=batch,
+                    folder=folder,
+                    info=info,
+                    manifest=manifest,
+                    name=name,
+                    source_index=current_source,
+                    next_row_offset=last_row_offset,
+                )
+
+                total = info["total_documents"]
+
+                batch.clear()
+
+            # Mark current source as completed
+
+            info["source_index"] = current_source + 1
+
+            info["row_offset"] = 0
+
+            info["status"] = "in_progress"
+
+            save_manifest(manifest)
+
+            gc.collect()
+
+        else:
+
+            info["status"] = "completed"
+
+            save_manifest(manifest)
+
+    finally:
+
+        batch.clear()
+        gc.collect()
+
+    print("\n" + "=" * 65)
+    print(f"Dataset: {name}")
+    print(f"Documents: {info['total_documents']:,}")
+    print(f"Parquet files: {info['next_part']}")
+    print(f"Status: {info['status']}")
+    print(f"Output: {folder}")
+    print("=" * 65)
+
+
+# PROCESS ALL DATASETS
+
+def save_all_datasets():
 
     OUTPUT_DIR.mkdir(
         parents=True,
@@ -347,165 +727,40 @@ def save_zoomit_dataset():
 
     manifest = load_manifest()
 
-    info = initialize_dataset(manifest)
+    for name, config in DATASETS.items():
 
-    recover_state(info)
+        try:
 
-    save_manifest(manifest)
-
-    total = info["total_documents"]
-
-    row_offset = info["row_offset"]
-
-    print("=" * 65)
-
-    print("Dataset:", DATASET_NAME)
-
-    print("Repository:", DATASET_REPO)
-
-    print("Saved rows:", f"{total:,}")
-
-    print("Resume offset:", f"{row_offset:,}")
-
-    print("Next part:", info["next_part"])
-
-    print("=" * 65)
-
-    if (
-        DATASET_LIMIT is not None
-        and total >= DATASET_LIMIT
-    ):
-
-        info["status"] = "completed"
-
-        save_manifest(manifest)
-
-        return
-
-    dataset = load_zoomit_dataset()
-
-    print("\nDataset columns:")
-
-    print(dataset.features)
-
-    columns = list(dataset.features.keys())
-
-    print("\nNumber of columns:", len(columns))
-
-    print("Column names:", columns)
-
-    batch = []
-
-    last_row_offset = row_offset
-
-    try:
-
-        progress = tqdm(
-            desc="Downloading Zoomit Persian",
-            unit="rows"
-        )
-
-        for row_index, row in enumerate(dataset):
-
-            if row_index < row_offset:
-                continue
-
-            # Preserve ALL columns
-
-            clean_row = {
-                column: row.get(column)
-                for column in columns
-            }
-
-            batch.append(clean_row)
-
-            last_row_offset = row_index + 1
-
-            progress.update(1)
-
-            reached_limit = (
-                DATASET_LIMIT is not None
-                and total + len(batch) >= DATASET_LIMIT
+            save_dataset(
+                name,
+                config,
+                manifest
             )
 
-            if (
-                len(batch) >= MAX_ROWS_PER_FILE
-                or reached_limit
-            ):
+        except KeyboardInterrupt:
 
-                write_batch(
-                    batch=batch,
-                    info=info,
-                    manifest=manifest,
-                    next_row_offset=last_row_offset
-                )
+            print("\nProcess interrupted by user.")
 
-                total = info["total_documents"]
+            raise
 
-                batch.clear()
+        except Exception as error:
 
-                gc.collect()
-
-            if (
-                DATASET_LIMIT is not None
-                and total >= DATASET_LIMIT
-            ):
-
-                break
-
-        progress.close()
-
-        # Save remaining rows
-
-        if batch:
-
-            write_batch(
-                batch=batch,
-                info=info,
-                manifest=manifest,
-                next_row_offset=last_row_offset
+            print(
+                f"\nERROR in {name}: {error}"
             )
 
-            batch.clear()
+            info = manifest.get(name)
 
-        # Mark completion
+            if info is not None:
+                info["status"] = "interrupted"
+                save_manifest(manifest)
 
-        if (
-            DATASET_LIMIT is None
-            or total >= DATASET_LIMIT
-        ):
+            continue
 
-            info["status"] = "completed"
-
-        save_manifest(manifest)
-
-    finally:
-
-        batch.clear()
-
-        del dataset
-
-        gc.collect()
-
-    print("\n" + "=" * 65)
-
-    print("ZOOMIT DATASET COMPLETED")
-
-    print("Total rows:", info["total_documents"])
-
-    print("Parquet files:", info["next_part"])
-
-    print("Status:", info["status"])
-
-    print("Output:", OUTPUT_DIR)
-
-    print("=" * 65)
+    print("\nAll datasets processed!")
 
 
-# ==========================================
 # ENTRY POINT
-# ==========================================
 
 if __name__ == "__main__":
-
-    save_zoomit_dataset()
+    save_all_datasets()
