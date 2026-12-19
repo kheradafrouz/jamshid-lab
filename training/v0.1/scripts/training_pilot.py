@@ -52,14 +52,11 @@ DATA_DIR = Path(
     r"E:\Project\Jamshid\dataset\pre-training\tokenized_v1"
 )
 
-# IMPORTANT:
-# Keep pilot_001 untouched.
-# This is a new independent experiment.
 RUN_DIR = (
     VERSION_ROOT
     / "runs"
     / "jamshid_12m_v0_0_1"
-    / "experiment_001"
+    / "experiment_004"
 )
 
 LATEST_CHECKPOINT = RUN_DIR / "latest.pt"
@@ -140,13 +137,13 @@ from jamshid_dataloader import (
 # Experiment configuration
 # ============================================================
 
-RUN_NAME = "jamshid_12m_v0_0_1_experiment_001"
+RUN_NAME = "jamshid_12m_v0_0_1_experiment_004"
 
 SEED = 42
 
 MAX_STEPS = 1000
 
-BATCH_SIZE = 8
+BATCH_SIZE = 24
 CONTEXT_LENGTH = 512
 
 PRECISION = "fp16"
@@ -1066,8 +1063,9 @@ def evaluate(
                     "Non-finite validation loss."
                 )
 
+            valid_tokens = (y != -100).sum().item()
             total_loss += float(loss_sum.item())
-            total_tokens += y.numel()
+            total_tokens += valid_tokens
             evaluated_batches += 1
 
     finally:
@@ -1792,6 +1790,8 @@ def main() -> None:
         lr=LEARNING_RATE,
 
         weight_decay=WEIGHT_DECAY,
+
+        fused=True,
     )
 
     scaler = create_grad_scaler()

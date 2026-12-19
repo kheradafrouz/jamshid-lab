@@ -1,0 +1,99 @@
+{
+    "environment": {
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "pytorch": "2.15.0+cu134",
+        "cuda": "13.4"
+    },
+    "benchmarks": {
+        "automatic": {
+            "backend": "automatic",
+            "forward_ms_total": 47.525023967027664,
+            "backward_ms_total": 276.8158404827118,
+            "total_ms": 324.34086444973946,
+            "forward_ms_per_step": 0.47525023967027663,
+            "backward_ms_per_step": 2.7681584048271177,
+            "total_ms_per_step": 3.2434086444973946,
+            "positions_per_second": 3788606.785903222,
+            "peak_allocated_mib": 84.376953125,
+            "peak_reserved_mib": 102.0,
+            "output_finite": true,
+            "gradients_finite": true,
+            "loss": 0.029336832463741302
+        },
+        "flash": {
+            "backend": "flash",
+            "forward_ms_total": 44.09152016043663,
+            "backward_ms_total": 254.7487711906433,
+            "total_ms": 298.84029135107994,
+            "forward_ms_per_step": 0.4409152016043663,
+            "backward_ms_per_step": 2.547487711906433,
+            "total_ms_per_step": 2.9884029135107992,
+            "positions_per_second": 4111895.3352792584,
+            "peak_allocated_mib": 84.376953125,
+            "peak_reserved_mib": 102.0,
+            "output_finite": true,
+            "gradients_finite": true,
+            "loss": 0.029336832463741302
+        }
+    },
+    "profiles": {
+        "automatic": [
+            {
+                "operator": "aten::scaled_dot_product_attention",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_scaled_dot_product_flash_attention",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_flash_attention_forward",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_scaled_dot_product_flash_attention_backward",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_flash_attention_backward",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            }
+        ],
+        "flash": [
+            {
+                "operator": "aten::scaled_dot_product_attention",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_scaled_dot_product_flash_attention",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_flash_attention_forward",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_scaled_dot_product_flash_attention_backward",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            },
+            {
+                "operator": "aten::_flash_attention_backward",
+                "calls": 1,
+                "self_cuda_time_us": 0.0
+            }
+        ]
+    },
+    "comparison": {
+        "automatic_over_flash_speedup": 1.085331776994894,
+        "flash_faster": true
+    }
+}

@@ -1,7 +1,7 @@
 import math
 import torch
 from torch import nn
-
+import torch.nn.functional as F
 
 class GPT2Attention(nn.Module):
     """Manual causal multi-head self-attention with fused QKV projection."""
@@ -34,6 +34,7 @@ class GPT2Attention(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         batch_size, sequence_length, _ = x.shape
+
         if sequence_length > self.causal_mask.size(-1):
             raise ValueError("Sequence length exceeds maximum context length")
 
@@ -41,19 +42,31 @@ class GPT2Attention(nn.Module):
 
         def split_heads(tensor):
             return tensor.view(
-                batch_size, sequence_length, self.n_head, self.head_dim
+                batch_size,
+                sequence_length,
+                self.n_head,
+                self.head_dim,
             ).transpose(1, 2)
 
-        q, k, v = split_heads(q), split_heads(k), split_heads(v)
+        q = split_heads(q)
+        k = split_heads(k)
+        v = split_heads(v)
 
-        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(self.head_dim)
-        mask = self.causal_mask[:, :, :sequence_length, :sequence_length]
-        scores = scores.masked_fill(~mask, torch.finfo(scores.dtype).min)
-        weights = torch.softmax(scores, dim=-1)
-        weights = self.attn_dropout(weights)
-
-        output = torch.matmul(weights, v)
-        output = output.transpose(1, 2).contiguous().view(
-            batch_size, sequence_length, self.n_embd
+        output = F.scaled_dot_product_attention(
+            q,
+            k,
+            v,
+            dropout_p=self.attn_dropout.p if self.training else 0.0,
+            is_causal=True,
         )
-        return self.resid_dropout(self.c_proj(output))
+
+        output = output.transpose(1, 2).contiguous().view(
+            batch_size,
+            sequence_length,
+            self.n_embd,
+        )
+
+        output = self.c_proj(output)
+        output = self.resid_dropout(output)
+
+        return output

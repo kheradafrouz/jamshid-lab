@@ -13,6 +13,7 @@ def main():
 
     print("Initializing Jamshid...")
     model = GPT2Model(config).to(device)
+    model = torch.compile(model, mode="default")
     model.train()
 
     optimizer = torch.optim.AdamW(

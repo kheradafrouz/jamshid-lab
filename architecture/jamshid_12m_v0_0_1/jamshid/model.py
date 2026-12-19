@@ -80,8 +80,6 @@ class GPT2Model(nn.Module):
             raise ValueError("input sequence must not be empty")
         if input_ids.size(1) > self.config.n_positions:
             raise ValueError("Sequence length exceeds maximum context length")
-        if torch.any(input_ids < 0) or torch.any(input_ids >= self.config.vocab_size):
-            raise ValueError("input_ids contains an ID outside the vocabulary")
 
         x = self.embeddings(input_ids)
         for block in self.h:
@@ -95,11 +93,9 @@ class GPT2Model(nn.Module):
                 raise ValueError("labels must have the same shape as input_ids")
             if labels.dtype != torch.long:
                 raise TypeError("labels must have dtype torch.long")
-            shift_logits = logits[:, :-1, :].contiguous()
-            shift_labels = labels[:, 1:].contiguous()
             loss = F.cross_entropy(
-                shift_logits.view(-1, shift_logits.size(-1)),
-                shift_labels.view(-1),
+                logits[:, :-1, :].transpose(1, 2),
+                labels[:, 1:],
                 ignore_index=-100,
             )
 
