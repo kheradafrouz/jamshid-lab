@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: jamshid-gpt2
+Version: 0.1.0
+Summary: Small GPT-2-style Persian-English causal language model
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.1
