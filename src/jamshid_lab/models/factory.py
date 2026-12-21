@@ -177,6 +177,8 @@ def available_architectures() -> list[str]:
 
 def create_model(config: ModelConfig) -> nn.Module:
     """Instantiate any registered architecture from a ModelConfig."""
+    config.resolve()
+    config.validate()
     info = get_architecture_info(config.architecture)
     model = info.builder(config)
     counts = model.layer_composition()

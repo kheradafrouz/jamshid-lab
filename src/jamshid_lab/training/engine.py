@@ -102,6 +102,27 @@ class Trainer:
         self._train_iter = None
         self._resume_checkpoint = None
 
+    def close(self) -> None:
+        """Flush and close this trainer's file handler (safe to call repeatedly)."""
+        target = self.log_path.resolve()
+        for handler in list(self.log.handlers):
+            if isinstance(handler, logging.FileHandler):
+                try:
+                    same_path = Path(handler.baseFilename).resolve() == target
+                except OSError:
+                    same_path = False
+                if same_path:
+                    self.log.removeHandler(handler)
+                    handler.flush()
+                    handler.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
+        return False
+
     # ------------------------------------------------------------------ utils
 
     def _next_train_batch(self):
@@ -116,10 +137,14 @@ class Trainer:
 
     def _training_signature(self) -> dict:
         config = self.config
+        training_signature = dict(config.to_dict()["training"])
+        # max_steps is a run horizon, not a model/optimizer compatibility
+        # setting; allowing it to increase is required for checkpoint resume.
+        training_signature.pop("max_steps", None)
         return {
             "architecture": config.architecture,
             "model": config.model.to_dict(),
-            "training": {k: v for k, v in config.to_dict()["training"].items()},
+            "training": training_signature,
         }
 
     def maybe_resume(self) -> None:
@@ -231,6 +256,13 @@ class Trainer:
     # ------------------------------------------------------------------ loop
 
     def train(self) -> dict:
+        """Run training and release the run-specific log file on every exit."""
+        try:
+            return self._train_impl()
+        finally:
+            self.close()
+
+    def _train_impl(self) -> dict:
         config = self.config.training
         started = time.time()
         val_loss = None

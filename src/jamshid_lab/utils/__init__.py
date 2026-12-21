@@ -49,20 +49,50 @@ def get_logger(name: str, log_file: str | Path | None = None,
                level: int = logging.INFO) -> logging.Logger:
     logger = logging.getLogger(name)
     logger.setLevel(level)
-    if logger.handlers:
-        return logger
+    logger.propagate = False
     formatter = logging.Formatter(
         "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
     )
-    stream = logging.StreamHandler(stream=sys.stdout)
-    stream.setFormatter(formatter)
-    logger.addHandler(stream)
+
+    # Keep exactly one console handler. FileHandler subclasses StreamHandler,
+    # so explicitly exclude it from this check.
+    has_console = any(
+        isinstance(handler, logging.StreamHandler)
+        and not isinstance(handler, logging.FileHandler)
+        for handler in logger.handlers
+    )
+    if not has_console:
+        stream = logging.StreamHandler(stream=sys.stdout)
+        stream.setFormatter(formatter)
+        logger.addHandler(stream)
+
     if log_file is not None:
-        Path(log_file).parent.mkdir(parents=True, exist_ok=True)
-        file_handler = logging.FileHandler(log_file, encoding="utf-8")
-        file_handler.setFormatter(formatter)
-        logger.addHandler(file_handler)
-    logger.propagate = False
+        target = Path(log_file).resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+        # A reused experiment logger must not keep writing to a previous
+        # run directory. Close obsolete file handlers before installing this one.
+        for handler in list(logger.handlers):
+            if isinstance(handler, logging.FileHandler):
+                try:
+                    same_path = Path(handler.baseFilename).resolve() == target
+                except OSError:
+                    same_path = False
+                if not same_path:
+                    logger.removeHandler(handler)
+                    handler.flush()
+                    handler.close()
+
+        has_target = any(
+            isinstance(handler, logging.FileHandler)
+            and Path(handler.baseFilename).resolve() == target
+            for handler in logger.handlers
+        )
+        if not has_target:
+            file_handler = logging.FileHandler(target, encoding="utf-8")
+            file_handler.setFormatter(formatter)
+            logger.addHandler(file_handler)
+
     return logger
 
 

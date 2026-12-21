@@ -79,11 +79,12 @@ class TestU13Dataset:
 
     def test_rejects_invalid_ids(self, tmp_path):
         # A 13-bit value >= vocab_size must trip the range check.
-        tokens = [9000] * 200  # 8192 <= 9000 < 8192? 9000 > 8191 -> invalid
+        # 8001 is representable in 13 bits but outside this 8000-token vocab.
+        tokens = [8001] * 200
         path = tmp_path / "bad.u13"
         path.write_bytes(pack_u13(tokens))
         dataset = U13Dataset(path, token_count=200, context_length=16,
-                             vocab_size=8192)
+                             vocab_size=8000)
         with pytest.raises((U13ValidationError, RuntimeError)):
             _ = dataset[0]
 
@@ -121,8 +122,8 @@ class TestSyntheticDataset:
         ds = SyntheticLMDataset(n_samples=8, seq_len=24, vocab_size=32,
                                 pattern="repeat", seed=2)
         item = ds[0]
-        phrase_len = 3  # max(4, 24 // 8)
-        assert phrase_len == 4 or phrase_len == 3  # implementation-defined
+        phrase_len = max(4, 24 // 8)
+        assert phrase_len == 4
         # Every phrase_len-th token repeats.
         if phrase_len > 0:
             base = item[:phrase_len]
@@ -150,15 +151,13 @@ class TestConfigSystem:
         cfg.validate()
 
     def test_layer_index_validation(self):
-        cfg = ModelConfig(architecture="mamba_gqa", gqa_layers=[13])
         with pytest.raises(ValueError):
-            cfg.validate()
-        cfg = ModelConfig(
-            architecture="conv_mamba_gqa",
-            gqa_layers=[1], mamba_layers=[1],
-        )
+            ModelConfig(architecture="mamba_gqa", gqa_layers=[13])
         with pytest.raises(ValueError):
-            cfg.validate()
+            ModelConfig(
+                architecture="conv_mamba_gqa",
+                gqa_layers=[1], mamba_layers=[1],
+            )
 
     def test_parse_override_scalars(self):
         assert parse_override("training.max_steps=50") == (

@@ -111,9 +111,11 @@ class MultiScaleRetention(nn.Module):
             state = state + torch.matmul(
                 k[:, t].float().unsqueeze(-1), v[:, t].float().unsqueeze(-2)
             )
+            # state = k_t^T @ v_t, so the query row multiplies it on
+            # the left: q_t @ state = (q_t dot k_t) * v_t.
             out_t = torch.matmul(
-                state, q[:, t].float().unsqueeze(-1)
-            ).squeeze(-1)                                       # [B, H, hd]
+                q[:, t].float().unsqueeze(-2), state
+            ).squeeze(-2)                                       # [B, H, hd]
             outputs.append(out_t.to(x.dtype))
         y = torch.stack(outputs, dim=1)                         # [B, T, H, hd]
         y = y.reshape(batch, seq_len, self.d_model)

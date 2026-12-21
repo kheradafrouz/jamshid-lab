@@ -76,8 +76,11 @@ class TestNaNInfDetection:
 
         with tempfile.TemporaryDirectory() as tmp:
             trainer = Trainer(config, model, loaders, tmp)
-            with pytest.raises(FloatingPointError):
-                trainer._train_step()
+            try:
+                with pytest.raises(FloatingPointError):
+                    trainer._train_step()
+            finally:
+                trainer.close()
 
 
 def _make_cpu_experiment(arch: str):
@@ -187,7 +190,7 @@ class TestReferenceComparisons:
             y_parallel = ret(x, mode="parallel")
         # Explicit O(T^2) reference formula.
         B, T, _ = x.shape
-        q = ret.q_proj(x).view(B, T, 2, 8)
+        q = ret.q_proj(x).view(B, T, 2, 8) * (8 ** -0.5)
         k = ret.k_proj(x).view(B, T, 2, 8)
         v = ret.v_proj(x).view(B, T, 2, 8)
         out = torch.zeros(B, T, 2, 8, dtype=torch.float64)
@@ -196,7 +199,10 @@ class TestReferenceComparisons:
                 acc = torch.zeros(B, 8, dtype=torch.float64)
                 for s in range(t + 1):
                     w = ret.gammas[h].item() ** (t - s)
-                    acc = acc + w * (q[:, t, h].double() @ k[:, s, h].double()) * v[:, s, h].double()
+                    score = (q[:, t, h].double() * k[:, s, h].double()).sum(
+                        dim=-1, keepdim=True
+                    )
+                    acc = acc + w * score * v[:, s, h].double()
                 out[:, t, h] = acc
         out = out.float().reshape(B, T, 16) * F.silu(ret.gate_proj(x))
         ref = ret.out_proj(out)

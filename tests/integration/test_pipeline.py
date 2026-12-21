@@ -213,11 +213,11 @@ class TestAutoregressiveGeneration:
         torch.manual_seed(0)
         cfg = tiny_model_config("baseline", vocab_size=48, context_length=24)
         model = create_model(cfg).eval()
-        prompt_ids = [1, 2, 3]
+        tok = _StubTokenizer(48)
+        prompt_ids = tok.encode("hello")
         with torch.no_grad():
             logits = model(torch.tensor([prompt_ids]))["logits"][0, -1]
             expected = int(logits.argmax())
-        tok = _StubTokenizer(48)
         result = generate_text(
             model, tok, prompt="hello", max_new_tokens=1, temperature=0.0,
             device=torch.device("cpu"), context_length=24, eos_id=None,

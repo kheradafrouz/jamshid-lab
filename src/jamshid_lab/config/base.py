@@ -100,9 +100,17 @@ class ModelConfig:
     conv_kernel: int = 4
 
     # Baseline (GPT-2) aliases kept for legacy-checkpoint compatibility
-    n_positions: int = 512
-    n_embd: int = 256
+    # Zero means "inherit from the canonical fields". This avoids a tiny
+    # d_model/context_length being silently overridden by legacy defaults.
+    n_positions: int = 0
+    n_embd: int = 0
     layer_norm_epsilon_legacy: float = 1e-5
+
+    def __post_init__(self) -> None:
+        # Config objects are valid immediately after construction; callers
+        # loading overrides can still call resolve()/validate() afterwards.
+        self.resolve()
+        self.validate()
 
     def resolve(self) -> "ModelConfig":
         """Fill derived fields (must be called after loading from TOML)."""
@@ -121,6 +129,8 @@ class ModelConfig:
             raise ValueError("context_length must be positive and sane")
         if self.d_model <= 0 or self.n_layer <= 0:
             raise ValueError("d_model and n_layer must be positive")
+        if self.n_head <= 0:
+            raise ValueError("n_head must be positive")
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in [0, 1)")
         if self.architecture != "baseline" and self.d_model % self.n_head != 0:

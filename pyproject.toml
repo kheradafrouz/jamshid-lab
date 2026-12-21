@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jamshid-lab"
-version = "0.1.0"
+version = "0.0.1"
 description = "Unified research laboratory for compact autoregressive language models (Jamshid project)"
 requires-python = ">=3.10"
 dependencies = [

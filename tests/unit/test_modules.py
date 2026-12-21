@@ -62,6 +62,7 @@ class TestFeedForward:
         assert isinstance(make_ffn(Cfg(), 0.0), GPT2MLP)
         Cfg.ffn_type = "swiglu"
         assert isinstance(make_ffn(Cfg(), 0.0), SwiGLU)
+        Cfg.ffn_type = "gelu"
         Cfg.ffn_hidden = 31  # invalid for gelu
         with pytest.raises(ValueError):
             make_ffn(Cfg(), 0.0)
@@ -82,8 +83,9 @@ class TestRoPE:
         # between equal-frequency components invariant.
         cos, sin = build_rope_cache(32, 8, theta=10000.0)
         torch.manual_seed(1)
-        q = torch.randn(1, 1, 8, 8)
-        k = torch.randn(1, 1, 8, 8)
+        # Each call rotates one query/key vector at a selected absolute position.
+        q = torch.randn(1, 1, 1, 8)
+        k = torch.randn(1, 1, 1, 8)
         scores_direct = []
         scores_shifted = []
         for m in range(4, 12):
