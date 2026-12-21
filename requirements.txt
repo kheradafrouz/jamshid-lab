@@ -1,0 +1,9 @@
+# Core runtime dependencies (required)
+torch>=2.1
+numpy>=1.26
+
+# Optional: tokenizer support for text generation demos and corpus tooling
+# hekmat-tokenizer>=1.0
+
+# Optional: test runner
+# pytest>=8.0

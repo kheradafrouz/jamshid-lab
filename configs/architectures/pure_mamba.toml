@@ -1,0 +1,22 @@
+# Architecture E: Pure Mamba
+# 12 genuine Mamba (S6) blocks; no attention of any kind.
+# Wider inner dimension (expand 3) and larger state compensate the parameter
+# budget normally spent on attention blocks.
+architecture = "pure_mamba"
+notes = "Pure selective state-space language model without attention."
+
+[model]
+architecture = "pure_mamba"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+mamba_d_state = 72
+mamba_d_conv = 4
+mamba_dt_rank = 24
+mamba_expand = 3
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true

@@ -1,0 +1,45 @@
+# Training preset: smoke (synthetic corpus).
+# Purpose: verify that every architecture can LEARN a basic next-token task.
+# This is a learning check, not a model-quality experiment.
+#
+# The synthetic corpus is a 2nd-order Markov chain over 1,024 tokens whose
+# stationary entropy is far below ln(1024) ~= 6.93; a healthy model must end
+# clearly below the uniform baseline. Smoke runs use vocab 1024 and context
+# 128 for speed, so parameter counts here are NOT the research-budget counts.
+
+[experiment]
+# name is set by scripts/train.py: smoke_<arch>
+
+[data]
+synthetic_enabled = true
+synthetic_n_samples = 1536
+synthetic_seq_len = 128
+synthetic_vocab_size = 1024
+synthetic_pattern = "markov"
+synthetic_seed = 7
+train_batch_size = 12
+eval_batch_size = 16
+context_length = 128
+num_workers = 0
+
+[training]
+max_steps = 200
+grad_accum_steps = 1
+learning_rate = 1e-3
+weight_decay = 0.01
+betas = [0.9, 0.95]
+warmup_steps = 20
+scheduler = "cosine"
+min_lr_ratio = 0.1
+grad_clip = 1.0
+precision = "auto"
+gradient_checkpointing = false
+seed = 42
+device = "cuda"
+val_interval = 50
+val_batches = 12
+log_interval = 20
+ckpt_interval = 50
+keep_last_k = 1
+save_best = true
+early_stopping_patience = 0

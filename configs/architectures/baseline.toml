@@ -1,0 +1,22 @@
+# GPT-2 baseline (reference architecture for all comparisons).
+# Matches the frozen legacy implementation in architecture/jamshid_12m_v0_0_1
+# and its trained checkpoints (11,705,856 trainable parameters).
+architecture = "baseline"
+notes = "Reference GPT-2: learned absolute positions, LayerNorm, 4x GELU MLP, tied embeddings."
+
+[model]
+architecture = "baseline"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_positions = 512
+n_embd = 256
+n_layer = 12
+n_head = 8
+dropout = 0.1
+layer_norm_epsilon = 1e-5
+initializer_range = 0.02
+ffn_type = "gelu"
+ffn_hidden = 1024
+norm_type = "layernorm"
+weight_tying = true

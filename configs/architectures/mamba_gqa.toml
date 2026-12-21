@@ -1,0 +1,29 @@
+# Architecture A: Mamba-GQA Hybrid
+# 8 genuine Mamba (S6) blocks + 4 GQA blocks (8 q heads / 4 KV heads, RoPE,
+# RMSNorm, SwiGLU) at regularly distributed intervals.
+architecture = "mamba_gqa"
+notes = "Selective state-space modeling with periodic global attention."
+
+[model]
+architecture = "mamba_gqa"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+gqa_layers = [2, 5, 8, 11]
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+ffn_type = "swiglu"
+ffn_hidden = 1536
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true
+mamba_d_state = 64
+mamba_d_conv = 4
+mamba_dt_rank = 16
+mamba_expand = 2
+mamba_dt_min = 0.001
+mamba_dt_max = 0.1

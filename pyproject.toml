@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jamshid-lab"
+version = "0.1.0"
+description = "Unified research laboratory for compact autoregressive language models (Jamshid project)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Text decode / encode through the Hekmat tokenizer or its HF tokenizer.json export.
+tokenize = ["hekmat-tokenizer>=1.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["jamshid_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
