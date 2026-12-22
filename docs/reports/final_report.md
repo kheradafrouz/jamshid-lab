@@ -444,8 +444,10 @@ requested local identity `sobhanmohammadi-dev <sobhanmohammadi.dev@gmail.com>`
 | `659a1b4` | feat: add benchmarking package with real performance measurement and charts |
 | `78f8a56` | feat: add config-driven training, pilot and experiment benchmark pipelines |
 | `750645b` | fix: build RoPE and mask caches outside torch.inference_mode |
+| `a8957e1` | chore: record measured CPU benchmarks and synthetic training comparison |
+| `600b78a` | docs: rewrite README, add English and Persian documentation and final report |
 
-Following commits on the same branch record the measured CPU results,
-documentation (English + Persian), and this final report; they use the same
-author identity. All commits are pushed to the remote branch (see the final
-push operation requested by the user).
+All listed commits were verified with
+`git log --format='%h %an <%ae> %s'` to carry the same author identity. The
+branch including all commits is pushed to the remote (see the final push
+operation requested by the user).
