@@ -9,9 +9,9 @@ build/
 dist/
 *.egg-info/
 experiments/
-reports/benchmark_results.json
-reports/evaluate_*.json
 *.pt
 *.pth
 *.tmp
 .DS_Store
+
+# The active result data lives in results/ and is versioned. Never ignore it.
