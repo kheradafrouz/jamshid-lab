@@ -1,8 +1,10 @@
-"""Benchmark throughput / memory / parameters for one or all architectures.
+"""Benchmark performance of one, several or all architectures.
 
-Produces ``reports/benchmark_results.json`` and prints a Markdown table.
-This is a pure model-level benchmark (no training); it uses the same
-precision policy as the trainer (auto -> bf16/fp16 on CUDA).
+Examples::
+
+    python scripts/benchmark.py --models model_a --batch-sizes 4 --sequence-lengths 128
+    python scripts/benchmark.py --models all --batch-sizes 2,4 --sequence-lengths 64,128
+    python scripts/benchmark.py --models base,model_g,model_h --iterations 3 --repetitions 2
 """
 
 from __future__ import annotations
@@ -12,126 +14,82 @@ try:
     import tomllib
 except ModuleNotFoundError:  # Python 3.10
     import tomli as tomllib
-from datetime import datetime, timezone
 from pathlib import Path
 
 from _bootstrap import bootstrap
 
 bootstrap()  # noqa: E402
 
-from core.config.base import ModelConfig  # noqa: E402
-from evaluation import throughput_benchmark  # noqa: E402
-from core.model_factory import (  # noqa: E402
-    count_trainable_parameters,
-    create_model,
-    get_architecture_info,
-    parameter_breakdown,
-)
-from utilities import (  # noqa: E402
-    get_logger,
-    human_bytes,
-    make_autocast_context,
-    resolve_device,
-    resolve_precision,
-    write_json_atomic,
-)
-
-LAB_ROOT = Path(__file__).resolve().parent.parent
+from benchmarking import run_benchmark_suite  # noqa: E402
+from utilities import get_logger  # noqa: E402
 
 
-def load_arch_config(key: str):
-    from core.config import load_model_config_by_id
-
-    return load_model_config_by_id(key)
+def _int_list(text: str) -> list[int]:
+    return [int(part.strip()) for part in str(text).split(",") if part.strip()]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arch", default="all",
-                        help="Architecture key or 'all'")
-    parser.add_argument("--seq-len", type=int, default=512)
-    parser.add_argument("--batch-size", type=int, default=24)
-    parser.add_argument("--measure-steps", type=int, default=20)
-    parser.add_argument("--warmup-steps", type=int, default=5)
-    parser.add_argument("--device", default="auto")
-    parser.add_argument("--output", default=None)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--models", default="all",
+                        help="Model ids comma separated (base,model_a,...), architecture keys, or 'all'")
+    parser.add_argument("--model", default=None, help="Single model alias for --models")
+    parser.add_argument("--arch", default=None, help="Architecture key alias for --models")
+    parser.add_argument("--config", default=None,
+                        help="Benchmark TOML (configs/benchmarks/*.toml)")
+    parser.add_argument("--batch-sizes", default=None, help="Comma separated batch sizes")
+    parser.add_argument("--sequence-lengths", default=None, help="Comma separated sequence lengths")
+    parser.add_argument("--warmup", type=int, default=None, help="Warmup iterations")
+    parser.add_argument("--iterations", type=int, default=None, help="Measurement iterations")
+    parser.add_argument("--repetitions", type=int, default=None)
+    parser.add_argument("--device", default=None)
+    parser.add_argument("--precision", default=None)
+    parser.add_argument("--seed", type=int, default=1234)
+    parser.add_argument("--output-dir", default=None,
+                        help="Parent directory for benchmark runs (default results/benchmarks)")
     args = parser.parse_args()
 
-    from core.model_factory import available_architectures
-
-    keys = (
-        available_architectures()
-        if args.arch == "all"
-        else [args.arch]
+    cfg = {}
+    if args.config:
+        with Path(args.config).open("rb") as handle:
+            cfg = tomllib.load(handle).get("benchmarking", {})
+    batch_sizes = (
+        _int_list(args.batch_sizes) if args.batch_sizes is not None
+        else list(cfg.get("batch_sizes", [4]))
     )
-    device = resolve_device(args.device)
-    log = get_logger("jamshid_lab.scripts.benchmark")
-
-    results = []
-    for key in keys:
-        config = load_arch_config(key)
-        info = get_architecture_info(key)
-        model = create_model(config)
-        params = count_trainable_parameters(model)
-        precision = resolve_precision("auto", device)
-        autocast = make_autocast_context(precision, device)
-        model.to(device)
-
-        log.info("Benchmarking %s (%s) ...", key, info.title)
-        benchmark = throughput_benchmark(
-            model, device, config.vocab_size,
-            seq_len=args.seq_len,
-            batch_size=args.batch_size,
-            warmup_steps=args.warmup_steps,
-            measure_steps=args.measure_steps,
-            precision_context=autocast,
-        )
-        results.append({
-            "architecture": key,
-            "letter": info.letter,
-            "title": info.title,
-            "composition": info.composition,
-            "trainable_parameters": params,
-            "parameter_breakdown": parameter_breakdown(model),
-            "precision": precision,
-            **benchmark,
-        })
-        log.info(
-            "%s | params %s | train tok/s %.0f | fwd tok/s %.0f | peak %s",
-            key, f"{params:,}",
-            benchmark["training_tokens_per_second"],
-            benchmark["forward_tokens_per_second"],
-            human_bytes(benchmark["peak_memory_bytes"]),
-        )
-        del model
-        if device.type == "cuda":
-            import torch
-
-            torch.cuda.empty_cache()
-
-    output_path = Path(args.output) if args.output else (
-        LAB_ROOT / "reports" / "benchmark_results.json"
+    sequence_lengths = (
+        _int_list(args.sequence_lengths) if args.sequence_lengths is not None
+        else list(cfg.get("sequence_lengths", [128]))
     )
-    payload = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "device": str(device),
-        "seq_len": args.seq_len,
-        "batch_size": args.batch_size,
-        "results": results,
-    }
-    write_json_atomic(payload, output_path)
-    log.info("Benchmark results written to %s", output_path)
+    warmup = args.warmup if args.warmup is not None else int(cfg.get("warmup_iterations", 2))
+    iterations = (
+        args.iterations if args.iterations is not None
+        else int(cfg.get("measurement_iterations", 5))
+    )
+    repetitions = (
+        args.repetitions if args.repetitions is not None
+        else int(cfg.get("repetitions", 1))
+    )
+    device = args.device or cfg.get("device", "auto")
+    precision = args.precision or cfg.get("precision", "auto")
 
-    print("\n| Architecture | Params | Train tok/s | Fwd tok/s | Peak mem |")
-    print("|---|---|---|---|---|")
-    for r in results:
-        print(
-            f"| {r['letter']} ({r['architecture']}) "
-            f"| {r['trainable_parameters']:,} "
-            f"| {r['training_tokens_per_second']:.0f} "
-            f"| {r['forward_tokens_per_second']:.0f} "
-            f"| {human_bytes(r['peak_memory_bytes'])} |"
-        )
+    selection = args.model or args.arch or args.models
+    log = get_logger("lab.scripts.benchmark")
+    payload = run_benchmark_suite(
+        selection,
+        batch_sizes=batch_sizes,
+        sequence_lengths=sequence_lengths,
+        warmup_iterations=warmup,
+        measurement_iterations=iterations,
+        repetitions=repetitions,
+        device=device,
+        precision=precision,
+        output_dir=Path(args.output_dir) if args.output_dir else None,
+        seed=args.seed,
+        log=log,
+    )
+    print(f"\nBenchmark finished. Results directory: {payload['output_dir']}")
+    print("Files: results.json, results.csv, report.md, charts/, chart_data/")
 
 
 if __name__ == "__main__":
