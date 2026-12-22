@@ -1,0 +1,4 @@
+2026-12-22 16:15:34,238 | INFO | jamshid_lab.train.training_compare_model_f | Experiment training_compare_model_f | arch=dpgm_hybrid | device=cpu | precision=fp32 | steps=5
+2026-12-22 16:15:34,406 | INFO | jamshid_lab.train.training_compare_model_f | Initial | step 0 | val_loss 5.7452 | ppl 312.70
+2026-12-22 16:15:37,553 | INFO | jamshid_lab.train.training_compare_model_f | Validation | step 5 | val_loss 5.6139 | ppl 274.21
+2026-12-22 16:15:38,373 | INFO | jamshid_lab.train.training_compare_model_f | Training complete in 4.1s. Summary written.

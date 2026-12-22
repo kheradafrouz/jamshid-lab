@@ -1,0 +1,4 @@
+2026-12-22 16:14:43,267 | INFO | jamshid_lab.train.training_compare_base | Experiment training_compare_base | arch=baseline | device=cpu | precision=fp32 | steps=5
+2026-12-22 16:14:43,351 | INFO | jamshid_lab.train.training_compare_base | Initial | step 0 | val_loss 5.5991 | ppl 270.19
+2026-12-22 16:14:44,869 | INFO | jamshid_lab.train.training_compare_base | Validation | step 5 | val_loss 5.5830 | ppl 265.87
+2026-12-22 16:14:45,681 | INFO | jamshid_lab.train.training_compare_base | Training complete in 2.4s. Summary written.

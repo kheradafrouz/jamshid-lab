@@ -1,0 +1,3 @@
+2026-12-22 16:15:34,217 | INFO | lab.compare.training_compare_model_f | Architecture dpgm_hybrid (Dual-Path Gated Mamba + Sliding-Window GQA) | total params 9,665,024 | trainable 9,665,024 | composition {'dualpath': 6, 'gqa': 3, 'mamba': 3}
+2026-12-22 16:15:34,232 | INFO | lab.compare.training_compare_model_f | Data ready: train=64 batches, validation=16 batches
+2026-12-22 16:15:38,418 | INFO | lab.compare.training_compare_model_f | Done. best_val_loss=5.613892586000504

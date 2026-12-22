@@ -1,0 +1,31 @@
+# Architecture B: Gated DeltaNet-GQA-Mamba Hybrid. 6 Gated DeltaNet + 4 GQA + 2 Mamba blocks.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_b"
+architecture = "deltanet_gqa_mamba"
+description = "Architecture B: Gated DeltaNet-GQA-Mamba Hybrid. 6 Gated DeltaNet + 4 GQA + 2 Mamba blocks."
+
+[model]
+max_parameters = 12000000
+architecture = "deltanet_gqa_mamba"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+gqa_layers = [3, 7, 9, 11]
+mamba_layers = [6, 10]
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+ffn_type = "swiglu"
+ffn_hidden = 768
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true
+deltanet_heads = 4
+deltanet_head_dim = 64
+mamba_d_state = 32
+mamba_d_conv = 4
+mamba_dt_rank = 16
+mamba_expand = 2

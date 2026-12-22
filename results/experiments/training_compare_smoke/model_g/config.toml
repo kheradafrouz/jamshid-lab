@@ -1,0 +1,38 @@
+# Model G: Gated Dual-Scale Convolution-Attention Hybrid.
+# Hypothesis: replace the slow exact recurrent loops of A/B/D/E with
+# parallelizable dual-scale causal convolutions (kernels 3 and 7, learned
+# per-channel mix) plus 3 sliding-window and 1 global GQA layer. See
+# docs/architectures/model_g.md for the full hypothesis and expected
+# trade-offs. This configuration is a hypothesis test, not a claim of
+# superiority.
+id = "model_g"
+architecture = "gated_conv_hybrid"
+
+description = "Dual-scale gated short convolution hybrid with sliding-window and global GQA."
+
+[model]
+architecture = "gated_conv_hybrid"
+max_parameters = 12000000
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+layer_schedule = [
+  "conv", "conv", "sliding_attention",
+  "conv", "conv", "sliding_attention",
+  "conv", "conv", "sliding_attention",
+  "conv", "conv", "full_attention",
+]
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+sliding_window = 128
+conv_kernel = 7
+conv_bias = false
+ffn_type = "swiglu"
+ffn_hidden = 512
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true

@@ -1,0 +1,3 @@
+2026-12-22 16:14:56,390 | INFO | lab.compare.training_compare_model_b | Architecture deltanet_gqa_mamba (Gated DeltaNet-GQA-Mamba Hybrid) | total params 9,659,184 | trainable 9,659,184 | composition {'deltanet': 6, 'gqa': 4, 'mamba': 2}
+2026-12-22 16:14:56,402 | INFO | lab.compare.training_compare_model_b | Data ready: train=64 batches, validation=16 batches
+2026-12-22 16:15:01,649 | INFO | lab.compare.training_compare_model_b | Done. best_val_loss=5.548994495022681

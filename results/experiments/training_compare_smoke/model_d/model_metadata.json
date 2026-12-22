@@ -1,0 +1,24 @@
+{
+  "architecture": "retnet_mamba",
+  "letter": "D",
+  "title": "RetNet-Mamba Hybrid",
+  "composition": "6 RetNet multi-scale retention + 6 Mamba (no softmax attention)",
+  "references": [
+    "Sun et al. 2023, Retentive Network",
+    "Gu & Dao 2023, Mamba"
+  ],
+  "layer_composition": {
+    "retnet": 6,
+    "mamba": 6
+  },
+  "total_parameters": 9676544,
+  "trainable_parameters": 9676544,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 4864,
+    "retention": 1966080,
+    "feedforward": 4866048,
+    "ssm": 2774016
+  }
+}

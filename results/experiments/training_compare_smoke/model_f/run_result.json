@@ -1,0 +1,27 @@
+{
+  "model_id": "model_f",
+  "experiment_name": "training_compare_model_f",
+  "run_dir": "results/experiments/training_compare_smoke/model_f",
+  "status": "completed",
+  "started_at_utc": "2026-12-22T16:15:33.962787+00:00",
+  "architecture": "dpgm_hybrid",
+  "metrics": {
+    "optimizer_steps": 5,
+    "global_step": 5,
+    "tokens_seen": 620,
+    "best_validation_loss": 5.613892586000504,
+    "final_validation_loss": 5.613892586000504,
+    "elapsed_seconds": 4.081232070922852,
+    "tokens_per_second": 151.91490932781116,
+    "trainable_parameters": 9665024,
+    "total_parameters": 9665024,
+    "best_validation_perplexity": 274.2095475009976,
+    "final_validation_perplexity": 274.2095475009976
+  },
+  "layer_composition": {
+    "dualpath": 6,
+    "gqa": 3,
+    "mamba": 3
+  },
+  "finished_at_utc": "2026-12-22T16:15:38.421604+00:00"
+}

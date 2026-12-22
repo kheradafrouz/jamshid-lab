@@ -1,0 +1,23 @@
+# GPT-2 baseline (reference architecture for all comparisons). Matches the frozen legacy implementation with identical parameter names (11,705,856 trainable parameters).
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "base"
+architecture = "baseline"
+description = "GPT-2 baseline (reference architecture for all comparisons). Matches the frozen legacy implementation with identical parameter names (11,705,856 trainable parameters)."
+
+[model]
+max_parameters = 12000000
+architecture = "baseline"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_positions = 512
+n_embd = 256
+n_layer = 12
+n_head = 8
+dropout = 0.1
+layer_norm_epsilon = 1e-5
+initializer_range = 0.02
+ffn_type = "gelu"
+ffn_hidden = 1024
+norm_type = "layernorm"
+weight_tying = true

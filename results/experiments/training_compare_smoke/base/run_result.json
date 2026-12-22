@@ -1,0 +1,25 @@
+{
+  "model_id": "base",
+  "experiment_name": "training_compare_base",
+  "run_dir": "results/experiments/training_compare_smoke/base",
+  "status": "completed",
+  "started_at_utc": "2026-12-22T16:14:40.689717+00:00",
+  "architecture": "baseline",
+  "metrics": {
+    "optimizer_steps": 5,
+    "global_step": 5,
+    "tokens_seen": 620,
+    "best_validation_loss": 5.582992061491935,
+    "final_validation_loss": 5.582992061491935,
+    "elapsed_seconds": 2.3609278202056885,
+    "tokens_per_second": 262.6086213622509,
+    "trainable_parameters": 9551360,
+    "total_parameters": 9551360,
+    "best_validation_perplexity": 265.8659040325282,
+    "final_validation_perplexity": 265.8659040325282
+  },
+  "layer_composition": {
+    "gpt2_block": 12
+  },
+  "finished_at_utc": "2026-12-22T16:14:45.721050+00:00"
+}

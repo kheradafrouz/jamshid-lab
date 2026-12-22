@@ -1,0 +1,25 @@
+{
+  "architecture": "mamba_gqa",
+  "letter": "A",
+  "title": "Mamba-GQA Hybrid",
+  "composition": "8 Mamba (S6) + 4 GQA (8 q heads / 4 KV heads, RoPE)",
+  "references": [
+    "Gu & Dao 2023, Mamba",
+    "Ainslie et al. 2023, GQA",
+    "Su et al. 2021, RoPE"
+  ],
+  "layer_composition": {
+    "mamba": 8,
+    "gqa": 4
+  },
+  "total_parameters": 9666816,
+  "trainable_parameters": 9666816,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 4352,
+    "ssm": 4091904,
+    "attention": 786432,
+    "feedforward": 4718592
+  }
+}

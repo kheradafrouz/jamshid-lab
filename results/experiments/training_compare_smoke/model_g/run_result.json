@@ -1,0 +1,26 @@
+{
+  "model_id": "model_g",
+  "experiment_name": "training_compare_model_g",
+  "run_dir": "results/experiments/training_compare_smoke/model_g",
+  "status": "completed",
+  "started_at_utc": "2026-12-22T16:15:38.589105+00:00",
+  "architecture": "gated_conv_hybrid",
+  "metrics": {
+    "optimizer_steps": 5,
+    "global_step": 5,
+    "tokens_seen": 620,
+    "best_validation_loss": 5.5806161203692035,
+    "final_validation_loss": 5.5806161203692035,
+    "elapsed_seconds": 1.7457959651947021,
+    "tokens_per_second": 355.13886637425793,
+    "trainable_parameters": 7170304,
+    "total_parameters": 7170304,
+    "best_validation_perplexity": 265.23497212334536,
+    "final_validation_perplexity": 265.23497212334536
+  },
+  "layer_composition": {
+    "conv": 8,
+    "gqa": 4
+  },
+  "finished_at_utc": "2026-12-22T16:15:40.634331+00:00"
+}

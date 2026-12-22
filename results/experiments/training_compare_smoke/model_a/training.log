@@ -1,0 +1,4 @@
+2026-12-22 16:14:46,135 | INFO | jamshid_lab.train.training_compare_model_a | Experiment training_compare_model_a | arch=mamba_gqa | device=cpu | precision=fp32 | steps=5
+2026-12-22 16:14:46,874 | INFO | jamshid_lab.train.training_compare_model_a | Initial | step 0 | val_loss 5.6991 | ppl 298.61
+2026-12-22 16:14:55,190 | INFO | jamshid_lab.train.training_compare_model_a | Validation | step 5 | val_loss 5.6036 | ppl 271.40
+2026-12-22 16:14:55,994 | INFO | jamshid_lab.train.training_compare_model_a | Training complete in 9.8s. Summary written.

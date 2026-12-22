@@ -1,0 +1,31 @@
+# Architecture C: Local-Global Conv-Mamba-GQA Hybrid. 4 gated causal short-conv + 4 Mamba + 4 GQA blocks.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_c"
+architecture = "conv_mamba_gqa"
+description = "Architecture C: Local-Global Conv-Mamba-GQA Hybrid. 4 gated causal short-conv + 4 Mamba + 4 GQA blocks."
+
+[model]
+max_parameters = 12000000
+architecture = "conv_mamba_gqa"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+gqa_layers = [3, 7, 9, 11]
+mamba_layers = [2, 6, 8, 10]
+conv_layers = [0, 1, 4, 5]
+conv_kernel = 8
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+ffn_type = "swiglu"
+ffn_hidden = 1024
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true
+mamba_d_state = 64
+mamba_d_conv = 4
+mamba_dt_rank = 16
+mamba_expand = 2

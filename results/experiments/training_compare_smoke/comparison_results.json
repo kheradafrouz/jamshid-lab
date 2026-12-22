@@ -1,0 +1,302 @@
+{
+  "run_id": "training_compare_smoke",
+  "created_at_utc": "2026-12-22T16:15:43.396314+00:00",
+  "environment": {
+    "timestamp_utc": "2026-12-22T16:15:43.396334+00:00",
+    "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+    "python": "3.12.3",
+    "pytorch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "hardware": {
+      "device": "cpu",
+      "cpu_count": 2,
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+      "hostname": "pk9ot696df",
+      "cuda_available": false,
+      "cuda_version": null
+    }
+  },
+  "settings": {
+    "models": [
+      "base",
+      "model_a",
+      "model_b",
+      "model_c",
+      "model_d",
+      "model_e",
+      "model_f",
+      "model_g",
+      "model_h"
+    ],
+    "preset": "smoke",
+    "max_steps": 5,
+    "eval_every": 5,
+    "eval_batches": 2,
+    "seed": 42,
+    "device": "cpu",
+    "precision": "fp32",
+    "overrides": [
+      "training.max_steps=5",
+      "training.val_interval=5",
+      "training.val_batches=2",
+      "training.ckpt_interval=5",
+      "training.seed=42",
+      "training.device=cpu",
+      "training.precision=fp32",
+      "data.synthetic_vocab_size=256",
+      "data.synthetic_n_samples=256",
+      "data.synthetic_seq_len=32",
+      "data.context_length=32",
+      "model.vocab_size=256",
+      "model.context_length=32",
+      "model.n_positions=32",
+      "training.val_interval=5",
+      "data.train_batch_size=4",
+      "data.eval_batch_size=4",
+      "model.context_length=32",
+      "model.n_positions=32",
+      "data.context_length=32"
+    ],
+    "comparability_note": "All models share the same overrides. Model TOMLs differ in parameter budget/composition by design; differences are recorded per model in each run's resolved_config.json."
+  },
+  "completed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "model_id": "base",
+      "experiment_name": "training_compare_base",
+      "run_dir": "results/experiments/training_compare_smoke/base",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:14:40.689717+00:00",
+      "architecture": "baseline",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.582992061491935,
+        "final_validation_loss": 5.582992061491935,
+        "elapsed_seconds": 2.3609278202056885,
+        "tokens_per_second": 262.6086213622509,
+        "trainable_parameters": 9551360,
+        "total_parameters": 9551360,
+        "best_validation_perplexity": 265.8659040325282,
+        "final_validation_perplexity": 265.8659040325282
+      },
+      "layer_composition": {
+        "gpt2_block": 12
+      },
+      "finished_at_utc": "2026-12-22T16:14:45.721050+00:00"
+    },
+    {
+      "model_id": "model_a",
+      "experiment_name": "training_compare_model_a",
+      "run_dir": "results/experiments/training_compare_smoke/model_a",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:14:45.884968+00:00",
+      "architecture": "mamba_gqa",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.603594380040323,
+        "final_validation_loss": 5.603594380040323,
+        "elapsed_seconds": 9.815046310424805,
+        "tokens_per_second": 63.16832141092219,
+        "trainable_parameters": 9666816,
+        "total_parameters": 9666816,
+        "best_validation_perplexity": 271.4001716984293,
+        "final_validation_perplexity": 271.4001716984293
+      },
+      "layer_composition": {
+        "mamba": 8,
+        "gqa": 4
+      },
+      "finished_at_utc": "2026-12-22T16:14:56.049392+00:00"
+    },
+    {
+      "model_id": "model_b",
+      "experiment_name": "training_compare_model_b",
+      "run_dir": "results/experiments/training_compare_smoke/model_b",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:14:56.204517+00:00",
+      "architecture": "deltanet_gqa_mamba",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.548994495022681,
+        "final_validation_loss": 5.548994495022681,
+        "elapsed_seconds": 5.15264368057251,
+        "tokens_per_second": 120.32658154446881,
+        "trainable_parameters": 9659184,
+        "total_parameters": 9659184,
+        "best_validation_perplexity": 256.97903225814684,
+        "final_validation_perplexity": 256.97903225814684
+      },
+      "layer_composition": {
+        "deltanet": 6,
+        "gqa": 4,
+        "mamba": 2
+      },
+      "finished_at_utc": "2026-12-22T16:15:01.651245+00:00"
+    },
+    {
+      "model_id": "model_c",
+      "experiment_name": "training_compare_model_c",
+      "run_dir": "results/experiments/training_compare_smoke/model_c",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:15:01.819392+00:00",
+      "architecture": "conv_mamba_gqa",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.4993586386403726,
+        "final_validation_loss": 5.4993586386403726,
+        "elapsed_seconds": 5.164303302764893,
+        "tokens_per_second": 120.05491615259334,
+        "trainable_parameters": 9728256,
+        "total_parameters": 9728256,
+        "best_validation_perplexity": 244.5350466294234,
+        "final_validation_perplexity": 244.5350466294234
+      },
+      "layer_composition": {
+        "conv": 4,
+        "mamba": 4,
+        "gqa": 4
+      },
+      "finished_at_utc": "2026-12-22T16:15:07.269706+00:00"
+    },
+    {
+      "model_id": "model_d",
+      "experiment_name": "training_compare_model_d",
+      "run_dir": "results/experiments/training_compare_smoke/model_d",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:15:07.448485+00:00",
+      "architecture": "retnet_mamba",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.5254610123172885,
+        "final_validation_loss": 5.5254610123172885,
+        "elapsed_seconds": 4.6820642948150635,
+        "tokens_per_second": 132.4202234229441,
+        "trainable_parameters": 9676544,
+        "total_parameters": 9676544,
+        "best_validation_perplexity": 251.00202637774132,
+        "final_validation_perplexity": 251.00202637774132
+      },
+      "layer_composition": {
+        "retnet": 6,
+        "mamba": 6
+      },
+      "finished_at_utc": "2026-12-22T16:15:12.505820+00:00"
+    },
+    {
+      "model_id": "model_e",
+      "experiment_name": "training_compare_model_e",
+      "run_dir": "results/experiments/training_compare_smoke/model_e",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:15:12.671647+00:00",
+      "architecture": "pure_mamba",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 6.036274571572581,
+        "final_validation_loss": 6.036274571572581,
+        "elapsed_seconds": 20.74429726600647,
+        "tokens_per_second": 29.887732134266585,
+        "trainable_parameters": 9644288,
+        "total_parameters": 9644288,
+        "best_validation_perplexity": 418.3316636322928,
+        "final_validation_perplexity": 418.3316636322928
+      },
+      "layer_composition": {
+        "mamba": 12
+      },
+      "finished_at_utc": "2026-12-22T16:15:33.808031+00:00"
+    },
+    {
+      "model_id": "model_f",
+      "experiment_name": "training_compare_model_f",
+      "run_dir": "results/experiments/training_compare_smoke/model_f",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:15:33.962787+00:00",
+      "architecture": "dpgm_hybrid",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.613892586000504,
+        "final_validation_loss": 5.613892586000504,
+        "elapsed_seconds": 4.081232070922852,
+        "tokens_per_second": 151.91490932781116,
+        "trainable_parameters": 9665024,
+        "total_parameters": 9665024,
+        "best_validation_perplexity": 274.2095475009976,
+        "final_validation_perplexity": 274.2095475009976
+      },
+      "layer_composition": {
+        "dualpath": 6,
+        "gqa": 3,
+        "mamba": 3
+      },
+      "finished_at_utc": "2026-12-22T16:15:38.421604+00:00"
+    },
+    {
+      "model_id": "model_g",
+      "experiment_name": "training_compare_model_g",
+      "run_dir": "results/experiments/training_compare_smoke/model_g",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:15:38.589105+00:00",
+      "architecture": "gated_conv_hybrid",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.5806161203692035,
+        "final_validation_loss": 5.5806161203692035,
+        "elapsed_seconds": 1.7457959651947021,
+        "tokens_per_second": 355.13886637425793,
+        "trainable_parameters": 7170304,
+        "total_parameters": 7170304,
+        "best_validation_perplexity": 265.23497212334536,
+        "final_validation_perplexity": 265.23497212334536
+      },
+      "layer_composition": {
+        "conv": 8,
+        "gqa": 4
+      },
+      "finished_at_utc": "2026-12-22T16:15:40.634331+00:00"
+    },
+    {
+      "model_id": "model_h",
+      "experiment_name": "training_compare_model_h",
+      "run_dir": "results/experiments/training_compare_smoke/model_h",
+      "status": "completed",
+      "started_at_utc": "2026-12-22T16:15:40.798899+00:00",
+      "architecture": "lfm3",
+      "metrics": {
+        "optimizer_steps": 5,
+        "global_step": 5,
+        "tokens_seen": 620,
+        "best_validation_loss": 5.562233217300907,
+        "final_validation_loss": 5.562233217300907,
+        "elapsed_seconds": 2.1303837299346924,
+        "tokens_per_second": 291.02738219795094,
+        "trainable_parameters": 9166960,
+        "total_parameters": 9166960,
+        "best_validation_perplexity": 260.40372556072543,
+        "final_validation_perplexity": 260.40372556072543
+      },
+      "layer_composition": {
+        "conv": 13,
+        "full_attention": 6,
+        "sliding_attention": 5
+      },
+      "finished_at_utc": "2026-12-22T16:15:43.243662+00:00"
+    }
+  ]
+}

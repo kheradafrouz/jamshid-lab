@@ -1,0 +1,26 @@
+{
+  "model_id": "model_a",
+  "experiment_name": "training_compare_model_a",
+  "run_dir": "results/experiments/training_compare_smoke/model_a",
+  "status": "completed",
+  "started_at_utc": "2026-12-22T16:14:45.884968+00:00",
+  "architecture": "mamba_gqa",
+  "metrics": {
+    "optimizer_steps": 5,
+    "global_step": 5,
+    "tokens_seen": 620,
+    "best_validation_loss": 5.603594380040323,
+    "final_validation_loss": 5.603594380040323,
+    "elapsed_seconds": 9.815046310424805,
+    "tokens_per_second": 63.16832141092219,
+    "trainable_parameters": 9666816,
+    "total_parameters": 9666816,
+    "best_validation_perplexity": 271.4001716984293,
+    "final_validation_perplexity": 271.4001716984293
+  },
+  "layer_composition": {
+    "mamba": 8,
+    "gqa": 4
+  },
+  "finished_at_utc": "2026-12-22T16:14:56.049392+00:00"
+}

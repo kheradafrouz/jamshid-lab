@@ -1,0 +1,27 @@
+{
+  "architecture": "deltanet_gqa_mamba",
+  "letter": "B",
+  "title": "Gated DeltaNet-GQA-Mamba Hybrid",
+  "composition": "6 Gated DeltaNet + 4 GQA + 2 Mamba",
+  "references": [
+    "Yang et al. 2024, Gated Delta Networks",
+    "Schlag et al. 2021, Linear Transformers are Secretly Fast Weight Programmers",
+    "Gu & Dao 2023, Mamba"
+  ],
+  "layer_composition": {
+    "deltanet": 6,
+    "gqa": 4,
+    "mamba": 2
+  },
+  "total_parameters": 9659184,
+  "trainable_parameters": 9659184,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 5888,
+    "deltanet": 1978416,
+    "feedforward": 5898240,
+    "attention": 786432,
+    "ssm": 924672
+  }
+}

@@ -1,0 +1,2152 @@
+{
+  "run_id": "bench_20261222T161330Z",
+  "created_at_utc": "2026-12-22T16:14:29.902066+00:00",
+  "environment": {
+    "timestamp_utc": "2026-12-22T16:14:29.902081+00:00",
+    "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+    "python": "3.12.3",
+    "pytorch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "hardware": {
+      "device": "cpu",
+      "cpu_count": 2,
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+      "hostname": "pk9ot696df",
+      "cuda_available": false,
+      "cuda_version": null
+    }
+  },
+  "settings": {
+    "models": [
+      "base",
+      "model_a",
+      "model_b",
+      "model_c",
+      "model_d",
+      "model_e",
+      "model_f",
+      "model_g",
+      "model_h"
+    ],
+    "batch_sizes": [
+      1,
+      2
+    ],
+    "sequence_lengths": [
+      32
+    ],
+    "warmup_iterations": 1,
+    "measurement_iterations": 2,
+    "repetitions": 1,
+    "device": "cpu",
+    "precision": "fp32",
+    "seed": 1234
+  },
+  "results": [
+    {
+      "model": {
+        "model_id": "base",
+        "architecture": "baseline",
+        "total_parameters": 11705856,
+        "trainable_parameters": 11705856,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "positional embedding": 131072,
+          "normalization": 12288,
+          "attention": 3158016,
+          "other": 6307328
+        },
+        "layer_composition": {
+          "gpt2_block": 12
+        },
+        "title": "GPT-2 Baseline"
+      },
+      "model_config": {
+        "architecture": "baseline",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [],
+        "mamba_layers": [],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 0,
+        "attn_bias": false,
+        "ffn_hidden": 1024,
+        "ffn_type": "gelu",
+        "norm_type": "layernorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 16,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 4,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:13:34.935648+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.21730051500026093,
+      "measurements": [
+        {
+          "model_id": "base",
+          "architecture": "baseline",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.21730051500026093,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1122.5210109991426,
+            "tokens_per_second_mean": 1122.5210109991426,
+            "latency_ms_per_iteration_median": 28.507261500180903,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1122.5210109991426
+            ],
+            "latency_ms_runs": [
+              28.507261500180903
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 266.3853293508116,
+            "tokens_per_second_mean": 266.3853293508116,
+            "latency_ms_per_iteration_median": 120.12673549997999,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              266.3853293508116
+            ],
+            "latency_ms_runs": [
+              120.12673549997999
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 273.7076851019326,
+            "tokens_per_second_mean": 273.7076851019326,
+            "latency_ms_per_iteration_median": 116.91304900000432,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              273.7076851019326
+            ],
+            "latency_ms_runs": [
+              116.91304900000432
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 967483392
+          }
+        },
+        {
+          "model_id": "base",
+          "architecture": "baseline",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.21730051500026093,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 2466.487848868615,
+            "tokens_per_second_mean": 2466.487848868615,
+            "latency_ms_per_iteration_median": 25.94782699998177,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              2466.487848868615
+            ],
+            "latency_ms_runs": [
+              25.94782699998177
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 318.9852353968008,
+            "tokens_per_second_mean": 318.9852353968008,
+            "latency_ms_per_iteration_median": 200.63624550016357,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              318.9852353968008
+            ],
+            "latency_ms_runs": [
+              200.63624550016357
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 262.10989058723237,
+            "tokens_per_second_mean": 262.10989058723237,
+            "latency_ms_per_iteration_median": 244.17239600006724,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              262.10989058723237
+            ],
+            "latency_ms_runs": [
+              244.17239600006724
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 998977536
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_a",
+        "architecture": "mamba_gqa",
+        "total_parameters": 11698432,
+        "trainable_parameters": 11698432,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 4352,
+          "ssm": 4091904,
+          "attention": 786432,
+          "feedforward": 4718592
+        },
+        "layer_composition": {
+          "mamba": 8,
+          "gqa": 4
+        },
+        "title": "Mamba-GQA Hybrid"
+      },
+      "model_config": {
+        "architecture": "mamba_gqa",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "mamba_layers": [],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 0,
+        "attn_bias": false,
+        "ffn_hidden": 1536,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 64,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 4,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:13:45.026944+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.17267665800000032,
+      "measurements": [
+        {
+          "model_id": "model_a",
+          "architecture": "mamba_gqa",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.17267665800000032,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 585.1325855574197,
+            "tokens_per_second_mean": 585.1325855574197,
+            "latency_ms_per_iteration_median": 54.68846000007943,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              585.1325855574197
+            ],
+            "latency_ms_runs": [
+              54.68846000007943
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 68.5591052191553,
+            "tokens_per_second_mean": 68.5591052191553,
+            "latency_ms_per_iteration_median": 466.7505490001531,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              68.5591052191553
+            ],
+            "latency_ms_runs": [
+              466.7505490001531
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 54.390118976985754,
+            "tokens_per_second_mean": 54.390118976985754,
+            "latency_ms_per_iteration_median": 588.3421585001543,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              54.390118976985754
+            ],
+            "latency_ms_runs": [
+              588.3421585001543
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1175666688
+          }
+        },
+        {
+          "model_id": "model_a",
+          "architecture": "mamba_gqa",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.17267665800000032,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 352.670493439454,
+            "tokens_per_second_mean": 352.670493439454,
+            "latency_ms_per_iteration_median": 181.47251099981077,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              352.670493439454
+            ],
+            "latency_ms_runs": [
+              181.47251099981077
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 68.69847534849582,
+            "tokens_per_second_mean": 68.69847534849582,
+            "latency_ms_per_iteration_median": 931.6072834999432,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              68.69847534849582
+            ],
+            "latency_ms_runs": [
+              931.6072834999432
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 63.57635586921221,
+            "tokens_per_second_mean": 63.57635586921221,
+            "latency_ms_per_iteration_median": 1006.6635485000006,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              63.57635586921221
+            ],
+            "latency_ms_runs": [
+              1006.6635485000006
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_b",
+        "architecture": "deltanet_gqa_mamba",
+        "total_parameters": 11690800,
+        "trainable_parameters": 11690800,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 5888,
+          "deltanet": 1978416,
+          "feedforward": 5898240,
+          "attention": 786432,
+          "ssm": 924672
+        },
+        "layer_composition": {
+          "deltanet": 6,
+          "gqa": 4,
+          "mamba": 2
+        },
+        "title": "Gated DeltaNet-GQA-Mamba Hybrid"
+      },
+      "model_config": {
+        "architecture": "deltanet_gqa_mamba",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [
+          3,
+          7,
+          9,
+          11
+        ],
+        "mamba_layers": [
+          6,
+          10
+        ],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 0,
+        "attn_bias": false,
+        "ffn_hidden": 768,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 32,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 4,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:13:51.361448+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.15752016399983404,
+      "measurements": [
+        {
+          "model_id": "model_b",
+          "architecture": "deltanet_gqa_mamba",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.15752016399983404,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 380.1423496484491,
+            "tokens_per_second_mean": 380.1423496484491,
+            "latency_ms_per_iteration_median": 84.17899250002847,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              380.1423496484491
+            ],
+            "latency_ms_runs": [
+              84.17899250002847
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 92.69897365042165,
+            "tokens_per_second_mean": 92.69897365042165,
+            "latency_ms_per_iteration_median": 345.2033905000462,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              92.69897365042165
+            ],
+            "latency_ms_runs": [
+              345.2033905000462
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 81.47031815257424,
+            "tokens_per_second_mean": 81.47031815257424,
+            "latency_ms_per_iteration_median": 392.7810855000189,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              81.47031815257424
+            ],
+            "latency_ms_runs": [
+              392.7810855000189
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        },
+        {
+          "model_id": "model_b",
+          "architecture": "deltanet_gqa_mamba",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.15752016399983404,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 736.9997886715935,
+            "tokens_per_second_mean": 736.9997886715935,
+            "latency_ms_per_iteration_median": 86.83855949993813,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              736.9997886715935
+            ],
+            "latency_ms_runs": [
+              86.83855949993813
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 112.90260555342434,
+            "tokens_per_second_mean": 112.90260555342434,
+            "latency_ms_per_iteration_median": 566.860257000144,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              112.90260555342434
+            ],
+            "latency_ms_runs": [
+              566.860257000144
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 107.48934893917648,
+            "tokens_per_second_mean": 107.48934893917648,
+            "latency_ms_per_iteration_median": 595.4078300001129,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              107.48934893917648
+            ],
+            "latency_ms_runs": [
+              595.4078300001129
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_c",
+        "architecture": "conv_mamba_gqa",
+        "total_parameters": 11759872,
+        "trainable_parameters": 11759872,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 5376,
+          "convolution": 533504,
+          "feedforward": 6291456,
+          "ssm": 2045952,
+          "attention": 786432
+        },
+        "layer_composition": {
+          "conv": 4,
+          "mamba": 4,
+          "gqa": 4
+        },
+        "title": "Local-Global Conv-Mamba-GQA Hybrid"
+      },
+      "model_config": {
+        "architecture": "conv_mamba_gqa",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [
+          3,
+          7,
+          9,
+          11
+        ],
+        "mamba_layers": [
+          2,
+          6,
+          8,
+          10
+        ],
+        "conv_layers": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 0,
+        "attn_bias": false,
+        "ffn_hidden": 1024,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 64,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 8,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:13:57.532815+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.17278227299993887,
+      "measurements": [
+        {
+          "model_id": "model_c",
+          "architecture": "conv_mamba_gqa",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.17278227299993887,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 949.9052053984655,
+            "tokens_per_second_mean": 949.9052053984655,
+            "latency_ms_per_iteration_median": 33.68757199996253,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              949.9052053984655
+            ],
+            "latency_ms_runs": [
+              33.68757199996253
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 117.46640520925786,
+            "tokens_per_second_mean": 117.46640520925786,
+            "latency_ms_per_iteration_median": 272.4183134998839,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              117.46640520925786
+            ],
+            "latency_ms_runs": [
+              272.4183134998839
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 96.36116569618575,
+            "tokens_per_second_mean": 96.36116569618575,
+            "latency_ms_per_iteration_median": 332.0839860000433,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              96.36116569618575
+            ],
+            "latency_ms_runs": [
+              332.0839860000433
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        },
+        {
+          "model_id": "model_c",
+          "architecture": "conv_mamba_gqa",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.17278227299993887,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1278.0540094049952,
+            "tokens_per_second_mean": 1278.0540094049952,
+            "latency_ms_per_iteration_median": 50.07613099996888,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1278.0540094049952
+            ],
+            "latency_ms_runs": [
+              50.07613099996888
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 136.34790657963393,
+            "tokens_per_second_mean": 136.34790657963393,
+            "latency_ms_per_iteration_median": 469.3874780000442,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              136.34790657963393
+            ],
+            "latency_ms_runs": [
+              469.3874780000442
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 96.05465096604274,
+            "tokens_per_second_mean": 96.05465096604274,
+            "latency_ms_per_iteration_median": 666.2873620000482,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              96.05465096604274
+            ],
+            "latency_ms_runs": [
+              666.2873620000482
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_d",
+        "architecture": "retnet_mamba",
+        "total_parameters": 11708160,
+        "trainable_parameters": 11708160,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 4864,
+          "retention": 1966080,
+          "feedforward": 4866048,
+          "ssm": 2774016
+        },
+        "layer_composition": {
+          "retnet": 6,
+          "mamba": 6
+        },
+        "title": "RetNet-Mamba Hybrid"
+      },
+      "model_config": {
+        "architecture": "retnet_mamba",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [],
+        "mamba_layers": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 0,
+        "attn_bias": false,
+        "ffn_hidden": 1056,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 32,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 4,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:14:02.009304+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.13904488299976947,
+      "measurements": [
+        {
+          "model_id": "model_d",
+          "architecture": "retnet_mamba",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.13904488299976947,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 575.4007425679641,
+            "tokens_per_second_mean": 575.4007425679641,
+            "latency_ms_per_iteration_median": 55.613414499930514,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              575.4007425679641
+            ],
+            "latency_ms_runs": [
+              55.613414499930514
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 161.51327888105934,
+            "tokens_per_second_mean": 161.51327888105934,
+            "latency_ms_per_iteration_median": 198.12612450004963,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              161.51327888105934
+            ],
+            "latency_ms_runs": [
+              198.12612450004963
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 85.5649359384597,
+            "tokens_per_second_mean": 85.5649359384597,
+            "latency_ms_per_iteration_median": 373.9849700000377,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              85.5649359384597
+            ],
+            "latency_ms_runs": [
+              373.9849700000377
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        },
+        {
+          "model_id": "model_d",
+          "architecture": "retnet_mamba",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.13904488299976947,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1330.3032074890257,
+            "tokens_per_second_mean": 1330.3032074890257,
+            "latency_ms_per_iteration_median": 48.10933299995668,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1330.3032074890257
+            ],
+            "latency_ms_runs": [
+              48.10933299995668
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 156.67129757231194,
+            "tokens_per_second_mean": 156.67129757231194,
+            "latency_ms_per_iteration_median": 408.49856350018854,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              156.67129757231194
+            ],
+            "latency_ms_runs": [
+              408.49856350018854
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 148.57322508704698,
+            "tokens_per_second_mean": 148.57322508704698,
+            "latency_ms_per_iteration_median": 430.76402199994845,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              148.57322508704698
+            ],
+            "latency_ms_runs": [
+              430.76402199994845
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1386582016
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_e",
+        "architecture": "pure_mamba",
+        "total_parameters": 11675904,
+        "trainable_parameters": 11675904,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 3328,
+          "ssm": 9575424
+        },
+        "layer_composition": {
+          "mamba": 12
+        },
+        "title": "Pure Mamba"
+      },
+      "model_config": {
+        "architecture": "pure_mamba",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [],
+        "mamba_layers": [],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 0,
+        "attn_bias": false,
+        "ffn_hidden": 1024,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 3,
+        "mamba_d_state": 72,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 24,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 4,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:14:21.930596+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.16309539699977904,
+      "measurements": [
+        {
+          "model_id": "model_e",
+          "architecture": "pure_mamba",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.16309539699977904,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 256.9170066780975,
+            "tokens_per_second_mean": 256.9170066780975,
+            "latency_ms_per_iteration_median": 124.55384100007905,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              256.9170066780975
+            ],
+            "latency_ms_runs": [
+              124.55384100007905
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 34.608044028782984,
+            "tokens_per_second_mean": 34.608044028782984,
+            "latency_ms_per_iteration_median": 924.6405250000862,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              34.608044028782984
+            ],
+            "latency_ms_runs": [
+              924.6405250000862
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 26.112675356931305,
+            "tokens_per_second_mean": 26.112675356931305,
+            "latency_ms_per_iteration_median": 1225.458500999821,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              26.112675356931305
+            ],
+            "latency_ms_runs": [
+              1225.458500999821
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 1523027968
+          }
+        },
+        {
+          "model_id": "model_e",
+          "architecture": "pure_mamba",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.16309539699977904,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 246.87643353481235,
+            "tokens_per_second_mean": 246.87643353481235,
+            "latency_ms_per_iteration_median": 259.239000999969,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              246.87643353481235
+            ],
+            "latency_ms_runs": [
+              259.239000999969
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 29.23648480471595,
+            "tokens_per_second_mean": 29.23648480471595,
+            "latency_ms_per_iteration_median": 2189.045653999983,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              29.23648480471595
+            ],
+            "latency_ms_runs": [
+              2189.045653999983
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 36.327103877461234,
+            "tokens_per_second_mean": 36.327103877461234,
+            "latency_ms_per_iteration_median": 1761.769950499911,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              36.327103877461234
+            ],
+            "latency_ms_runs": [
+              1761.769950499911
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_f",
+        "architecture": "dpgm_hybrid",
+        "total_parameters": 11696640,
+        "trainable_parameters": 11696640,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 5632,
+          "other": 3412992,
+          "convolution": 13824,
+          "gating (dual-path merge)": 393216,
+          "feedforward": 3870720,
+          "attention": 589824,
+          "ssm": 1313280
+        },
+        "layer_composition": {
+          "dualpath": 6,
+          "gqa": 3,
+          "mamba": 3
+        },
+        "title": "Dual-Path Gated Mamba + Sliding-Window GQA"
+      },
+      "model_config": {
+        "architecture": "dpgm_hybrid",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [
+          3,
+          7,
+          11
+        ],
+        "mamba_layers": [],
+        "conv_layers": [],
+        "dualpath_layers": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 128,
+        "attn_bias": false,
+        "ffn_hidden": 560,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 16,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 8,
+        "conv_bias": true,
+        "max_parameters": 12000000,
+        "layer_schedule": [],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:14:26.039086+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.14982895299999655,
+      "measurements": [
+        {
+          "model_id": "model_f",
+          "architecture": "dpgm_hybrid",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.14982895299999655,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 816.5569579853753,
+            "tokens_per_second_mean": 816.5569579853753,
+            "latency_ms_per_iteration_median": 39.188938000052076,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              816.5569579853753
+            ],
+            "latency_ms_runs": [
+              39.188938000052076
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 145.86035947268635,
+            "tokens_per_second_mean": 145.86035947268635,
+            "latency_ms_per_iteration_median": 219.3879139999808,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              145.86035947268635
+            ],
+            "latency_ms_runs": [
+              219.3879139999808
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 127.960526225026,
+            "tokens_per_second_mean": 127.960526225026,
+            "latency_ms_per_iteration_median": 250.0771210000039,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              127.960526225026
+            ],
+            "latency_ms_runs": [
+              250.0771210000039
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        },
+        {
+          "model_id": "model_f",
+          "architecture": "dpgm_hybrid",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.14982895299999655,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1194.295938097422,
+            "tokens_per_second_mean": 1194.295938097422,
+            "latency_ms_per_iteration_median": 53.58805800005939,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1194.295938097422
+            ],
+            "latency_ms_runs": [
+              53.58805800005939
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 208.0052135725564,
+            "tokens_per_second_mean": 208.0052135725564,
+            "latency_ms_per_iteration_median": 307.68459550017724,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              208.0052135725564
+            ],
+            "latency_ms_runs": [
+              307.68459550017724
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 179.0158957206377,
+            "tokens_per_second_mean": 179.0158957206377,
+            "latency_ms_per_iteration_median": 357.51015150003695,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              179.0158957206377
+            ],
+            "latency_ms_runs": [
+              357.51015150003695
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_g",
+        "architecture": "gated_conv_hybrid",
+        "total_parameters": 9201920,
+        "trainable_parameters": 9201920,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 2097152,
+          "normalization": 6400,
+          "convolution": 1593344,
+          "feedforward": 4718592,
+          "attention": 786432
+        },
+        "layer_composition": {
+          "conv": 8,
+          "gqa": 4
+        },
+        "title": "Gated Dual-Scale Convolution-Attention Hybrid"
+      },
+      "model_config": {
+        "architecture": "gated_conv_hybrid",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 256,
+        "dropout": 0.1,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 12,
+        "gqa_layers": [],
+        "mamba_layers": [],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 8,
+        "n_kv_head": 4,
+        "rope_theta": 10000.0,
+        "sliding_window": 128,
+        "attn_bias": false,
+        "ffn_hidden": 512,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-06,
+        "mamba_expand": 2,
+        "mamba_d_state": 16,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 7,
+        "conv_bias": false,
+        "max_parameters": 12000000,
+        "layer_schedule": [
+          "conv",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "conv",
+          "full_attention"
+        ],
+        "position_encoding": "",
+        "head_dim": 0,
+        "partial_rotary_factor": 1.0,
+        "global_rope_theta": 0.0,
+        "sliding_rope_theta": 0.0,
+        "qk_norm": false,
+        "attn_gate": false,
+        "use_sandwich_norm": false,
+        "n_positions": 512,
+        "n_embd": 256,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:14:27.604492+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.12283065900010115,
+      "measurements": [
+        {
+          "model_id": "model_g",
+          "architecture": "gated_conv_hybrid",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.12283065900010115,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1468.19903824677,
+            "tokens_per_second_mean": 1468.19903824677,
+            "latency_ms_per_iteration_median": 21.795409999867843,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1468.19903824677
+            ],
+            "latency_ms_runs": [
+              21.795409999867843
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 480.5390434706968,
+            "tokens_per_second_mean": 480.5390434706968,
+            "latency_ms_per_iteration_median": 66.59188349999567,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              480.5390434706968
+            ],
+            "latency_ms_runs": [
+              66.59188349999567
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 300.35244623201635,
+            "tokens_per_second_mean": 300.35244623201635,
+            "latency_ms_per_iteration_median": 106.54149949982639,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              300.35244623201635
+            ],
+            "latency_ms_runs": [
+              106.54149949982639
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        },
+        {
+          "model_id": "model_g",
+          "architecture": "gated_conv_hybrid",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.12283065900010115,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 2600.0274221555446,
+            "tokens_per_second_mean": 2600.0274221555446,
+            "latency_ms_per_iteration_median": 24.615125000082116,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              2600.0274221555446
+            ],
+            "latency_ms_runs": [
+              24.615125000082116
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 767.4877326387236,
+            "tokens_per_second_mean": 767.4877326387236,
+            "latency_ms_per_iteration_median": 83.3889549999185,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              767.4877326387236
+            ],
+            "latency_ms_runs": [
+              83.3889549999185
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 523.105716399119,
+            "tokens_per_second_mean": 523.105716399119,
+            "latency_ms_per_iteration_median": 122.34620650019679,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              523.105716399119
+            ],
+            "latency_ms_runs": [
+              122.34620650019679
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "model_h",
+        "architecture": "lfm3",
+        "total_parameters": 10436720,
+        "trainable_parameters": 10436720,
+        "parameter_budget": 12000000,
+        "parameter_breakdown": {
+          "embedding (tied input)": 1310720,
+          "normalization": 15520,
+          "convolution": 1345760,
+          "feedforward": 6912000,
+          "attention": 852720
+        },
+        "layer_composition": {
+          "conv": 13,
+          "full_attention": 6,
+          "sliding_attention": 5
+        },
+        "title": "LFM3 Text Backbone (parameter-constrained)"
+      },
+      "model_config": {
+        "architecture": "lfm3",
+        "vocab_size": 8192,
+        "context_length": 512,
+        "d_model": 160,
+        "dropout": 0.0,
+        "initializer_range": 0.02,
+        "weight_tying": true,
+        "n_layer": 24,
+        "gqa_layers": [],
+        "mamba_layers": [],
+        "conv_layers": [],
+        "dualpath_layers": [],
+        "n_head": 4,
+        "n_kv_head": 2,
+        "rope_theta": 10000.0,
+        "sliding_window": 256,
+        "attn_bias": false,
+        "ffn_hidden": 600,
+        "ffn_type": "swiglu",
+        "norm_type": "rmsnorm",
+        "layer_norm_epsilon": 1e-05,
+        "rms_norm_epsilon": 1e-05,
+        "mamba_expand": 2,
+        "mamba_d_state": 16,
+        "mamba_d_conv": 4,
+        "mamba_dt_rank": 16,
+        "mamba_dt_min": 0.001,
+        "mamba_dt_max": 0.1,
+        "deltanet_heads": 4,
+        "deltanet_head_dim": 64,
+        "retnet_heads": 8,
+        "retnet_decay_base": 2.0,
+        "conv_kernel": 7,
+        "conv_bias": false,
+        "max_parameters": 12000000,
+        "layer_schedule": [
+          "conv",
+          "conv",
+          "full_attention",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "full_attention",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "full_attention",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "full_attention",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "full_attention",
+          "conv",
+          "sliding_attention",
+          "conv",
+          "full_attention",
+          "conv"
+        ],
+        "position_encoding": "hybrid",
+        "head_dim": 40,
+        "partial_rotary_factor": 0.5,
+        "global_rope_theta": 1000000.0,
+        "sliding_rope_theta": 10000.0,
+        "qk_norm": true,
+        "attn_gate": true,
+        "use_sandwich_norm": true,
+        "n_positions": 512,
+        "n_embd": 160,
+        "layer_norm_epsilon_legacy": 1e-05
+      },
+      "environment": {
+        "timestamp_utc": "2026-12-22T16:14:29.890120+00:00",
+        "git_commit": "750645b05de35e93184f4b7209549a80e6278ec9",
+        "python": "3.12.3",
+        "pytorch": "2.16.0+cpu",
+        "numpy": "2.5.5",
+        "hardware": {
+          "device": "cpu",
+          "cpu_count": 2,
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+          "hostname": "pk9ot696df",
+          "cuda_available": false,
+          "cuda_version": null
+        }
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "initialization_seconds": 0.12417591899975378,
+      "measurements": [
+        {
+          "model_id": "model_h",
+          "architecture": "lfm3",
+          "batch_size": 1,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.12417591899975378,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1069.2193744608614,
+            "tokens_per_second_mean": 1069.2193744608614,
+            "latency_ms_per_iteration_median": 29.928376500038212,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1069.2193744608614
+            ],
+            "latency_ms_runs": [
+              29.928376500038212
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 306.6212413682866,
+            "tokens_per_second_mean": 306.6212413682866,
+            "latency_ms_per_iteration_median": 104.3632850000904,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              306.6212413682866
+            ],
+            "latency_ms_runs": [
+              104.3632850000904
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 219.86887858332386,
+            "tokens_per_second_mean": 219.86887858332386,
+            "latency_ms_per_iteration_median": 145.5412889999934,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              219.86887858332386
+            ],
+            "latency_ms_runs": [
+              145.5412889999934
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        },
+        {
+          "model_id": "model_h",
+          "architecture": "lfm3",
+          "batch_size": 2,
+          "sequence_length": 32,
+          "skipped": false,
+          "initialization_seconds": 0.12417591899975378,
+          "device": "cpu",
+          "precision": "fp32",
+          "inference": {
+            "mode": "inference",
+            "tokens_per_second_median": 1801.4152227601905,
+            "tokens_per_second_mean": 1801.4152227601905,
+            "latency_ms_per_iteration_median": 35.52762250001251,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              1801.4152227601905
+            ],
+            "latency_ms_runs": [
+              35.52762250001251
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "forward_backward": {
+            "mode": "forward_backward",
+            "tokens_per_second_median": 309.8134956883552,
+            "tokens_per_second_mean": 309.8134956883552,
+            "latency_ms_per_iteration_median": 206.57589450001979,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              309.8134956883552
+            ],
+            "latency_ms_runs": [
+              206.57589450001979
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "optimizer_step": {
+            "mode": "optimizer_step",
+            "tokens_per_second_median": 325.68678685916575,
+            "tokens_per_second_mean": 325.68678685916575,
+            "latency_ms_per_iteration_median": 196.5078185000948,
+            "iterations": 2,
+            "warmup_iterations": 1,
+            "repetitions": 1,
+            "tokens_per_second_runs": [
+              325.68678685916575
+            ],
+            "latency_ms_runs": [
+              196.5078185000948
+            ],
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null
+          },
+          "memory": {
+            "cuda_measured": false,
+            "peak_cuda_allocated_bytes": null,
+            "peak_cuda_reserved_bytes": null,
+            "cpu_process_max_rss_bytes": 2065567744
+          }
+        }
+      ]
+    }
+  ]
+}

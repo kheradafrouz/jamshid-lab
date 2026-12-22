@@ -1,0 +1,28 @@
+{
+  "architecture": "lfm3",
+  "letter": "H",
+  "title": "LFM3 Text Backbone (parameter-constrained)",
+  "composition": "13 gated short-conv (k=7) + 5 sliding-window + 6 global attention (24 layers)",
+  "references": [
+    "Liquid AI, LFM3 official announcement: https://www.liquid.ai/blog/lfm3",
+    "LFM3 technical report: https://arxiv.org/abs/2612.00514",
+    "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/blob/main/config.json",
+    "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/blob/main/modeling_lfm3.py",
+    "docs/architectures/model_h_lfm3.md"
+  ],
+  "layer_composition": {
+    "conv": 13,
+    "full_attention": 6,
+    "sliding_attention": 5
+  },
+  "total_parameters": 9166960,
+  "trainable_parameters": 9166960,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 40960,
+    "normalization": 15520,
+    "convolution": 1345760,
+    "feedforward": 6912000,
+    "attention": 852720
+  }
+}

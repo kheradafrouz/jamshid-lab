@@ -1,0 +1,26 @@
+{
+  "architecture": "conv_mamba_gqa",
+  "letter": "C",
+  "title": "Local-Global Conv-Mamba-GQA Hybrid",
+  "composition": "4 gated short-conv + 4 Mamba + 4 GQA",
+  "references": [
+    "Gu & Dao 2023, Mamba",
+    "Ainslie et al. 2023, GQA"
+  ],
+  "layer_composition": {
+    "conv": 4,
+    "mamba": 4,
+    "gqa": 4
+  },
+  "total_parameters": 9728256,
+  "trainable_parameters": 9728256,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 5376,
+    "convolution": 533504,
+    "feedforward": 6291456,
+    "ssm": 2045952,
+    "attention": 786432
+  }
+}

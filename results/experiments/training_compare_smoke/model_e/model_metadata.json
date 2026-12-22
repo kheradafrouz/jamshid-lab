@@ -1,0 +1,20 @@
+{
+  "architecture": "pure_mamba",
+  "letter": "E",
+  "title": "Pure Mamba",
+  "composition": "12 Mamba (S6), no attention",
+  "references": [
+    "Gu & Dao 2023, Mamba"
+  ],
+  "layer_composition": {
+    "mamba": 12
+  },
+  "total_parameters": 9644288,
+  "trainable_parameters": 9644288,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 3328,
+    "ssm": 9575424
+  }
+}

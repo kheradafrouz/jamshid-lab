@@ -1,0 +1,3 @@
+2026-12-22 16:14:40,933 | INFO | lab.compare.training_compare_base | Architecture baseline (GPT-2 Baseline) | total params 9,551,360 | trainable 9,551,360 | composition {'gpt2_block': 12}
+2026-12-22 16:14:40,943 | INFO | lab.compare.training_compare_base | Data ready: train=64 batches, validation=16 batches
+2026-12-22 16:14:45,712 | INFO | lab.compare.training_compare_base | Done. best_val_loss=5.582992061491935

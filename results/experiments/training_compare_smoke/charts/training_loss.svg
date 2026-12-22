@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Helvetica, Arial, sans-serif">
+<rect width="720" height="420" fill="white"/>
+<text x="360.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">Training loss vs step</text>
+<line x1="70" y1="48" x2="70" y2="364" stroke="#111"/>
+<line x1="70" y1="364" x2="700" y2="364" stroke="#111"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="368.0" text-anchor="end" font-size="11">5.489</text>
+<line x1="70" y1="285.0" x2="700" y2="285.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="289.0" text-anchor="end" font-size="11">5.633</text>
+<line x1="70" y1="206.0" x2="700" y2="206.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="210.0" text-anchor="end" font-size="11">5.777</text>
+<line x1="70" y1="127.0" x2="700" y2="127.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="131.0" text-anchor="end" font-size="11">5.921</text>
+<line x1="70" y1="48.0" x2="700" y2="48.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="52.0" text-anchor="end" font-size="11">6.066</text>
+<text x="70.0" y="382" text-anchor="middle" font-size="11">0.68</text>
+<text x="227.5" y="382" text-anchor="middle" font-size="11">1.84</text>
+<text x="385.0" y="382" text-anchor="middle" font-size="11">3</text>
+<text x="542.5" y="382" text-anchor="middle" font-size="11">4.16</text>
+<text x="700.0" y="382" text-anchor="middle" font-size="11">5.32</text>
+<text x="385.0" y="408" text-anchor="middle" font-size="12">step</text>
+<text x="16" y="206.0" text-anchor="middle" font-size="12" transform="rotate(-90 16 206.0)">loss</text>
+<polyline points="113.4,310.4 249.2,274.1 385.0,317.7 520.8,294.8 656.6,342.2" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="113.4" cy="310.4" r="2.5" fill="#2563eb"/>
+<circle cx="249.2" cy="274.1" r="2.5" fill="#2563eb"/>
+<circle cx="385.0" cy="317.7" r="2.5" fill="#2563eb"/>
+<circle cx="520.8" cy="294.8" r="2.5" fill="#2563eb"/>
+<circle cx="656.6" cy="342.2" r="2.5" fill="#2563eb"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#2563eb" stroke-width="3"/><text x="106" y="38" font-size="11">base</text>
+<polyline points="113.4,274.3 249.2,249.7 385.0,267.1 520.8,268.2 656.6,272.7" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="113.4" cy="274.3" r="2.5" fill="#dc2626"/>
+<circle cx="249.2" cy="249.7" r="2.5" fill="#dc2626"/>
+<circle cx="385.0" cy="267.1" r="2.5" fill="#dc2626"/>
+<circle cx="520.8" cy="268.2" r="2.5" fill="#dc2626"/>
+<circle cx="656.6" cy="272.7" r="2.5" fill="#dc2626"/>
+<line x1="232" y1="34" x2="250" y2="34" stroke="#dc2626" stroke-width="3"/><text x="256" y="38" font-size="11">model_a</text>
+<polyline points="113.4,257.2 249.2,293.9 385.0,282.7 520.8,310.3 656.6,308.4" fill="none" stroke="#16a34a" stroke-width="2"/>
+<circle cx="113.4" cy="257.2" r="2.5" fill="#16a34a"/>
+<circle cx="249.2" cy="293.9" r="2.5" fill="#16a34a"/>
+<circle cx="385.0" cy="282.7" r="2.5" fill="#16a34a"/>
+<circle cx="520.8" cy="310.3" r="2.5" fill="#16a34a"/>
+<circle cx="656.6" cy="308.4" r="2.5" fill="#16a34a"/>
+<line x1="382" y1="34" x2="400" y2="34" stroke="#16a34a" stroke-width="3"/><text x="406" y="38" font-size="11">model_b</text>
+<polyline points="113.4,268.8 249.2,279.3 385.0,293.3 520.8,277.7 656.6,313.2" fill="none" stroke="#9333ea" stroke-width="2"/>
+<circle cx="113.4" cy="268.8" r="2.5" fill="#9333ea"/>
+<circle cx="249.2" cy="279.3" r="2.5" fill="#9333ea"/>
+<circle cx="385.0" cy="293.3" r="2.5" fill="#9333ea"/>
+<circle cx="520.8" cy="277.7" r="2.5" fill="#9333ea"/>
+<circle cx="656.6" cy="313.2" r="2.5" fill="#9333ea"/>
+<line x1="532" y1="34" x2="550" y2="34" stroke="#9333ea" stroke-width="3"/><text x="556" y="38" font-size="11">model_c</text>
+<polyline points="113.4,239.8 249.2,212.8 385.0,268.7 520.8,231.7 656.6,319.2" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="113.4" cy="239.8" r="2.5" fill="#ea580c"/>
+<circle cx="249.2" cy="212.8" r="2.5" fill="#ea580c"/>
+<circle cx="385.0" cy="268.7" r="2.5" fill="#ea580c"/>
+<circle cx="520.8" cy="231.7" r="2.5" fill="#ea580c"/>
+<circle cx="656.6" cy="319.2" r="2.5" fill="#ea580c"/>
+<line x1="682" y1="34" x2="700" y2="34" stroke="#ea580c" stroke-width="3"/><text x="706" y="38" font-size="11">model_d</text>
+<polyline points="113.4,70.4 249.2,69.8 385.0,105.1 520.8,103.4 656.6,80.2" fill="none" stroke="#0891b2" stroke-width="2"/>
+<circle cx="113.4" cy="70.4" r="2.5" fill="#0891b2"/>
+<circle cx="249.2" cy="69.8" r="2.5" fill="#0891b2"/>
+<circle cx="385.0" cy="105.1" r="2.5" fill="#0891b2"/>
+<circle cx="520.8" cy="103.4" r="2.5" fill="#0891b2"/>
+<circle cx="656.6" cy="80.2" r="2.5" fill="#0891b2"/>
+<line x1="832" y1="34" x2="850" y2="34" stroke="#0891b2" stroke-width="3"/><text x="856" y="38" font-size="11">model_e</text>
+<polyline points="113.4,230.8 249.2,275.0 385.0,245.2 520.8,267.7 656.6,286.9" fill="none" stroke="#ca8a04" stroke-width="2"/>
+<circle cx="113.4" cy="230.8" r="2.5" fill="#ca8a04"/>
+<circle cx="249.2" cy="275.0" r="2.5" fill="#ca8a04"/>
+<circle cx="385.0" cy="245.2" r="2.5" fill="#ca8a04"/>
+<circle cx="520.8" cy="267.7" r="2.5" fill="#ca8a04"/>
+<circle cx="656.6" cy="286.9" r="2.5" fill="#ca8a04"/>
+<line x1="982" y1="34" x2="1000" y2="34" stroke="#ca8a04" stroke-width="3"/><text x="1006" y="38" font-size="11">model_f</text>
+<polyline points="113.4,292.1 249.2,276.2 385.0,302.5 520.8,315.1 656.6,313.0" fill="none" stroke="#db2777" stroke-width="2"/>
+<circle cx="113.4" cy="292.1" r="2.5" fill="#db2777"/>
+<circle cx="249.2" cy="276.2" r="2.5" fill="#db2777"/>
+<circle cx="385.0" cy="302.5" r="2.5" fill="#db2777"/>
+<circle cx="520.8" cy="315.1" r="2.5" fill="#db2777"/>
+<circle cx="656.6" cy="313.0" r="2.5" fill="#db2777"/>
+<line x1="1132" y1="34" x2="1150" y2="34" stroke="#db2777" stroke-width="3"/><text x="1156" y="38" font-size="11">model_g</text>
+<polyline points="113.4,322.1 249.2,302.7 385.0,320.9 520.8,318.0 656.6,322.2" fill="none" stroke="#4b5563" stroke-width="2"/>
+<circle cx="113.4" cy="322.1" r="2.5" fill="#4b5563"/>
+<circle cx="249.2" cy="302.7" r="2.5" fill="#4b5563"/>
+<circle cx="385.0" cy="320.9" r="2.5" fill="#4b5563"/>
+<circle cx="520.8" cy="318.0" r="2.5" fill="#4b5563"/>
+<circle cx="656.6" cy="322.2" r="2.5" fill="#4b5563"/>
+<line x1="1282" y1="34" x2="1300" y2="34" stroke="#4b5563" stroke-width="3"/><text x="1306" y="38" font-size="11">model_h</text>
+</svg>

@@ -1,0 +1,3 @@
+2026-12-22 16:15:12,895 | INFO | lab.compare.training_compare_model_e | Architecture pure_mamba (Pure Mamba) | total params 9,644,288 | trainable 9,644,288 | composition {'mamba': 12}
+2026-12-22 16:15:12,905 | INFO | lab.compare.training_compare_model_e | Data ready: train=64 batches, validation=16 batches
+2026-12-22 16:15:33,746 | INFO | lab.compare.training_compare_model_e | Done. best_val_loss=6.036274571572581

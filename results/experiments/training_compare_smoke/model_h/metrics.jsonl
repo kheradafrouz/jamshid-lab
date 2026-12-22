@@ -1,0 +1,7 @@
+{"step": 0, "kind": "initial", "loss": 5.584295457409274, "perplexity": 266.21265849649006, "valid_target_tokens": 248, "batches": 2}
+{"step": 1, "optimizer_steps": 1, "loss": 5.5656208992004395, "tokens": 124, "grad_norm": 28.915225982666016, "lr": 5e-05, "skipped": false, "step_seconds": 0.2422316074371338, "tokens_per_second": 511.9067710112176, "tokens_seen": 124, "epoch": 0}
+{"step": 2, "optimizer_steps": 2, "loss": 5.600988864898682, "tokens": 124, "grad_norm": 28.331613540649414, "lr": 0.0001, "skipped": false, "step_seconds": 0.2409045696258545, "tokens_per_second": 514.7266413110497, "tokens_seen": 248, "epoch": 0}
+{"step": 3, "optimizer_steps": 3, "loss": 5.567968368530273, "tokens": 124, "grad_norm": 28.369998931884766, "lr": 0.00015000000000000001, "skipped": false, "step_seconds": 0.23316049575805664, "tokens_per_second": 531.822509627321, "tokens_seen": 372, "epoch": 0}
+{"step": 4, "optimizer_steps": 4, "loss": 5.573147773742676, "tokens": 124, "grad_norm": 25.38755226135254, "lr": 0.0002, "skipped": false, "step_seconds": 0.20032095909118652, "tokens_per_second": 619.0066209874471, "tokens_seen": 496, "epoch": 0}
+{"step": 5, "optimizer_steps": 5, "loss": 5.5655012130737305, "tokens": 124, "grad_norm": 21.971834182739258, "lr": 0.00025, "skipped": false, "step_seconds": 0.19994068145751953, "tokens_per_second": 620.1839420375572, "tokens_seen": 620, "epoch": 0}
+{"step": 5, "kind": "validation", "loss": 5.562233217300907, "perplexity": 260.40372556072543, "valid_target_tokens": 248, "batches": 2}

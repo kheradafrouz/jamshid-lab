@@ -1,0 +1,26 @@
+{
+  "architecture": "gated_conv_hybrid",
+  "letter": "G",
+  "title": "Gated Dual-Scale Convolution-Attention Hybrid",
+  "composition": "8 dual-scale gated short-conv + 3 sliding-window GQA + 1 global GQA",
+  "references": [
+    "Gu & Dao 2023, Mamba (motivation for efficient recurrence)",
+    "Beltagy et al. 2020, Longformer (sliding window attention)",
+    "Ainslie et al. 2023, GQA",
+    "docs/architectures/model_g.md"
+  ],
+  "layer_composition": {
+    "conv": 8,
+    "gqa": 4
+  },
+  "total_parameters": 7170304,
+  "trainable_parameters": 7170304,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 6400,
+    "convolution": 1593344,
+    "feedforward": 4718592,
+    "attention": 786432
+  }
+}

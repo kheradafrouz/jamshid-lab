@@ -1,0 +1,3 @@
+2026-12-22 16:15:38,771 | INFO | lab.compare.training_compare_model_g | Architecture gated_conv_hybrid (Gated Dual-Scale Convolution-Attention Hybrid) | total params 7,170,304 | trainable 7,170,304 | composition {'conv': 8, 'gqa': 4}
+2026-12-22 16:15:38,784 | INFO | lab.compare.training_compare_model_g | Data ready: train=64 batches, validation=16 batches
+2026-12-22 16:15:40,632 | INFO | lab.compare.training_compare_model_g | Done. best_val_loss=5.5806161203692035

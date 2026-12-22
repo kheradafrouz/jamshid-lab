@@ -1,0 +1,4 @@
+2026-12-22 16:15:07,732 | INFO | jamshid_lab.train.training_compare_model_d | Experiment training_compare_model_d | arch=retnet_mamba | device=cpu | precision=fp32 | steps=5
+2026-12-22 16:15:07,910 | INFO | jamshid_lab.train.training_compare_model_d | Initial | step 0 | val_loss 5.7278 | ppl 307.29
+2026-12-22 16:15:11,634 | INFO | jamshid_lab.train.training_compare_model_d | Validation | step 5 | val_loss 5.5255 | ppl 251.00
+2026-12-22 16:15:12,456 | INFO | jamshid_lab.train.training_compare_model_d | Training complete in 4.7s. Summary written.

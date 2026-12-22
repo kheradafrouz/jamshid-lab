@@ -1,0 +1,3 @@
+2026-12-22 16:15:07,714 | INFO | lab.compare.training_compare_model_d | Architecture retnet_mamba (RetNet-Mamba Hybrid) | total params 9,676,544 | trainable 9,676,544 | composition {'retnet': 6, 'mamba': 6}
+2026-12-22 16:15:07,726 | INFO | lab.compare.training_compare_model_d | Data ready: train=64 batches, validation=16 batches
+2026-12-22 16:15:12,501 | INFO | lab.compare.training_compare_model_d | Done. best_val_loss=5.5254610123172885

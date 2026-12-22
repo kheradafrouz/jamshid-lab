@@ -1,0 +1,4 @@
+2026-12-22 16:15:38,792 | INFO | jamshid_lab.train.training_compare_model_g | Experiment training_compare_model_g | arch=gated_conv_hybrid | device=cpu | precision=fp32 | steps=5
+2026-12-22 16:15:38,892 | INFO | jamshid_lab.train.training_compare_model_g | Initial | step 0 | val_loss 5.6739 | ppl 291.16
+2026-12-22 16:15:40,006 | INFO | jamshid_lab.train.training_compare_model_g | Validation | step 5 | val_loss 5.5806 | ppl 265.23
+2026-12-22 16:15:40,585 | INFO | jamshid_lab.train.training_compare_model_g | Training complete in 1.7s. Summary written.

@@ -1,0 +1,31 @@
+# Architecture F: DPGM - Dual-Path Gated Mamba with Sliding-Window GQA. 6 dual-path + 3 sliding-window GQA + 3 Mamba blocks.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_f"
+architecture = "dpgm_hybrid"
+description = "Architecture F: DPGM - Dual-Path Gated Mamba with Sliding-Window GQA. 6 dual-path + 3 sliding-window GQA + 3 Mamba blocks."
+
+[model]
+max_parameters = 12000000
+architecture = "dpgm_hybrid"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+gqa_layers = [3, 7, 11]
+dualpath_layers = [0, 1, 2, 4, 5, 6]
+sliding_window = 128
+conv_kernel = 8
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+ffn_type = "swiglu"
+ffn_hidden = 560
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true
+mamba_d_state = 16
+mamba_d_conv = 4
+mamba_dt_rank = 16
+mamba_expand = 2

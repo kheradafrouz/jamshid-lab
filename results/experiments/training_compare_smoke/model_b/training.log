@@ -1,0 +1,4 @@
+2026-12-22 16:14:56,415 | INFO | jamshid_lab.train.training_compare_model_b | Experiment training_compare_model_b | arch=deltanet_gqa_mamba | device=cpu | precision=fp32 | steps=5
+2026-12-22 16:14:56,730 | INFO | jamshid_lab.train.training_compare_model_b | Initial | step 0 | val_loss 5.6804 | ppl 293.06
+2026-12-22 16:15:00,843 | INFO | jamshid_lab.train.training_compare_model_b | Validation | step 5 | val_loss 5.5490 | ppl 256.98
+2026-12-22 16:15:01,613 | INFO | jamshid_lab.train.training_compare_model_b | Training complete in 5.2s. Summary written.

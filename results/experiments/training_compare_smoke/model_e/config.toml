@@ -1,0 +1,22 @@
+# Architecture E: Pure Mamba. 12 genuine Mamba (S6) blocks, no attention.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_e"
+architecture = "pure_mamba"
+description = "Architecture E: Pure Mamba. 12 genuine Mamba (S6) blocks, no attention."
+
+[model]
+max_parameters = 12000000
+architecture = "pure_mamba"
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+mamba_d_state = 72
+mamba_d_conv = 4
+mamba_dt_rank = 24
+mamba_expand = 3
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true

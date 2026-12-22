@@ -1,0 +1,30 @@
+{
+  "architecture": "dpgm_hybrid",
+  "letter": "F",
+  "title": "Dual-Path Gated Mamba + Sliding-Window GQA",
+  "composition": "6 dual-path gated (Mamba|Conv) + 3 sliding-window GQA + 3 Mamba",
+  "references": [
+    "Gu & Dao 2023, Mamba",
+    "Ainslie et al. 2023, GQA",
+    "Beltagy et al. 2020, Longformer (sliding window attention)",
+    "docs/architectures/model_f.md"
+  ],
+  "layer_composition": {
+    "dualpath": 6,
+    "gqa": 3,
+    "mamba": 3
+  },
+  "total_parameters": 9665024,
+  "trainable_parameters": 9665024,
+  "parameter_budget": 12000000,
+  "parameter_breakdown": {
+    "embedding (tied input)": 65536,
+    "normalization": 5632,
+    "other": 3412992,
+    "convolution": 13824,
+    "gating (dual-path merge)": 393216,
+    "feedforward": 3870720,
+    "attention": 589824,
+    "ssm": 1313280
+  }
+}

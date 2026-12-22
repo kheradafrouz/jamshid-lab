@@ -1,0 +1,27 @@
+{
+  "model_id": "model_b",
+  "experiment_name": "training_compare_model_b",
+  "run_dir": "results/experiments/training_compare_smoke/model_b",
+  "status": "completed",
+  "started_at_utc": "2026-12-22T16:14:56.204517+00:00",
+  "architecture": "deltanet_gqa_mamba",
+  "metrics": {
+    "optimizer_steps": 5,
+    "global_step": 5,
+    "tokens_seen": 620,
+    "best_validation_loss": 5.548994495022681,
+    "final_validation_loss": 5.548994495022681,
+    "elapsed_seconds": 5.15264368057251,
+    "tokens_per_second": 120.32658154446881,
+    "trainable_parameters": 9659184,
+    "total_parameters": 9659184,
+    "best_validation_perplexity": 256.97903225814684,
+    "final_validation_perplexity": 256.97903225814684
+  },
+  "layer_composition": {
+    "deltanet": 6,
+    "gqa": 4,
+    "mamba": 2
+  },
+  "finished_at_utc": "2026-12-22T16:15:01.651245+00:00"
+}

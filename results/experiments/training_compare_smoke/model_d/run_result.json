@@ -1,0 +1,26 @@
+{
+  "model_id": "model_d",
+  "experiment_name": "training_compare_model_d",
+  "run_dir": "results/experiments/training_compare_smoke/model_d",
+  "status": "completed",
+  "started_at_utc": "2026-12-22T16:15:07.448485+00:00",
+  "architecture": "retnet_mamba",
+  "metrics": {
+    "optimizer_steps": 5,
+    "global_step": 5,
+    "tokens_seen": 620,
+    "best_validation_loss": 5.5254610123172885,
+    "final_validation_loss": 5.5254610123172885,
+    "elapsed_seconds": 4.6820642948150635,
+    "tokens_per_second": 132.4202234229441,
+    "trainable_parameters": 9676544,
+    "total_parameters": 9676544,
+    "best_validation_perplexity": 251.00202637774132,
+    "final_validation_perplexity": 251.00202637774132
+  },
+  "layer_composition": {
+    "retnet": 6,
+    "mamba": 6
+  },
+  "finished_at_utc": "2026-12-22T16:15:12.505820+00:00"
+}

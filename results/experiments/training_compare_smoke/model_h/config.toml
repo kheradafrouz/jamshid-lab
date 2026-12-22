@@ -1,0 +1,50 @@
+# Model H: LFM3 text backbone (parameter-constrained implementation).
+# Faithful implementation of Liquid AI's published LFM3 text-backbone
+# architecture: 24 layers = 13 gated short-conv (kernel 7) + 5 sliding-window
+# attention (window 256) + 6 global attention, with head-wise sigmoid gate,
+# QK RMSNorm, partial RoPE (factor 0.5, theta 1e6) on global layers, full
+# RoPE (theta 1e4) on sliding layers, sandwich normalization and SwiGLU.
+# Original LFM3-1.7B-Base values (hidden 2048, 16/4 heads, 128k vocab) are
+# scaled down to fit the strict 12,000,000 parameter budget. This is not an
+# exact reproduction of the 1.7B checkpoint; see docs/architectures/model_h_lfm3.md.
+id = "model_h"
+architecture = "lfm3"
+
+description = "Parameter-constrained LFM3 text backbone (tri-hybrid: conv, sliding attention, global attention)."
+
+[model]
+architecture = "lfm3"
+max_parameters = 12000000
+vocab_size = 8192
+context_length = 512
+d_model = 160
+n_layer = 24
+layer_schedule = [
+  "conv", "conv", "full_attention", "conv", "sliding_attention",
+  "conv", "full_attention", "conv", "sliding_attention", "conv",
+  "full_attention", "conv", "sliding_attention", "conv",
+  "full_attention", "conv", "sliding_attention", "conv",
+  "full_attention", "conv", "sliding_attention", "conv",
+  "full_attention", "conv",
+]
+n_head = 4
+n_kv_head = 2
+head_dim = 40
+rope_theta = 10000.0
+sliding_window = 256
+conv_kernel = 7
+conv_bias = false
+ffn_type = "swiglu"
+ffn_hidden = 600
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-5
+use_sandwich_norm = true
+qk_norm = true
+attn_gate = true
+partial_rotary_factor = 0.5
+global_rope_theta = 1000000.0
+sliding_rope_theta = 10000.0
+position_encoding = "hybrid"
+dropout = 0.0
+initializer_range = 0.02
+weight_tying = true
