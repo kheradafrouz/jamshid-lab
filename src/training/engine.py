@@ -29,6 +29,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from core.config.base import ExperimentConfig
+from core.experiment import environment_info
 from evaluation.engine import run_validation
 from architectures.common.losses import next_token_loss
 from utilities import (
@@ -101,6 +102,7 @@ class Trainer:
 
         self.global_step = 0
         self.optimizer_steps = 0
+        self.tokens_seen = 0
         self.epoch = 0
         self.best_val_loss = float("inf")
         self.skipped_updates = 0
@@ -239,6 +241,7 @@ class Trainer:
         self.steps_without_improvement = int(
             extra_state.get("steps_without_improvement", 0)
         )
+        self.tokens_seen = int(extra_state.get("tokens_seen", 0))
         if "batches_in_epoch" in extra_state:
             self.batches_in_epoch = int(extra_state["batches_in_epoch"])
         elif self.global_step > 0:
@@ -390,10 +393,18 @@ class Trainer:
                 )
 
         while self.global_step < config.max_steps and not self.completed:
+            if config.max_tokens > 0 and self.tokens_seen >= config.max_tokens:
+                self.completed = True
+                self.log.info(
+                    "Token budget reached (%d >= %d tokens); stopping.",
+                    self.tokens_seen, config.max_tokens,
+                )
+                break
             step_started = time.time()
             step_stats = self._train_step()
             step_seconds = time.time() - step_started
             self.global_step += 1
+            self.tokens_seen += int(step_stats.get("tokens", 0))
 
             record = {
                 "step": self.global_step,
@@ -401,6 +412,7 @@ class Trainer:
                 **step_stats,
                 "step_seconds": step_seconds,
                 "tokens_per_second": step_stats["tokens"] / max(step_seconds, 1e-9),
+                "tokens_seen": self.tokens_seen,
                 "epoch": self.epoch,
             }
             append_jsonl(record, self.metrics_path)
@@ -480,6 +492,7 @@ class Trainer:
         return {
             "steps_without_improvement": self.steps_without_improvement,
             "batches_in_epoch": self.batches_in_epoch,
+            "tokens_seen": self.tokens_seen,
         }
 
     def _run_config_record(self) -> dict:
@@ -514,14 +527,16 @@ class Trainer:
         return metrics["loss"]
 
     def build_summary(self, elapsed: float, last_val_loss: float | None) -> dict:
-        from core.model_factory import count_trainable_parameters
+        from core.model_factory import count_parameters, count_trainable_parameters
 
         config = self.config
         summary = {
             "version": 3,
             "experiment_name": config.experiment_name,
             "architecture": config.architecture,
+            "environment": environment_info(),
             "model": {
+                "total_parameters": count_parameters(self.model),
                 "trainable_parameters": count_trainable_parameters(self.model),
                 "configuration": config.model.to_dict(),
             },
@@ -534,6 +549,8 @@ class Trainer:
                 "completed": self.completed,
                 "global_steps": self.global_step,
                 "optimizer_steps": self.optimizer_steps,
+                "tokens_seen": self.tokens_seen,
+                "max_tokens": config.training.max_tokens,
                 "skipped_updates": self.skipped_updates,
                 "batch_size": config.data.train_batch_size,
                 "grad_accum_steps": config.training.grad_accum_steps,

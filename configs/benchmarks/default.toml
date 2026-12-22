@@ -1,0 +1,10 @@
+# Benchmark defaults (used by scripts/benchmark.py --config configs/benchmarks/default.toml)
+[benchmarking]
+warmup_iterations = 2
+measurement_iterations = 5
+batch_sizes = [4]
+sequence_lengths = [128]
+precision = "auto"
+device = "auto"
+measure_memory = true
+repetitions = 1

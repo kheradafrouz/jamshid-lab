@@ -18,6 +18,7 @@ from _bootstrap import bootstrap
 bootstrap()  # noqa: E402
 
 from core.config.base import ModelConfig  # noqa: E402
+from core.config import available_model_ids  # noqa: E402
 from core.model_factory import (  # noqa: E402
     count_trainable_parameters,
     create_model,
@@ -37,13 +38,12 @@ def load_arch_config(key: str):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arch", default="all")
+    parser.add_argument("--arch", "--model", dest="arch", default="all",
+                        help="Model id, architecture key or 'all'")
     parser.add_argument("--json", default=None, help="Optional JSON output path")
     args = parser.parse_args()
 
-    from core.model_factory import available_architectures
-
-    keys = available_architectures() if args.arch == "all" else [args.arch]
+    keys = available_model_ids() if args.arch == "all" else [args.arch]
 
     payload = {"timestamp_utc": datetime.now(timezone.utc).isoformat(),
                "architectures": []}
@@ -54,9 +54,9 @@ def main() -> None:
     for key in keys:
         config = load_arch_config(key)
         model = create_model(config)
-        info = get_architecture_info(key)
+        info = get_architecture_info(config.architecture)
         params = count_trainable_parameters(model)
-        if key == "baseline":
+        if config.architecture == "baseline":
             baseline_params = params
         delta = (
             "" if baseline_params is None

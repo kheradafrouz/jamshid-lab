@@ -1,0 +1,10 @@
+# Small CPU-friendly performance benchmark configuration.
+[benchmarking]
+warmup_iterations = 1
+measurement_iterations = 2
+batch_sizes = [2]
+sequence_lengths = [64]
+precision = "fp32"
+device = "cpu"
+measure_memory = true
+repetitions = 1

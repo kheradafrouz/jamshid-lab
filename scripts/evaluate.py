@@ -176,7 +176,7 @@ def main() -> None:
         result["generation"] = generation
 
     output_path = Path(args.output) if args.output else (
-        LAB_ROOT / "reports" / f"evaluate_{checkpoint_path.stem}_{args.split}.json"
+        LAB_ROOT / "results" / "reports" / f"evaluate_{checkpoint_path.stem}_{args.split}.json"
     )
     write_json_atomic(result, output_path)
     log.info("Evaluation written to %s", output_path)

@@ -1,0 +1,56 @@
+# Synthetic smoke experiment for Model G (no dataset/tokenizer required).
+experiment_name = "smoke_model_g"
+architecture = "gated_conv_hybrid"
+notes = "Synthetic smoke test only; verifies forward/backward/checkpoint paths."
+
+[model]
+architecture = "gated_conv_hybrid"
+max_parameters = 12000000
+vocab_size = 256
+context_length = 32
+d_model = 256
+n_layer = 12
+layer_schedule = [
+  "conv", "conv", "sliding_attention",
+  "conv", "conv", "sliding_attention",
+  "conv", "conv", "sliding_attention",
+  "conv", "conv", "full_attention",
+]
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+sliding_window = 128
+conv_kernel = 7
+conv_bias = false
+ffn_type = "swiglu"
+ffn_hidden = 512
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.0
+weight_tying = true
+
+[data]
+synthetic_enabled = true
+synthetic_n_samples = 64
+synthetic_seq_len = 32
+synthetic_vocab_size = 256
+synthetic_pattern = "markov"
+synthetic_seed = 7
+train_batch_size = 4
+eval_batch_size = 4
+context_length = 32
+num_workers = 0
+seed = 42
+
+[training]
+max_steps = 4
+learning_rate = 1e-3
+warmup_steps = 2
+val_interval = 2
+val_batches = 2
+log_interval = 1
+ckpt_interval = 2
+keep_last_k = 1
+device = "cpu"
+precision = "fp32"
+seed = 42

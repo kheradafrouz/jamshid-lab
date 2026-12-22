@@ -1,19 +1,24 @@
-"""Run a training experiment.
+"""Train any registered model from a TOML configuration.
 
 Examples
 --------
-Pilot on the real corpus::
+Train Model A from its model TOML on a tokenized u13 dataset::
 
-    python scripts/train.py --arch baseline --preset pilot
+    python scripts/train.py --config configs/models/model_a.toml \
+        --train-data data/tokenized/train.u13 \
+        --validation-data data/tokenized/validation.u13 \
+        --tokenizer tokenizer/models/Jamshid_v0.0.2_8k \
+        --max-steps 1500 --eval-every 250
 
-Synthetic smoke run for one architecture::
+Synthetic smoke run using the shared smoke preset::
 
-    python scripts/train.py --arch pure_mamba --preset smoke
+    python scripts/train.py --model model_h --preset smoke \
+        --set training.max_steps=5
 
-From an explicit experiment config with overrides::
+Experiment TOML (model + data + training sections) with overrides::
 
-    python scripts/train.py --config configs/experiments/pilot_baseline.toml \
-        --set training.max_steps=50 --set model.dropout=0.0
+    python scripts/train.py --config configs/experiments/pilot_model_a.toml \
+        --set training.max_steps=50
 """
 
 from __future__ import annotations
@@ -23,171 +28,146 @@ try:
     import tomllib
 except ModuleNotFoundError:  # Python 3.10
     import tomli as tomllib
-from datetime import datetime, timezone
 from pathlib import Path
 
 from _bootstrap import bootstrap
 
-bootstrap()  # noqa: E402  (path must be set before jamshid_lab imports)
+bootstrap()  # noqa: E402
 
-from core.config import (  # noqa: E402
-    ConfigError,
-    ExperimentConfig,
-    load_experiment_config,
-    write_config_snapshot,
+from core.config import ConfigError  # noqa: E402
+from core.experiment import make_experiment_id  # noqa: E402
+from training.runner import (  # noqa: E402
+    DEFAULT_EXPERIMENTS_ROOT,
+    build_experiment_config,
+    run_training_experiment,
 )
-from data import build_dataloaders  # noqa: E402
-from core.model_factory import (
-    available_architectures,
-    count_trainable_parameters,
-    create_model,
-    get_architecture_info,
-)  # noqa: E402
-from training import Trainer  # noqa: E402
-from utilities import get_logger, set_seed, write_json_atomic  # noqa: E402
-
-LAB_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUTPUT_ROOT = LAB_ROOT / "experiments"
+from utilities import get_logger  # noqa: E402
 
 
-def _load_toml_section(path: Path, section: str) -> dict:
-    if not path.exists():
-        return {}
+def _looks_like_experiment_toml(path: Path) -> bool:
+    if not path.is_file():
+        return False
     with path.open("rb") as handle:
         data = tomllib.load(handle)
-    return data.get(section, {})
+    sections = {"data", "training", "eval", "benchmarking", "checkpointing", "experiment"}
+    return bool(set(data) & sections)
 
 
-def build_config(args) -> ExperimentConfig:
-    overrides = list(args.set or [])
-
-    if args.config:
-        return load_experiment_config(args.config, overrides)
-
-    if not args.arch:
-        raise SystemExit("Either --config or --arch is required.")
-    if args.arch not in available_architectures():
-        raise SystemExit(
-            f"Unknown architecture {args.arch!r}. "
-            f"Available: {', '.join(available_architectures())}"
-        )
-
-    arch_toml = LAB_ROOT / "configs" / "architectures" / f"{args.arch}.toml"
-    if not arch_toml.exists():
-        raise SystemExit(f"Missing architecture config: {arch_toml}")
-
-    preset = args.preset or "pilot"
-    preset_toml = LAB_ROOT / "configs" / "training" / f"{preset}.toml"
-    if not preset_toml.exists():
-        raise SystemExit(f"Unknown training preset {preset!r}: {preset_toml}")
-
-    with arch_toml.open("rb") as handle:
-        arch_data = tomllib.load(handle)
-    with preset_toml.open("rb") as handle:
-        preset_data = tomllib.load(handle)
-
-    # Merge: defaults <- architecture [model] <- preset [training]/[data] <- overrides.
-    experiment_name = args.name or f"{preset}_{args.arch}"
-    merged_overrides = []
-    for key, value in arch_data.get("model", {}).items():
-        merged_overrides.append(f"model.{key}={_format_override(value)}")
-    if "architecture" in arch_data:
-        merged_overrides.append(f"architecture={arch_data['architecture']}")
-    if "notes" in arch_data:
-        merged_overrides.append(f"notes={arch_data['notes']}")
-    for key, value in preset_data.get("training", {}).items():
-        merged_overrides.append(f"training.{key}={_format_override(value)}")
-    for key, value in preset_data.get("data", {}).items():
-        merged_overrides.append(f"data.{key}={_format_override(value)}")
-    if "data" in preset_data and "context_length" not in preset_data["data"]:
-        merged_overrides.append("data.context_length=512")
-
-    # Synthetic smoke mode: align the model vocabulary / context with the
-    # synthetic generator so the tiny corpus is self-consistent.
-    preset_data_cfg = preset_data.get("data", {})
-    if preset_data_cfg.get("synthetic_enabled"):
-        syn_vocab = preset_data_cfg.get("synthetic_vocab_size", 1024)
-        syn_len = preset_data_cfg.get("synthetic_seq_len", 128)
-        merged_overrides.append(f"model.vocab_size={syn_vocab}")
-        merged_overrides.append(f"model.context_length={syn_len}")
-        if "context_length" not in preset_data_cfg:
-            merged_overrides.append(f"data.context_length={syn_len}")
-
-    merged_overrides.extend(overrides)
-    merged_overrides.append(f"experiment_name={experiment_name}")
-    return load_experiment_config(None, merged_overrides)
-
-
-def _format_override(value) -> str:
-    if isinstance(value, bool):
-        return "true" if value else "false"
-    if isinstance(value, list):
-        return "[" + ",".join(str(v) for v in value) + "]"
-    if isinstance(value, str):
-        return value
-    return str(value)
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--config", help="Model or experiment TOML path")
+    parser.add_argument("--model", help="Model id (base, model_a .. model_h) or architecture key")
+    parser.add_argument("--arch", help="Alias for --model (architecture key)")
+    parser.add_argument("--preset", default=None,
+                        help="Training preset in configs/training (pilot, smoke). Default: pilot")
+    parser.add_argument("--train-data", default=None, help="Tokenized train split (.u13)")
+    parser.add_argument("--validation-data", default=None, help="Tokenized validation split (.u13)")
+    parser.add_argument("--dataset-dir", default=None, help="Tokenized dataset directory with manifest")
+    parser.add_argument("--tokenizer", default=None, help="Tokenizer model directory")
+    parser.add_argument("--output-dir", default=None, help="Exact experiment output directory")
+    parser.add_argument("--output-root", default=None, help="Parent output directory")
+    parser.add_argument("--name", default=None, help="Experiment name / run id")
+    parser.add_argument("--max-steps", type=int, default=None)
+    parser.add_argument("--max-tokens", type=int, default=None)
+    parser.add_argument("--eval-every", type=int, default=None, help="Validation interval in steps")
+    parser.add_argument("--eval-batches", type=int, default=None)
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--grad-accum", type=int, default=None)
+    parser.add_argument("--sequence-length", type=int, default=None)
+    parser.add_argument("--lr", type=float, default=None)
+    parser.add_argument("--weight-decay", type=float, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--device", default=None, help="auto, cpu, cuda or cuda:<index>")
+    parser.add_argument("--precision", default=None, help="auto, fp32, fp16 or bf16")
+    parser.add_argument("--no-resume", action="store_true", help="Do not resume from latest.pt")
+    parser.add_argument("--set", action="append", default=[], help="Config override key=value")
+    parser.add_argument("--trust-checkpoint", action="store_true")
+    return parser
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", help="Experiment TOML path")
-    parser.add_argument("--arch", help="Architecture registry key")
-    parser.add_argument("--preset", default=None,
-                        help="Training preset name (configs/training/<preset>.toml)")
-    parser.add_argument("--name", default=None, help="Experiment name override")
-    parser.add_argument("--set", action="append", default=[],
-                        help="Config override, e.g. --set training.max_steps=50")
-    parser.add_argument("--output-root", default=None,
-                        help="Override output directory (defaults to config.output_root or ./experiments)")
-    parser.add_argument("--trust-checkpoint", action="store_true",
-                        help="Allow pickle loading for a checkpoint from a source you trust")
-    args = parser.parse_args()
+    args = build_parser().parse_args()
+    model_source = args.config or args.model or args.arch
+    if not model_source:
+        raise SystemExit("Provide --config, --model or --arch.")
+
+    overrides = list(args.set or [])
+    if args.train_data:
+        overrides.append(f"data.train_data={args.train_data}")
+    if args.validation_data:
+        overrides.append(f"data.validation_data={args.validation_data}")
+    if args.dataset_dir:
+        overrides.append(f"data.dataset_dir={args.dataset_dir}")
+    if args.tokenizer:
+        overrides.append(f"data.tokenizer_path={args.tokenizer}")
+    if args.max_steps is not None:
+        overrides.append(f"training.max_steps={args.max_steps}")
+    if args.max_tokens is not None:
+        overrides.append(f"training.max_tokens={args.max_tokens}")
+    if args.eval_every is not None:
+        overrides.append(f"training.val_interval={args.eval_every}")
+    if args.eval_batches is not None:
+        overrides.append(f"training.val_batches={args.eval_batches}")
+    if args.batch_size is not None:
+        overrides.append(f"data.train_batch_size={args.batch_size}")
+        overrides.append(f"data.eval_batch_size={args.batch_size}")
+    if args.grad_accum is not None:
+        overrides.append(f"training.grad_accum_steps={args.grad_accum}")
+    if args.sequence_length is not None:
+        overrides.append(f"model.context_length={args.sequence_length}")
+        overrides.append(f"model.n_positions={args.sequence_length}")
+        overrides.append(f"data.context_length={args.sequence_length}")
+    if args.lr is not None:
+        overrides.append(f"training.learning_rate={args.lr}")
+    if args.weight_decay is not None:
+        overrides.append(f"training.weight_decay={args.weight_decay}")
+    if args.seed is not None:
+        overrides.append(f"training.seed={args.seed}")
+        overrides.append(f"data.seed={args.seed}")
+    if args.device:
+        overrides.append(f"training.device={args.device}")
+    if args.precision:
+        overrides.append(f"training.precision={args.precision}")
+    if args.no_resume:
+        overrides.append("checkpointing.resume=false")
 
     try:
-        config = build_config(args)
-    except ConfigError as exc:
+        source_path = Path(model_source)
+        if (
+            source_path.suffix == ".toml" and source_path.is_file()
+            and _looks_like_experiment_toml(source_path)
+        ):
+            config, source = build_experiment_config(
+                experiment_config=source_path, overrides=overrides,
+                experiment_name=args.name, output_root=args.output_root,
+            )
+            if not args.name:
+                config.experiment_name = make_experiment_id(source.stem)
+        else:
+            config, source = build_experiment_config(
+                model=model_source, preset=args.preset or "pilot",
+                overrides=overrides, experiment_name=args.name,
+            )
+            if not args.name:
+                stem = source.stem if source else config.architecture
+                config.experiment_name = make_experiment_id(stem)
+    except (ConfigError, ValueError) as exc:
         raise SystemExit(f"Configuration error: {exc}")
 
-    info = get_architecture_info(config.architecture)
-    output_root = args.output_root or config.output_root or str(DEFAULT_OUTPUT_ROOT)
-    run_dir = Path(output_root).expanduser() / config.experiment_name
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    log = get_logger(f"jamshid_lab.scripts.train.{config.experiment_name}",
-                     run_dir / "script.log")
-    log.info(
-        "Architecture %s (%s) | composition: %s", config.architecture,
-        info.title, info.composition,
-    )
-
-    write_config_snapshot(config, run_dir / "config_snapshot.json")
-
-    # Seed before model construction: initial weights must be reproducible.
-    set_seed(config.training.seed)
-    model = create_model(config.model)
-    params = count_trainable_parameters(model)
-    log.info("Trainable parameters: %s", f"{params:,}")
-    write_json_atomic(
-        {"trainable_parameters": params,
-         "composition": info.composition,
-         "references": info.references,
-         "timestamp_utc": datetime.now(timezone.utc).isoformat()},
-        run_dir / "model_metadata.json",
-    )
-
-    loaders = build_dataloaders(config.data, context_length=config.model.context_length)
-    log.info(
-        "Data ready: %s",
-        ", ".join(f"{split}={len(loader)} batches" for split, loader in loaders.items()),
-    )
-
-    trainer = Trainer(
-        config, model, loaders, run_dir,
+    output_root = Path(args.output_root) if args.output_root else DEFAULT_EXPERIMENTS_ROOT
+    run_dir = Path(args.output_dir) if args.output_dir else output_root / config.experiment_name
+    log = get_logger("lab.scripts.train")
+    log.info("Experiment %s | model config %s | output %s",
+             config.experiment_name, source, run_dir)
+    summary, _ = run_training_experiment(
+        config, run_dir, source_toml=source,
         trusted_checkpoints=args.trust_checkpoint,
     )
-    trainer.maybe_resume()
-    summary = trainer.train()
-    log.info("Done. best_val_loss=%s", summary["training"]["best_validation_loss"])
+    print(f"Experiment: {config.experiment_name}")
+    print(f"Output:     {run_dir}")
+    print(f"Best val loss: {summary['training'].get('best_validation_loss')}")
 
 
 if __name__ == "__main__":

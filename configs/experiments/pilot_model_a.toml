@@ -1,0 +1,70 @@
+# Full experiment configuration for a pilot run of Model A on the real corpus.
+# Command: python scripts/train.py --config configs/experiments/pilot_model_a.toml
+experiment_name = "pilot_model_a"
+architecture = "mamba_gqa"
+notes = "Pilot: short real-corpus training; detects pipeline/numerical problems, not a quality claim."
+
+[model]
+architecture = "mamba_gqa"
+max_parameters = 12000000
+vocab_size = 8192
+context_length = 512
+d_model = 256
+n_layer = 12
+gqa_layers = [2, 5, 8, 11]
+n_head = 8
+n_kv_head = 4
+rope_theta = 10000.0
+ffn_type = "swiglu"
+ffn_hidden = 1536
+norm_type = "rmsnorm"
+rms_norm_epsilon = 1e-6
+dropout = 0.1
+initializer_range = 0.02
+weight_tying = true
+mamba_d_state = 64
+mamba_d_conv = 4
+mamba_dt_rank = 16
+mamba_expand = 2
+mamba_dt_min = 0.001
+mamba_dt_max = 0.1
+
+[data]
+dataset_dir = "data/tokenized"
+context_length = 512
+train_batch_size = 24
+eval_batch_size = 24
+num_workers = 0
+pin_memory = true
+seed = 42
+
+[training]
+max_steps = 120
+grad_accum_steps = 1
+learning_rate = 3e-4
+weight_decay = 0.01
+betas = [0.9, 0.95]
+warmup_steps = 12
+scheduler = "cosine"
+min_lr_ratio = 0.1
+grad_clip = 1.0
+precision = "auto"
+gradient_checkpointing = true
+seed = 42
+device = "auto"
+val_interval = 40
+val_batches = 24
+log_interval = 5
+ckpt_interval = 40
+keep_last_k = 1
+save_best = true
+
+[checkpointing]
+save_interval = 40
+keep_last_k = 1
+save_best = true
+resume = true
+
+[eval]
+eval_split = "validation"
+eval_batches = 24
