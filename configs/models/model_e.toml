@@ -1,11 +1,11 @@
-# Architecture E: Pure Mamba
-# 12 genuine Mamba (S6) blocks; no attention of any kind.
-# Wider inner dimension (expand 3) and larger state compensate the parameter
-# budget normally spent on attention blocks.
+# Architecture E: Pure Mamba. 12 genuine Mamba (S6) blocks, no attention.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_e"
 architecture = "pure_mamba"
-notes = "Pure selective state-space language model without attention."
+description = "Architecture E: Pure Mamba. 12 genuine Mamba (S6) blocks, no attention."
 
 [model]
+max_parameters = 12000000
 architecture = "pure_mamba"
 vocab_size = 8192
 context_length = 512

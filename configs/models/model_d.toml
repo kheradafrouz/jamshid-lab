@@ -1,9 +1,11 @@
-# Architecture D: RetNet-Mamba Hybrid
-# 6 RetNet multi-scale retention blocks + 6 Mamba blocks; no softmax attention.
+# Architecture D: RetNet-Mamba Hybrid. 6 RetNet multi-scale retention + 6 Mamba blocks, no softmax attention.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_d"
 architecture = "retnet_mamba"
-notes = "Recurrent and retention-based sequence modeling without standard full attention."
+description = "Architecture D: RetNet-Mamba Hybrid. 6 RetNet multi-scale retention + 6 Mamba blocks, no softmax attention."
 
 [model]
+max_parameters = 12000000
 architecture = "retnet_mamba"
 vocab_size = 8192
 context_length = 512

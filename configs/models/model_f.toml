@@ -1,11 +1,11 @@
-# Architecture F: DPGM - Dual-Path Gated Mamba with Sliding-Window GQA
-# 6 dual-path gated (Mamba | conv) blocks + 3 sliding-window GQA layers
-# (window 128) + 3 plain Mamba blocks. Autonomous design; see
-# docs/ARCHITECTURE_F_DESIGN.md for the full rationale.
+# Architecture F: DPGM - Dual-Path Gated Mamba with Sliding-Window GQA. 6 dual-path + 3 sliding-window GQA + 3 Mamba blocks.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_f"
 architecture = "dpgm_hybrid"
-notes = "Per-channel gated parallel fusion of recurrent global and convolutional local paths, with sliding-window attention checkpoints."
+description = "Architecture F: DPGM - Dual-Path Gated Mamba with Sliding-Window GQA. 6 dual-path + 3 sliding-window GQA + 3 Mamba blocks."
 
 [model]
+max_parameters = 12000000
 architecture = "dpgm_hybrid"
 vocab_size = 8192
 context_length = 512

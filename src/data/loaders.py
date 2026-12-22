@@ -59,6 +59,9 @@ def build_dataloaders(
             num_workers=config.num_workers,
         )
 
+    if config.train_data and config.validation_data:
+        return _build_direct_split_loaders(config, ctx, stride)
+
     if config.validate_manifest:
         manifest, _ = validate_dataset_metadata(
             config.dataset_dir,
@@ -131,6 +134,54 @@ def build_dataloaders(
             "Training split has fewer blocks than one full training batch; "
             "reduce train_batch_size or increase the token subset."
         )
+    if len(loaders["validation"]) == 0:
+        raise U13ValidationError("Validation split contains no usable batches.")
+    return loaders
+
+
+def _build_direct_split_loaders(config: DataConfig, context_length: int, stride: int):
+    """Build loaders from explicit train/validation .u13 files (no manifest)."""
+    pin_memory = config.pin_memory and torch.cuda.is_available()
+    loaders: dict[str, DataLoader] = {}
+    for split, path_text, batch_size, shuffle in (
+        ("train", config.train_data, config.train_batch_size, config.shuffle),
+        ("validation", config.validation_data, config.eval_batch_size, False),
+    ):
+        path = Path(path_text).expanduser().resolve()
+        if not path.is_file():
+            raise U13ValidationError(f"{split} data file not found: {path}")
+        token_count = (path.stat().st_size * 8) // 13
+        dataset = U13Dataset(
+            path=path,
+            token_count=token_count,
+            context_length=context_length,
+            stride=stride,
+            max_tokens=config.max_tokens_per_split,
+            vocab_size=config.vocab_size,
+        )
+        generator = torch.Generator()
+        generator.manual_seed(config.seed + (0 if split == "train" else 1))
+        kwargs = dict(
+            dataset=dataset,
+            batch_size=batch_size,
+            shuffle=shuffle,
+            drop_last=(split == "train"),
+            num_workers=config.num_workers,
+            pin_memory=pin_memory,
+            collate_fn=collate_token_windows,
+            worker_init_fn=_seed_worker,
+            generator=generator,
+        )
+        if config.num_workers > 0:
+            kwargs.update(persistent_workers=True, prefetch_factor=config.prefetch_factor)
+        loaders[split] = DataLoader(**kwargs)
+        logger.info(
+            "%s | tokens=%s | blocks=%s | batches=%s", split.upper(),
+            f"{dataset.token_count:,}", f"{dataset.block_count:,}",
+            f"{len(loaders[split]):,}",
+        )
+    if len(loaders["train"]) == 0:
+        raise U13ValidationError("Training split has fewer blocks than one full training batch.")
     if len(loaders["validation"]) == 0:
         raise U13ValidationError("Validation split contains no usable batches.")
     return loaders

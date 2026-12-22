@@ -1,9 +1,11 @@
-# Architecture C: Local-Global Conv-Mamba-GQA Hybrid
-# 4 gated causal short-conv blocks + 4 Mamba blocks + 4 GQA blocks.
+# Architecture C: Local-Global Conv-Mamba-GQA Hybrid. 4 gated causal short-conv + 4 Mamba + 4 GQA blocks.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_c"
 architecture = "conv_mamba_gqa"
-notes = "Local pattern extraction, recurrent sequence modeling and global token interaction."
+description = "Architecture C: Local-Global Conv-Mamba-GQA Hybrid. 4 gated causal short-conv + 4 Mamba + 4 GQA blocks."
 
 [model]
+max_parameters = 12000000
 architecture = "conv_mamba_gqa"
 vocab_size = 8192
 context_length = 512

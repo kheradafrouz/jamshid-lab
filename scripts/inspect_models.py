@@ -29,17 +29,10 @@ from utilities import write_json_atomic  # noqa: E402
 LAB_ROOT = Path(__file__).resolve().parent.parent
 
 
-def load_arch_config(key: str) -> ModelConfig:
-    path = LAB_ROOT / "configs" / "architectures" / f"{key}.toml"
-    with path.open("rb") as handle:
-        try:
-            import tomllib
-        except ModuleNotFoundError:  # Python 3.10
-            import tomli as tomllib
+def load_arch_config(key: str):
+    from core.config import load_model_config_by_id
 
-        data = tomllib.load(handle)
-    return ModelConfig.from_dict({**data.get("model", {}),
-                                  "architecture": data.get("architecture", key)})
+    return load_model_config_by_id(key)
 
 
 def main() -> None:

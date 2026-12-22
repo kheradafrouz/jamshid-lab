@@ -39,12 +39,10 @@ from utilities import (  # noqa: E402
 LAB_ROOT = Path(__file__).resolve().parent.parent
 
 
-def load_arch_config(key: str) -> ModelConfig:
-    path = LAB_ROOT / "configs" / "architectures" / f"{key}.toml"
-    with path.open("rb") as handle:
-        data = tomllib.load(handle)
-    return ModelConfig.from_dict({**data.get("model", {}),
-                                  "architecture": data.get("architecture", key)})
+def load_arch_config(key: str):
+    from core.config import load_model_config_by_id
+
+    return load_model_config_by_id(key)
 
 
 def main() -> None:

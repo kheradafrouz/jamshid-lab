@@ -100,6 +100,24 @@ class ModelConfig:
 
     # Gated short convolution --------------------------------------------------
     conv_kernel: int = 4
+    conv_bias: bool = True
+
+    # Parameter budget (strict; all parameters including tied embeddings) ------
+    max_parameters: int = 12_000_000
+
+    # Explicit sequence-operator schedule (used by Models G and H; empty for
+    # architectures whose layer assignments come from the index lists above).
+    layer_schedule: list[str] = field(default_factory=list)
+
+    # Positional encoding / attention options ---------------------------------
+    position_encoding: str = ""  # "" = architecture default ("learned" or "rope")
+    head_dim: int = 0  # 0 => d_model // n_head
+    partial_rotary_factor: float = 1.0  # 1.0 = full RoPE
+    global_rope_theta: float = 0.0  # 0 => rope_theta
+    sliding_rope_theta: float = 0.0  # 0 => rope_theta
+    qk_norm: bool = False
+    attn_gate: bool = False
+    use_sandwich_norm: bool = False
 
     # Baseline (GPT-2) aliases kept for legacy-checkpoint compatibility
     # Zero means "inherit from the canonical fields". This avoids a tiny
@@ -152,6 +170,30 @@ class ModelConfig:
             raise ValueError("normalization epsilons must be positive")
         if self.conv_kernel <= 0:
             raise ValueError("conv_kernel must be positive")
+        if self.max_parameters <= 0:
+            raise ValueError("max_parameters must be positive")
+        if not math.isfinite(float(self.partial_rotary_factor)) or not 0.0 < self.partial_rotary_factor <= 1.0:
+            raise ValueError("partial_rotary_factor must be in (0, 1]")
+        if self.global_rope_theta < 0 or self.sliding_rope_theta < 0:
+            raise ValueError("RoPE theta values cannot be negative")
+        if self.head_dim < 0:
+            raise ValueError("head_dim cannot be negative")
+        if self.head_dim > 0 and self.d_model % self.head_dim != 0:
+            raise ValueError("d_model must be divisible by head_dim")
+        if self.layer_schedule:
+            allowed_ops = {
+                "conv", "sliding_attention", "full_attention", "gqa", "mamba",
+                "deltanet", "retnet", "dualpath",
+            }
+            unknown_ops = set(self.layer_schedule) - allowed_ops
+            if unknown_ops:
+                raise ValueError(f"Unknown layer_schedule operators: {sorted(unknown_ops)}")
+            if len(self.layer_schedule) != self.n_layer:
+                raise ValueError(
+                    f"layer_schedule has {len(self.layer_schedule)} entries but n_layer={self.n_layer}"
+                )
+        if self.position_encoding not in ("", "learned", "rope", "partial_rope", "hybrid"):
+            raise ValueError("position_encoding must be learned, rope, partial_rope or hybrid")
         if self.mamba_expand <= 0 or self.mamba_d_state <= 0 or self.mamba_d_conv <= 0:
             raise ValueError("Mamba expansion/state/convolution dimensions must be positive")
         if self.mamba_dt_rank <= 0:
@@ -181,6 +223,17 @@ class ModelConfig:
                 )
         if self.architecture == "retnet_mamba" and self.d_model % self.retnet_heads != 0:
             raise ValueError("d_model must be divisible by retnet_heads for retnet_mamba")
+        if self.architecture in ("lfm3", "gated_conv_hybrid"):
+            effective_head_dim = self.head_dim or (self.d_model // self.n_head)
+            if self.head_dim and self.n_head * self.head_dim != self.d_model and self.architecture == "lfm3":
+                # LFM3 uses an explicit head_dim that may differ from d_model // n_head.
+                pass
+            if effective_head_dim % 2 != 0:
+                raise ValueError("head dimension must be even for rotary position embeddings")
+        if self.architecture == "lfm3":
+            rotary_dims = int(round((self.head_dim or (self.d_model // self.n_head)) * self.partial_rotary_factor))
+            if rotary_dims % 2 != 0 or rotary_dims <= 0:
+                raise ValueError("partial rotary dimensions must be a positive even number")
         if self.ffn_type not in ("swiglu", "gelu"):
             raise ValueError("ffn_type must be 'swiglu' or 'gelu'")
         if self.norm_type not in ("rmsnorm", "layernorm"):
@@ -231,6 +284,13 @@ class DataConfig:
     dataset_dir: str = field(
         default_factory=lambda: os.environ.get("JAMSHID_DATASET_DIR", "data/tokenized")
     )
+    # Direct split paths (alternative to dataset_dir + manifest).
+    train_data: str = ""
+    validation_data: str = ""
+    tokenizer_path: str = ""
+    data_format: str = "u13"
+    pack_sequences: bool = True
+    shuffle: bool = True
     # When > 0, restrict each split to at most this many tokens (pilot smoke
     # runs on real data; the manifest token counts are *not* modified).
     max_tokens_per_split: int = 0
@@ -283,6 +343,10 @@ class DataConfig:
             raise ValueError("num_workers must be non-negative and prefetch_factor positive")
         if self.vocab_size < 2 or not 0 <= self.eos_id < self.vocab_size:
             raise ValueError("vocab_size/eos_id are inconsistent")
+        if self.data_format not in ("u13", "synthetic"):
+            raise ValueError("data_format must be 'u13' or 'synthetic'")
+        if bool(self.train_data) != bool(self.validation_data):
+            raise ValueError("train_data and validation_data must be provided together")
         if self.synthetic_enabled:
             if self.synthetic_n_samples < self.train_batch_size:
                 raise ValueError("synthetic_n_samples must be at least train_batch_size")
@@ -309,6 +373,7 @@ class TrainingConfig:
     """Optimization, precision, checkpointing and logging configuration."""
 
     max_steps: int = 1000
+    max_tokens: int = 0  # 0 => step-count horizon only
     grad_accum_steps: int = 1
     learning_rate: float = 3e-4
     weight_decay: float = 0.01
@@ -353,6 +418,8 @@ class TrainingConfig:
             raise ValueError("Training floating-point settings must be finite")
         if self.max_steps <= 0 or self.grad_accum_steps <= 0:
             raise ValueError("max_steps and grad_accum_steps must be positive")
+        if self.max_tokens < 0:
+            raise ValueError("max_tokens cannot be negative")
         if self.learning_rate <= 0 or self.weight_decay < 0 or self.adam_eps <= 0:
             raise ValueError("learning_rate/adam_eps must be positive and weight_decay non-negative")
         if len(self.betas) != 2 or any(not 0.0 <= beta < 1.0 for beta in self.betas):
@@ -426,6 +493,73 @@ class EvalConfig:
 
 
 # ---------------------------------------------------------------------------
+# Benchmarking configuration
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class BenchmarkConfig:
+    """Performance benchmark configuration (no training required)."""
+
+    warmup_iterations: int = 2
+    measurement_iterations: int = 5
+    batch_sizes: list[int] = field(default_factory=lambda: [4])
+    sequence_lengths: list[int] = field(default_factory=lambda: [128])
+    precision: str = "auto"
+    device: str = "auto"
+    measure_memory: bool = True
+    repetitions: int = 1
+
+    def resolve(self) -> "BenchmarkConfig":
+        self.validate()
+        return self
+
+    def validate(self) -> None:
+        if self.warmup_iterations < 0 or self.measurement_iterations <= 0:
+            raise ValueError("warmup_iterations must be non-negative and measurement_iterations positive")
+        if not self.batch_sizes or any(int(b) <= 0 for b in self.batch_sizes):
+            raise ValueError("batch_sizes must contain positive integers")
+        if not self.sequence_lengths or any(int(s) <= 0 for s in self.sequence_lengths):
+            raise ValueError("sequence_lengths must contain positive integers")
+        if self.precision not in ("auto", "fp32", "fp16", "bf16"):
+            raise ValueError("benchmark precision must be auto, fp32, fp16 or bf16")
+        if self.device not in ("auto", "cpu", "cuda") and not str(self.device).startswith("cuda:"):
+            raise ValueError("benchmark device must be auto, cpu, cuda or cuda:<index>")
+        if self.repetitions <= 0:
+            raise ValueError("repetitions must be positive")
+
+
+# ---------------------------------------------------------------------------
+# Checkpointing configuration
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class CheckpointConfig:
+    """Checkpoint retention and output configuration.
+
+    ``save_interval == 0`` keeps the value from ``training.ckpt_interval``.
+    ``keep_last_k`` / ``save_best`` set to ``None`` keep the training values.
+    """
+
+    output_dir: str = ""
+    save_interval: int = 0
+    keep_last_k: int | None = None
+    save_best: bool | None = None
+    resume: bool = True
+
+    def resolve(self) -> "CheckpointConfig":
+        self.validate()
+        return self
+
+    def validate(self) -> None:
+        if self.save_interval < 0:
+            raise ValueError("save_interval cannot be negative")
+        if self.keep_last_k is not None and self.keep_last_k < 0:
+            raise ValueError("keep_last_k cannot be negative")
+
+
+# ---------------------------------------------------------------------------
 # Experiment envelope
 # ---------------------------------------------------------------------------
 
@@ -442,12 +576,22 @@ class ExperimentConfig:
     data: DataConfig = field(default_factory=DataConfig)
     training: TrainingConfig = field(default_factory=TrainingConfig)
     eval: EvalConfig = field(default_factory=EvalConfig)
+    benchmarking: BenchmarkConfig = field(default_factory=BenchmarkConfig)
+    checkpointing: CheckpointConfig = field(default_factory=CheckpointConfig)
 
     def resolve(self) -> "ExperimentConfig":
         self.model.resolve()
         self.data.resolve()
         self.training.resolve()
         self.eval.resolve()
+        self.benchmarking.resolve()
+        self.checkpointing.resolve()
+        if self.checkpointing.save_interval > 0:
+            self.training.ckpt_interval = self.checkpointing.save_interval
+        if self.checkpointing.keep_last_k is not None:
+            self.training.keep_last_k = self.checkpointing.keep_last_k
+        if self.checkpointing.save_best is not None:
+            self.training.save_best = self.checkpointing.save_best
         if self.architecture != self.model.architecture:
             raise ValueError(
                 "Top-level architecture and model.architecture disagree: "
@@ -474,4 +618,6 @@ class ExperimentConfig:
                 "betas": list(self.training.betas),
             },
             "eval": dataclasses.asdict(self.eval),
+            "benchmarking": dataclasses.asdict(self.benchmarking),
+            "checkpointing": dataclasses.asdict(self.checkpointing),
         }

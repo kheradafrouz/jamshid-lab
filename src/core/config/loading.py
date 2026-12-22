@@ -40,6 +40,8 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .base import (
+    BenchmarkConfig,
+    CheckpointConfig,
     DataConfig,
     EvalConfig,
     ExperimentConfig,
@@ -52,7 +54,13 @@ _SECTION_MAP = {
     "data": DataConfig,
     "training": TrainingConfig,
     "eval": EvalConfig,
+    "benchmarking": BenchmarkConfig,
+    "checkpointing": CheckpointConfig,
 }
+
+_TOP_LEVEL_FIELDS = {"experiment_name", "architecture", "notes", "output_root"}
+# Descriptive metadata accepted in model TOML files (not experiment fields).
+_MODEL_FILE_METADATA = {"id", "description", "family", "extends", "status"}
 
 
 class ConfigError(ValueError):
@@ -149,7 +157,7 @@ def load_experiment_config(
         with path.open("rb") as handle:
             raw = tomllib.load(handle)
 
-        allowed_top = {"experiment_name", "architecture", "notes", "output_root",
+        allowed_top = {*_TOP_LEVEL_FIELDS, *_MODEL_FILE_METADATA,
                        "experiment", *_SECTION_MAP.keys()}
         unknown_top = set(raw) - allowed_top
         if unknown_top:
@@ -158,7 +166,7 @@ def load_experiment_config(
         experiment = raw.get("experiment", {})
         if not isinstance(experiment, dict):
             raise ConfigError("[experiment] must be a TOML table")
-        allowed_experiment = {"experiment_name", "architecture", "notes", "output_root"}
+        allowed_experiment = set(_TOP_LEVEL_FIELDS)
         unknown_experiment = set(experiment) - allowed_experiment
         if unknown_experiment:
             raise ConfigError(f"Unknown [experiment] fields: {sorted(unknown_experiment)}")

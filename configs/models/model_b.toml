@@ -1,9 +1,11 @@
-# Architecture B: Gated DeltaNet-GQA-Mamba Hybrid
-# 6 Gated DeltaNet blocks + 4 GQA blocks + 2 Mamba blocks.
+# Architecture B: Gated DeltaNet-GQA-Mamba Hybrid. 6 Gated DeltaNet + 4 GQA + 2 Mamba blocks.
+# Budget policy: every model stays <= 12,000,000 total parameters (tied weights counted once).
+id = "model_b"
 architecture = "deltanet_gqa_mamba"
-notes = "Recurrent associative memory + selective SSM + global attention."
+description = "Architecture B: Gated DeltaNet-GQA-Mamba Hybrid. 6 Gated DeltaNet + 4 GQA + 2 Mamba blocks."
 
 [model]
+max_parameters = 12000000
 architecture = "deltanet_gqa_mamba"
 vocab_size = 8192
 context_length = 512
