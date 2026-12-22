@@ -17,14 +17,14 @@ from _bootstrap import bootstrap
 
 bootstrap()  # noqa: E402
 
-from jamshid_lab.config.base import ModelConfig  # noqa: E402
-from jamshid_lab.models import (  # noqa: E402
+from core.config.base import ModelConfig  # noqa: E402
+from core.model_factory import (  # noqa: E402
     count_trainable_parameters,
     create_model,
     get_architecture_info,
     parameter_breakdown,
 )
-from jamshid_lab.utils import write_json_atomic  # noqa: E402
+from utilities import write_json_atomic  # noqa: E402
 
 LAB_ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,7 +48,7 @@ def main() -> None:
     parser.add_argument("--json", default=None, help="Optional JSON output path")
     args = parser.parse_args()
 
-    from jamshid_lab.models import available_architectures
+    from core.model_factory import available_architectures
 
     keys = available_architectures() if args.arch == "all" else [args.arch]
 

@@ -23,26 +23,26 @@ bootstrap()  # noqa: E402
 
 import torch  # noqa: E402
 
-from jamshid_lab.config.base import DataConfig, EvalConfig, ModelConfig  # noqa: E402
-from jamshid_lab.data import build_dataloaders  # noqa: E402
-from jamshid_lab.evaluation import (  # noqa: E402
+from core.config.base import DataConfig, EvalConfig, ModelConfig  # noqa: E402
+from data import build_dataloaders  # noqa: E402
+from evaluation import (  # noqa: E402
     checkpoint_size_bytes,
     evaluate_loss,
     generate_text,
     throughput_benchmark,
 )
-from jamshid_lab.models import (  # noqa: E402
+from core.model_factory import (  # noqa: E402
     count_trainable_parameters,
     create_model,
     get_architecture_info,
     parameter_breakdown,
 )
-from jamshid_lab.tokenization import load_tokenizer  # noqa: E402
-from jamshid_lab.training import (  # noqa: E402
+from tokenization import load_tokenizer  # noqa: E402
+from training import (  # noqa: E402
     load_checkpoint_payload,
     load_state_from_checkpoint,
 )
-from jamshid_lab.utils import (  # noqa: E402
+from utilities import (  # noqa: E402
     get_logger,
     make_autocast_context,
     resolve_device,

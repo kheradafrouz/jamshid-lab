@@ -11,10 +11,10 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from jamshid_lab.models import create_model
-from jamshid_lab.modules.positional_encoding import apply_rope, build_rope_cache
-from jamshid_lab.modules.retention import MultiScaleRetention
-from jamshid_lab.modules.ssm import selective_scan
+from core.model_factory import create_model
+from architectures.common.positional_encoding import apply_rope, build_rope_cache
+from architectures.common.retention import MultiScaleRetention
+from architectures.common.ssm import selective_scan
 
 from conftest import ARCHITECTURE_KEYS, tiny_model_config, cuda_available
 
@@ -56,7 +56,7 @@ class TestNaNInfDetection:
 
     def test_nan_input_is_detected_by_isfinite_guard(self):
         # A deliberately NaN loss must be caught by the trainer's guard.
-        from jamshid_lab.training.engine import Trainer
+        from training.engine import Trainer
 
         config = None
         try:
@@ -69,7 +69,7 @@ class TestNaNInfDetection:
             for p in model.parameters():
                 p.fill_(float("nan"))
                 break
-        from jamshid_lab.data import build_dataloaders
+        from data import build_dataloaders
 
         loaders = build_dataloaders(config.data)
         import tempfile
@@ -84,7 +84,7 @@ class TestNaNInfDetection:
 
 
 def _make_cpu_experiment(arch: str):
-    from jamshid_lab.config.base import DataConfig, EvalConfig, ExperimentConfig, TrainingConfig
+    from core.config.base import DataConfig, EvalConfig, ExperimentConfig, TrainingConfig
 
     model_cfg = tiny_model_config(arch, vocab_size=48, context_length=24)
     data_cfg = DataConfig(
@@ -221,7 +221,7 @@ class TestReferenceComparisons:
         finally:
             sys.path.remove(str(legacy_dir))
 
-        from jamshid_lab.config.base import ModelConfig
+        from core.config.base import ModelConfig
 
         new_cfg = ModelConfig(architecture="baseline", vocab_size=128, n_positions=32,
                               n_embd=32, n_layer=2, n_head=4, dropout=0.0)

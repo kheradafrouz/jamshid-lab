@@ -8,13 +8,13 @@ import numpy as np
 import pytest
 import torch
 
-from jamshid_lab.config.base import DataConfig, ModelConfig, TrainingConfig
-from jamshid_lab.config.loading import (
+from core.config.base import DataConfig, ModelConfig, TrainingConfig
+from core.config.loading import (
     ConfigError,
     load_experiment_config,
     parse_override,
 )
-from jamshid_lab.data import (
+from data import (
     SyntheticLMDataset,
     U13Dataset,
     U13ValidationError,
@@ -256,7 +256,7 @@ def test_nan_training_values_are_rejected():
 def test_dataset_metadata_accepts_optional_missing_test_split(tmp_path):
     import json
 
-    from jamshid_lab.data.u13_dataset import validate_dataset_metadata
+    from data.u13_dataset import validate_dataset_metadata
 
     splits = {
         "train": {"total_tokens": 100},

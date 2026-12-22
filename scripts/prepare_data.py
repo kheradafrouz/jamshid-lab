@@ -15,13 +15,13 @@ from _bootstrap import bootstrap
 bootstrap()  # noqa: E402
 
 
-from jamshid_lab.data import (  # noqa: E402
+from data import (  # noqa: E402
     U13Dataset,
     load_manifest,
     load_verification,
     validate_dataset_metadata,
 )
-from jamshid_lab.utils import get_logger  # noqa: E402
+from utilities import get_logger  # noqa: E402
 
 logger = get_logger("jamshid_lab.scripts.prepare_data")
 
@@ -35,7 +35,7 @@ def main() -> None:
     parser.add_argument("--skip-validation", action="store_true")
     args = parser.parse_args()
 
-    from jamshid_lab.config.base import DataConfig
+    from core.config.base import DataConfig
 
     dataset_dir = args.dataset_dir or DataConfig().dataset_dir
     logger.info("Dataset directory: %s", dataset_dir)

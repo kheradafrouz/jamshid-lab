@@ -11,9 +11,9 @@ from __future__ import annotations
 import pytest
 import torch
 
-from jamshid_lab.models import create_model
-from jamshid_lab.modules.attention import GQAAttention
-from jamshid_lab.modules.convolution import CausalDepthwiseConv1d
+from core.model_factory import create_model
+from architectures.common.attention import GQAAttention
+from architectures.common.convolution import CausalDepthwiseConv1d
 
 from conftest import ARCHITECTURE_KEYS, tiny_model_config
 

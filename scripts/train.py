@@ -30,21 +30,21 @@ from _bootstrap import bootstrap
 
 bootstrap()  # noqa: E402  (path must be set before jamshid_lab imports)
 
-from jamshid_lab.config import (  # noqa: E402
+from core.config import (  # noqa: E402
     ConfigError,
     ExperimentConfig,
     load_experiment_config,
     write_config_snapshot,
 )
-from jamshid_lab.data import build_dataloaders  # noqa: E402
-from jamshid_lab.models import (
+from data import build_dataloaders  # noqa: E402
+from core.model_factory import (
     available_architectures,
     count_trainable_parameters,
     create_model,
     get_architecture_info,
 )  # noqa: E402
-from jamshid_lab.training import Trainer  # noqa: E402
-from jamshid_lab.utils import get_logger, set_seed, write_json_atomic  # noqa: E402
+from training import Trainer  # noqa: E402
+from utilities import get_logger, set_seed, write_json_atomic  # noqa: E402
 
 LAB_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_ROOT = LAB_ROOT / "experiments"

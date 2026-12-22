@@ -21,7 +21,17 @@ dev = ["pytest>=8.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["jamshid_lab*"]
+include = [
+    "core*",
+    "architectures*",
+    "data*",
+    "tokenization*",
+    "training*",
+    "evaluation*",
+    "checkpointing*",
+    "benchmarking*",
+    "utilities*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

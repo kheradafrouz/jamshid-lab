@@ -9,16 +9,16 @@ from pathlib import Path
 import pytest
 import torch
 
-from jamshid_lab.config.base import (
+from core.config.base import (
     DataConfig,
     EvalConfig,
     ExperimentConfig,
     TrainingConfig,
 )
-from jamshid_lab.data import build_dataloaders
-from jamshid_lab.evaluation import evaluate_loss, generate_text
-from jamshid_lab.models import create_model, count_trainable_parameters
-from jamshid_lab.training import Trainer, load_state_from_checkpoint
+from data import build_dataloaders
+from evaluation import evaluate_loss, generate_text
+from core.model_factory import create_model, count_trainable_parameters
+from training import Trainer, load_state_from_checkpoint
 
 from conftest import ARCHITECTURE_KEYS, tiny_model_config
 
@@ -83,7 +83,7 @@ class TestDataPipeline:
         assert torch.equal(y[:, :-1], x[:, 1:])
 
     def test_real_dataset_validation_rejects_missing_dir(self, tmp_path):
-        from jamshid_lab.data import U13ValidationError, validate_dataset_metadata
+        from data import U13ValidationError, validate_dataset_metadata
 
         with pytest.raises(U13ValidationError):
             validate_dataset_metadata(tmp_path)
@@ -233,7 +233,7 @@ class TestAutoregressiveGeneration:
 
 
 def test_new_checkpoints_load_with_weights_only(tmp_path):
-    from jamshid_lab.training import load_checkpoint_payload
+    from training import load_checkpoint_payload
 
     config = make_smoke_experiment("baseline", "safe_ckpt", max_steps=1, val_interval=1)
     model = create_model(config.model)
@@ -263,7 +263,7 @@ def test_trainer_saves_periodic_checkpoint_without_validation(tmp_path):
 
 
 def test_gradient_accumulation_reports_unscaled_mean_loss(tmp_path):
-    from jamshid_lab.modules.losses import next_token_loss
+    from architectures.common.losses import next_token_loss
 
     config = make_smoke_experiment("baseline", "accum_loss", max_steps=1, val_interval=1)
     model = create_model(config.model)
@@ -280,7 +280,7 @@ def test_gradient_accumulation_reports_unscaled_mean_loss(tmp_path):
 
 
 def test_throughput_benchmark_restores_model_mode():
-    from jamshid_lab.evaluation import throughput_benchmark
+    from evaluation import throughput_benchmark
 
     config = make_smoke_experiment("baseline", "bench", max_steps=1, val_interval=1)
     model = create_model(config.model)

@@ -9,19 +9,19 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from jamshid_lab.models import (
+from core.model_factory import (
     available_architectures,
     count_trainable_parameters,
     create_model,
     parameter_breakdown,
 )
-from jamshid_lab.modules.attention import GQAAttention
-from jamshid_lab.modules.convolution import CausalDepthwiseConv1d
-from jamshid_lab.modules.deltanet import GatedDeltaNetCore, l2_normalize
-from jamshid_lab.modules.normalization import RMSNorm
-from jamshid_lab.modules.positional_encoding import apply_rope, build_rope_cache
-from jamshid_lab.modules.retention import MultiScaleRetention
-from jamshid_lab.modules.ssm import MambaCore, selective_scan
+from architectures.common.attention import GQAAttention
+from architectures.common.convolution import CausalDepthwiseConv1d
+from architectures.common.deltanet import GatedDeltaNetCore, l2_normalize
+from architectures.common.normalization import RMSNorm
+from architectures.common.positional_encoding import apply_rope, build_rope_cache
+from architectures.common.retention import MultiScaleRetention
+from architectures.common.ssm import MambaCore, selective_scan
 
 from conftest import ARCHITECTURE_KEYS, tiny_model_config
 
@@ -360,7 +360,7 @@ def test_hybrid_mamba_dt_initialization_is_preserved():
 
 
 def test_rope_architectures_reject_odd_head_dimension():
-    from jamshid_lab.config.base import ModelConfig
+    from core.config.base import ModelConfig
 
     with pytest.raises(ValueError, match="head dimension must be even"):
         ModelConfig(

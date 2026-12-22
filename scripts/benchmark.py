@@ -19,15 +19,15 @@ from _bootstrap import bootstrap
 
 bootstrap()  # noqa: E402
 
-from jamshid_lab.config.base import ModelConfig  # noqa: E402
-from jamshid_lab.evaluation import throughput_benchmark  # noqa: E402
-from jamshid_lab.models import (  # noqa: E402
+from core.config.base import ModelConfig  # noqa: E402
+from evaluation import throughput_benchmark  # noqa: E402
+from core.model_factory import (  # noqa: E402
     count_trainable_parameters,
     create_model,
     get_architecture_info,
     parameter_breakdown,
 )
-from jamshid_lab.utils import (  # noqa: E402
+from utilities import (  # noqa: E402
     get_logger,
     human_bytes,
     make_autocast_context,
@@ -59,7 +59,7 @@ def main() -> None:
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
 
-    from jamshid_lab.models import available_architectures
+    from core.model_factory import available_architectures
 
     keys = (
         available_architectures()

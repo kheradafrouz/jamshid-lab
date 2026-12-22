@@ -31,16 +31,16 @@ from _bootstrap import bootstrap
 
 bootstrap()  # Set import path before importing project modules.
 
-from jamshid_lab.config import ConfigError
-from jamshid_lab.data import build_dataloaders
-from jamshid_lab.models import (
+from core.config import ConfigError
+from data import build_dataloaders
+from core.model_factory import (
     available_architectures,
     count_trainable_parameters,
     create_model,
     get_architecture_info,
 )
-from jamshid_lab.training import Trainer
-from jamshid_lab.utils import get_logger, set_seed
+from training import Trainer
+from utilities import get_logger, set_seed
 
 # Reuse the exact architecture/preset merge logic used by scripts/train.py.
 # Since this file is in the same scripts directory, that module is importable.
@@ -152,7 +152,7 @@ def run_one_architecture(
         )
 
         # Keep a complete snapshot of the effective config for reproducibility.
-        from jamshid_lab.config import write_config_snapshot
+        from core.config import write_config_snapshot
 
         write_config_snapshot(config, run_dir / "config_snapshot.json")
 

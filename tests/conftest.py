@@ -18,7 +18,7 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from jamshid_lab.config.base import ModelConfig  # noqa: E402
+from core.config.base import ModelConfig  # noqa: E402
 
 ARCHITECTURE_KEYS = [
     "baseline", "mamba_gqa", "deltanet_gqa_mamba", "conv_mamba_gqa",

@@ -1,4 +1,4 @@
-"""Path bootstrap for lab scripts (imports jamshid_lab from ../src)."""
+"""Path bootstrap for lab scripts (adds ../src to sys.path)."""
 
 from __future__ import annotations
 

@@ -7,10 +7,10 @@ import math
 import pytest
 import torch
 
-from jamshid_lab.modules.convolution import CausalDepthwiseConv1d, GatedShortConvBlock
-from jamshid_lab.modules.feedforward import GPT2MLP, SwiGLU, make_ffn
-from jamshid_lab.modules.normalization import RMSNorm, make_norm
-from jamshid_lab.modules.positional_encoding import apply_rope, build_rope_cache
+from architectures.common.convolution import CausalDepthwiseConv1d, GatedShortConvBlock
+from architectures.common.feedforward import GPT2MLP, SwiGLU, make_ffn
+from architectures.common.normalization import RMSNorm, make_norm
+from architectures.common.positional_encoding import apply_rope, build_rope_cache
 
 
 class TestNormalization:
