@@ -18,7 +18,7 @@ The supplied 12-layer configuration uses:
 The configuration uses 8 query heads, 4 key/value heads, RoPE, a 128-token
 sliding window, and a causal short-convolution kernel of width 8 in the
 parallel path. These are configuration defaults, not hard-coded requirements;
-`configs/architectures/dpgm_hybrid.toml` is the authoritative preset.
+`configs/models/model_f.toml` is the active configuration.
 
 ## Dual-path block
 
@@ -55,7 +55,7 @@ backend and mask implementation.
 
 ## Implementation and limitations
 
-The implementation is in `src/jamshid_lab/models/experimental.py`. The Mamba
+The implementation is in `src/architectures/architecture_f/model.py`. The Mamba
 scan is an exact PyTorch recurrence with chunked activation checkpointing on
 CUDA training, not a fused selective-scan kernel. The DeltaNet and recurrent
 RetNet paths also use Python-level time-step loops in their current forms.
