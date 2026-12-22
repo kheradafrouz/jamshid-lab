@@ -3,6 +3,7 @@
 from .checkpoint import (
     CHECKPOINT_VERSION,
     CheckpointManager,
+    load_checkpoint_payload,
     load_for_resume,
     load_state_from_checkpoint,
 )
@@ -15,6 +16,7 @@ __all__ = [
     "Trainer",
     "build_optimizer",
     "learning_rate_at_step",
+    "load_checkpoint_payload",
     "load_for_resume",
     "load_state_from_checkpoint",
 ]

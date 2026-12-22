@@ -86,11 +86,16 @@ def selective_scan(
 
     Returns y: [B, T, E].
     """
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    if x.ndim != 3 or dt.shape != x.shape:
+        raise ValueError("x and dt must share shape [batch, sequence, inner]")
+    if x.shape[1] == 0:
+        raise ValueError("selective_scan requires a non-empty sequence")
     batch, seq_len, _ = x.shape
     A = -torch.exp(A_log.float())
 
     device_type = x.device.type
-    amp_enabled = torch.is_autocast_enabled() if hasattr(torch, "is_autocast_enabled") else False
     ys: list[torch.Tensor] = []
     h = torch.zeros(batch, A.shape[0], A.shape[1], device=x.device, dtype=torch.float32)
 
@@ -100,7 +105,7 @@ def selective_scan(
         x_chunk = x[:, start:end].float()
         B_chunk = B[:, start:end].float()
         C_chunk = C[:, start:end].float()
-        if amp_enabled and device_type == "cuda":
+        if device_type == "cuda" and torch.is_grad_enabled() and x.requires_grad:
             from torch.utils.checkpoint import checkpoint
 
             y_chunk, h = checkpoint(

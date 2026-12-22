@@ -13,8 +13,13 @@ def build_optimizer(model, training_config):
     for name, param in model.named_parameters():
         if not param.requires_grad:
             continue
-        if param.ndim <= 1 or name.endswith(".bias") or "norm" in name.lower() or (
-            "embedding" in name.lower()
+        lowered_name = name.lower()
+        if (
+            param.ndim <= 1
+            or name.endswith(".bias")
+            or "norm" in lowered_name
+            or "embedding" in lowered_name
+            or "a_log" in lowered_name
         ):
             no_decay.append(param)
         else:
@@ -23,7 +28,8 @@ def build_optimizer(model, training_config):
         {"params": decay, "weight_decay": training_config.weight_decay},
         {"params": no_decay, "weight_decay": 0.0},
     ]
-    fused = torch.cuda.is_available()
+    first_parameter = next(model.parameters(), None)
+    fused = bool(first_parameter is not None and first_parameter.device.type == "cuda")
     try:
         return torch.optim.AdamW(
             groups,

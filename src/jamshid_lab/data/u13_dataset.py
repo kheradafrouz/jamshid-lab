@@ -74,15 +74,23 @@ def validate_dataset_metadata(
         raise U13ValidationError("EOS id mismatch with manifest.")
     if not verification.get("verified", False):
         raise U13ValidationError("Tokenized dataset has not passed verification.")
-    for split in SPLITS:
-        if split not in manifest.get("splits", {}):
+    manifest_splits = manifest.get("splits", {})
+    verification_splits = verification.get("splits", {})
+    # Training and validation are required; test is an optional holdout split.
+    for split in ("train", "validation"):
+        if split not in manifest_splits:
             raise U13ValidationError(f"Missing split in manifest: {split}")
-        verified_split = verification.get("splits", {}).get(split, {})
+    for split in SPLITS:
+        if split not in manifest_splits:
+            if split == "test":
+                continue
+            raise U13ValidationError(f"Missing split in manifest: {split}")
+        verified_split = verification_splits.get(split, {})
         if not verified_split.get("verified", False):
             raise U13ValidationError(f"Split not verified: {split}")
         if not verified_split.get("sha256_matches", False):
             raise U13ValidationError(f"SHA-256 verification failed: {split}")
-        if verified_split.get("tokens") != manifest["splits"][split]["total_tokens"]:
+        if verified_split.get("tokens") != manifest_splits[split]["total_tokens"]:
             raise U13ValidationError(f"Token count mismatch for {split}.")
 
     logger.info("Manifest and verification report validated.")
@@ -113,6 +121,12 @@ class U13Dataset(Dataset):
         self.vocab_size = int(vocab_size)
         # Subset support: clamp the token stream for pilot smoke runs.
         self.token_count = int(token_count)
+        if self.token_count < 0:
+            raise ValueError("token_count cannot be negative")
+        if not 2 <= self.vocab_size <= (1 << BIT_WIDTH):
+            raise ValueError(f"vocab_size must be in [2, {1 << BIT_WIDTH}]")
+        if max_tokens and max_tokens < 0:
+            raise ValueError("max_tokens cannot be negative")
         if max_tokens and max_tokens > 0:
             self.token_count = min(self.token_count, int(max_tokens))
 
@@ -122,8 +136,8 @@ class U13Dataset(Dataset):
             raise ValueError("Invalid stride.")
         if self.stride > self.sample_length:
             raise ValueError("Stride cannot exceed sample length.")
-        if not self.path.exists():
-            raise FileNotFoundError(self.path)
+        if not self.path.is_file():
+            raise FileNotFoundError(f"Dataset split is not a regular file: {self.path}")
 
         expected_bytes = (self.token_count * BIT_WIDTH + 7) // 8
         actual_bytes = self.path.stat().st_size
@@ -138,6 +152,11 @@ class U13Dataset(Dataset):
         self.block_count = max(
             0, (self.token_count - self.sample_length) // self.stride + 1
         )
+        if self.block_count == 0:
+            raise U13ValidationError(
+                f"Split {self.path.name} has {self.token_count} tokens, "
+                f"not enough for one {self.sample_length}-token window."
+            )
         self._raw = None  # opened lazily per worker (never pickled)
 
     def __len__(self) -> int:

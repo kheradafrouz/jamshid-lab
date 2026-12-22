@@ -12,7 +12,7 @@ Experiment TOML files have the schema::
     # ... any ModelConfig field
 
     [data]
-    dataset_dir = "E:/Project/Jamshid/dataset/pre-training/tokenized_v1"
+    dataset_dir = "data/tokenized"
     train_batch_size = 24
 
     [training]
@@ -32,7 +32,10 @@ Command-line overrides use dot paths, e.g. ``--set training.max_steps=50
 from __future__ import annotations
 
 import json
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10 compatibility
+    import tomli as tomllib
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -104,9 +107,13 @@ def parse_override(pair: str) -> tuple[list[str], Any]:
 def _apply_override(config: ExperimentConfig, path: list[str], value: Any) -> None:
     section_name, field_name = path[0], path[1]
     if section_name == "experiment":
-        if not hasattr(config, field_name):
-            raise ConfigError(f"Unknown experiment field: {field_name}")
+        if len(path) != 2 or field_name not in {
+            "experiment_name", "architecture", "notes", "output_root"
+        }:
+            raise ConfigError(f"Unknown experiment field path: {'.'.join(path)}")
         setattr(config, field_name, value)
+        if field_name == "architecture":
+            config.model.architecture = value
         return
     if section_name not in _SECTION_MAP:
         raise ConfigError(
@@ -118,10 +125,14 @@ def _apply_override(config: ExperimentConfig, path: list[str], value: Any) -> No
         raise ConfigError(
             f"Unknown field {field_name!r} in section {section_name!r}"
         )
+    if len(path) != 2:
+        raise ConfigError(f"Nested override paths are not supported: {'.'.join(path)}")
     current = getattr(section, field_name)
     if isinstance(current, (list, tuple)) and not isinstance(value, (list, tuple)):
         value = [value]
     setattr(section, field_name, value)
+    if section_name == "model" and field_name == "architecture":
+        config.architecture = value
 
 
 def load_experiment_config(
@@ -138,31 +149,60 @@ def load_experiment_config(
         with path.open("rb") as handle:
             raw = tomllib.load(handle)
 
-        top = {k: v for k, v in raw.items() if k not in _SECTION_MAP}
-        for key in ("experiment_name", "architecture", "notes", "output_root"):
-            if key in top:
-                setattr(config, key, top[key])
+        allowed_top = {"experiment_name", "architecture", "notes", "output_root",
+                       "experiment", *_SECTION_MAP.keys()}
+        unknown_top = set(raw) - allowed_top
+        if unknown_top:
+            raise ConfigError(f"Unknown top-level fields {sorted(unknown_top)} in {path.name}")
+
+        experiment = raw.get("experiment", {})
+        if not isinstance(experiment, dict):
+            raise ConfigError("[experiment] must be a TOML table")
+        allowed_experiment = {"experiment_name", "architecture", "notes", "output_root"}
+        unknown_experiment = set(experiment) - allowed_experiment
+        if unknown_experiment:
+            raise ConfigError(f"Unknown [experiment] fields: {sorted(unknown_experiment)}")
+        for key in allowed_experiment:
+            if key in raw:
+                setattr(config, key, raw[key])
+            if key in experiment:
+                setattr(config, key, experiment[key])
 
         for section, cls in _SECTION_MAP.items():
             if section in raw:
+                values = raw[section]
+                if not isinstance(values, dict):
+                    raise ConfigError(f"[{section}] must be a TOML table")
                 import dataclasses
 
                 allowed = {f.name for f in dataclasses.fields(cls)}
-                unknown = set(raw[section]) - allowed
+                unknown = set(values) - allowed
                 if unknown:
                     raise ConfigError(
                         f"Unknown fields {sorted(unknown)} in [{section}] "
                         f"of {path.name}"
                     )
-                if section == "training" and "betas" in raw[section]:
-                    raw[section]["betas"] = tuple(raw[section]["betas"])
-                setattr(config, section, cls(**raw[section]))
+                values = dict(values)
+                if section == "training" and "betas" in values:
+                    values["betas"] = tuple(values["betas"])
+                setattr(config, section, cls(**values))
+
+        # A top-level architecture is the canonical shorthand when the model
+        # table does not explicitly specify one.
+        model_table = raw.get("model", {})
+        if "architecture" in raw and "architecture" not in model_table:
+            config.model.architecture = config.architecture
+        if "architecture" in experiment and "architecture" not in model_table:
+            config.model.architecture = config.architecture
 
     for pair in overrides:
         path_list, value = parse_override(pair)
         _apply_override(config, path_list, value)
 
-    return config.resolve()
+    try:
+        return config.resolve()
+    except (TypeError, ValueError) as exc:
+        raise ConfigError(str(exc)) from exc
 
 
 def config_snapshot(config: ExperimentConfig) -> dict[str, Any]:

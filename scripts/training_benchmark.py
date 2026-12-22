@@ -5,12 +5,12 @@ builder, DataLoader pipeline, model factory, and Trainer. It does not read
 Parquet files, invoke the tokenizer, or create/rebuild any dataset cache.
 
 Run from the laboratory root:
-    python scripts/run_full_7_models.py
+    python scripts/training_benchmark.py
 
 Optional:
-    python scripts/run_full_7_models.py --arch baseline pure_mamba
-    python scripts/run_full_7_models.py --output-root experiments/my_comparison
-    python scripts/run_full_7_models.py --preset pilot --max-steps 1000
+    python scripts/training_benchmark.py --arch baseline pure_mamba
+    python scripts/training_benchmark.py --output-root experiments/my_comparison
+    python scripts/training_benchmark.py --preset pilot --max-steps 1000
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ import argparse
 import csv
 import gc
 import json
+import math
 import sys
 import traceback
 from datetime import datetime, timezone
@@ -39,7 +40,7 @@ from jamshid_lab.models import (
     get_architecture_info,
 )
 from jamshid_lab.training import Trainer
-from jamshid_lab.utils import get_logger
+from jamshid_lab.utils import get_logger, set_seed
 
 # Reuse the exact architecture/preset merge logic used by scripts/train.py.
 # Since this file is in the same scripts directory, that module is importable.
@@ -76,7 +77,6 @@ def extract_training_metrics(summary: Any) -> dict[str, Any]:
     if not isinstance(training, dict):
         return {}
     keys = (
-        "global_step",
         "optimizer_steps",
         "best_validation_loss",
         "best_validation_perplexity",
@@ -84,7 +84,17 @@ def extract_training_metrics(summary: Any) -> dict[str, Any]:
         "final_validation_perplexity",
         "elapsed_seconds",
     )
-    return {key: training[key] for key in keys if key in training}
+    metrics = {key: training[key] for key in keys if key in training}
+    if "global_steps" in training:
+        metrics["global_step"] = training["global_steps"]
+    best_loss = training.get("best_validation_loss")
+    if best_loss is not None:
+        metrics["best_validation_perplexity"] = math.exp(min(float(best_loss), 20.0))
+    last_loss = training.get("last_validation_loss")
+    if last_loss is not None:
+        metrics["final_validation_loss"] = last_loss
+        metrics["final_validation_perplexity"] = math.exp(min(float(last_loss), 20.0))
+    return metrics
 
 
 def run_one_architecture(
@@ -146,6 +156,7 @@ def run_one_architecture(
 
         write_config_snapshot(config, run_dir / "config_snapshot.json")
 
+        set_seed(config.training.seed)
         model = create_model(config.model)
         parameter_count = count_trainable_parameters(model)
         result["trainable_parameters"] = parameter_count

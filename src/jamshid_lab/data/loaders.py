@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import random
+from pathlib import Path
 
 import torch
 from torch.utils.data import DataLoader
@@ -27,6 +29,7 @@ def _seed_worker(worker_id: int) -> None:
     import numpy as np
 
     np.random.seed(seed)
+    random.seed(seed)
 
 
 def build_dataloaders(
@@ -40,7 +43,13 @@ def build_dataloaders(
     validation; ``max_tokens_per_split`` clamps each split for pilot smoke
     runs (the manifest itself is never modified).
     """
+    config.resolve()
     ctx = int(context_length or config.context_length)
+    # If the caller overrides context_length and stride was the automatic
+    # non-overlapping default, keep the stride aligned with the new context.
+    stride = config.stride
+    if context_length is not None and stride == config.context_length:
+        stride = ctx
 
     if config.synthetic_enabled:
         return synthetic_dataloaders(
@@ -68,13 +77,20 @@ def build_dataloaders(
                 continue
             raise U13ValidationError(f"Missing split in manifest: {split}")
         info = manifest["splits"][split]
+        dataset_root = Path(config.dataset_dir).expanduser().resolve()
+        filename = info.get("file")
+        if not isinstance(filename, str) or not filename:
+            raise U13ValidationError(f"Invalid file entry for split {split!r}.")
+        split_path = (dataset_root / filename).resolve()
+        if dataset_root not in split_path.parents:
+            raise U13ValidationError(
+                f"Split path escapes dataset directory: {filename!r}"
+            )
         dataset = U13Dataset(
-            path=config.dataset_dir / info["file"]
-            if not str(config.dataset_dir).endswith(("\\", "/"))
-            else config.dataset_dir + info["file"],
+            path=split_path,
             token_count=int(info["total_tokens"]),
             context_length=ctx,
-            stride=config.stride,
+            stride=stride,
             max_tokens=config.max_tokens_per_split,
             vocab_size=config.vocab_size,
         )
@@ -110,4 +126,11 @@ def build_dataloaders(
         raise U13ValidationError(
             "At least 'train' and 'validation' splits are required."
         )
+    if len(loaders["train"]) == 0:
+        raise U13ValidationError(
+            "Training split has fewer blocks than one full training batch; "
+            "reduce train_batch_size or increase the token subset."
+        )
+    if len(loaders["validation"]) == 0:
+        raise U13ValidationError("Validation split contains no usable batches.")
     return loaders

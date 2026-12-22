@@ -32,7 +32,8 @@ from torch import nn
 
 from ..config.base import ModelConfig
 from ..modules.embeddings import TokenEmbedding
-from ..modules.normalization import RMSNorm, make_norm
+from ..modules.normalization import RMSNorm
+from ..modules.ssm import MambaCore
 
 
 class HybridCausalLM(nn.Module):
@@ -110,6 +111,15 @@ class HybridCausalLM(nn.Module):
                 nn.init.normal_(module.weight, mean=0.0, std=residual_std)
                 if module.bias is not None:
                     nn.init.zeros_(module.bias)
+
+        # The generic Linear initializer above intentionally initializes all
+        # projections consistently, but Mamba's dt projection is a special
+        # case: its weight and inverse-softplus bias encode a log-uniform
+        # initial time-step distribution. Restore that reference initialization
+        # after the generic pass so it is not silently overwritten.
+        for module in self.modules():
+            if isinstance(module, MambaCore):
+                module._init_dt()
 
     def set_gradient_checkpointing(self, enabled: bool) -> None:
         self._grad_ckpt = bool(enabled)

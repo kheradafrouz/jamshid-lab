@@ -7,6 +7,7 @@ import logging
 import os
 import random
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,9 +28,17 @@ def set_seed(seed: int, deterministic: bool = False) -> None:
 
 
 def capture_rng_state() -> dict:
+    """Capture RNG state using weights-only-serializable Python values/tensors."""
+    numpy_state = np.random.get_state()
     state = {
         "python": random.getstate(),
-        "numpy": np.random.get_state(),
+        "numpy": {
+            "bit_generator": str(numpy_state[0]),
+            "state": numpy_state[1].astype(np.uint32, copy=False).tolist(),
+            "position": int(numpy_state[2]),
+            "has_gauss": int(numpy_state[3]),
+            "cached_gaussian": float(numpy_state[4]),
+        },
         "torch": torch.get_rng_state(),
     }
     if torch.cuda.is_available():
@@ -39,7 +48,17 @@ def capture_rng_state() -> dict:
 
 def restore_rng_state(state: dict) -> None:
     random.setstate(state["python"])
-    np.random.set_state(state["numpy"])
+    numpy_state = state["numpy"]
+    if isinstance(numpy_state, dict):
+        numpy_state = (
+            numpy_state["bit_generator"],
+            np.asarray(numpy_state["state"], dtype=np.uint32),
+            int(numpy_state["position"]),
+            int(numpy_state["has_gauss"]),
+            float(numpy_state["cached_gaussian"]),
+        )
+    # Tuple form remains supported for existing version-3 checkpoints.
+    np.random.set_state(numpy_state)
     torch.set_rng_state(state["torch"])
     if torch.cuda.is_available() and "cuda" in state:
         torch.cuda.set_rng_state_all(state["cuda"])
@@ -138,35 +157,49 @@ def resolve_device(device: str) -> torch.device:
 
 
 def resolve_precision(precision: str, device: torch.device) -> str:
-    """auto -> bf16 on CUDA when supported, else fp16 on CUDA, else fp32."""
-    if precision != "auto":
-        if precision not in ("fp32", "fp16", "bf16"):
-            raise ValueError(f"Unknown precision: {precision!r}")
-        return precision
-    if device.type != "cuda":
-        return "fp32"
-    if torch.cuda.is_bf16_supported():
-        return "bf16"
-    return "fp16"
+    """Resolve AMP precision and reject explicit modes unsupported by device."""
+    if precision not in ("auto", "fp32", "fp16", "bf16"):
+        raise ValueError(f"Unknown precision: {precision!r}")
+    if precision == "auto":
+        if device.type != "cuda":
+            return "fp32"
+        return "bf16" if torch.cuda.is_bf16_supported() else "fp16"
+    if device.type != "cuda" and precision in ("fp16", "bf16"):
+        raise ValueError(f"{precision} autocast is only supported on CUDA in this trainer")
+    if device.type == "cuda" and precision == "bf16" and not torch.cuda.is_bf16_supported():
+        raise ValueError("bf16 was requested, but this CUDA device does not support it")
+    return precision
 
 
 def make_autocast_context(precision: str, device: torch.device):
-    """Context manager factory for the selected precision (no-op for fp32)."""
+    """Context manager factory for the selected precision."""
     from contextlib import nullcontext
 
-    if precision == "fp32" or device.type != "cuda":
+    if precision == "fp32":
         return nullcontext()
+    if device.type != "cuda":
+        raise ValueError(f"AMP precision {precision!r} is not supported on {device.type}")
     dtype = torch.bfloat16 if precision == "bf16" else torch.float16
     return torch.autocast(device_type=device.type, dtype=dtype)
 
 
 def write_json_atomic(data: dict, path: str | Path) -> Path:
+    """Write JSON through a unique same-directory temp file and atomic replace."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    with tmp.open("w", encoding="utf-8") as handle:
-        json.dump(data, handle, indent=2)
-    os.replace(tmp, path)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+    )
+    os.close(fd)
+    tmp = Path(tmp_name)
+    try:
+        with tmp.open("w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2, allow_nan=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
     return path
 
 

@@ -41,10 +41,7 @@ class GPT2LayerNorm(nn.Module):
         self.eps = eps
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        mean = x.mean(dim=-1, keepdim=True)
-        variance = (x - mean).pow(2).mean(dim=-1, keepdim=True)
-        x_hat = (x - mean) * torch.rsqrt(variance + self.eps)
-        return x_hat * self.weight + self.bias
+        return F.layer_norm(x, (self.weight.numel(),), self.weight, self.bias, self.eps)
 
 
 class GPT2Block(nn.Module):
@@ -97,8 +94,9 @@ class GPT2Model(nn.Module):
         self._init_residual_projections()
 
         # Tie only after initialization, so the shared embedding is
-        # initialized exactly once (legacy behaviour).
-        self.lm_head.weight = self.embeddings.token_embedding.weight
+        # initialized exactly once (legacy behaviour) when requested.
+        if config.weight_tying:
+            self.lm_head.weight = self.embeddings.token_embedding.weight
 
     def _init_weights(self, module):
         if isinstance(module, nn.Linear):

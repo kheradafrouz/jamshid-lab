@@ -17,6 +17,8 @@ context 512, ~11.7M trainable parameters (the GPT-2 baseline budget).
 from __future__ import annotations
 
 import dataclasses
+import math
+import os
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -123,21 +125,62 @@ class ModelConfig:
         return self
 
     def validate(self) -> None:
-        if self.vocab_size <= 0:
-            raise ValueError("vocab_size must be positive")
+        numeric_values = (
+            self.dropout, self.initializer_range, self.rope_theta,
+            self.layer_norm_epsilon, self.rms_norm_epsilon,
+            self.mamba_dt_min, self.mamba_dt_max, self.retnet_decay_base,
+        )
+        if not all(math.isfinite(float(value)) for value in numeric_values):
+            raise ValueError("Model floating-point settings must be finite")
+        if self.vocab_size < 2:
+            raise ValueError("vocab_size must be at least 2")
         if self.context_length <= 0 or self.context_length > 1_000_000:
             raise ValueError("context_length must be positive and sane")
         if self.d_model <= 0 or self.n_layer <= 0:
             raise ValueError("d_model and n_layer must be positive")
-        if self.n_head <= 0:
-            raise ValueError("n_head must be positive")
+        if self.n_head <= 0 or self.n_kv_head <= 0:
+            raise ValueError("n_head and n_kv_head must be positive")
+        if self.n_head % self.n_kv_head != 0:
+            raise ValueError("n_head must be divisible by n_kv_head")
+        if self.ffn_hidden <= 0 or self.initializer_range <= 0:
+            raise ValueError("ffn_hidden and initializer_range must be positive")
+        if self.n_positions < 0 or self.n_embd < 0:
+            raise ValueError("legacy dimensions cannot be negative")
+        if self.rope_theta <= 0 or self.sliding_window < 0:
+            raise ValueError("rope_theta must be positive and sliding_window non-negative")
+        if self.layer_norm_epsilon <= 0 or self.rms_norm_epsilon <= 0:
+            raise ValueError("normalization epsilons must be positive")
+        if self.conv_kernel <= 0:
+            raise ValueError("conv_kernel must be positive")
+        if self.mamba_expand <= 0 or self.mamba_d_state <= 0 or self.mamba_d_conv <= 0:
+            raise ValueError("Mamba expansion/state/convolution dimensions must be positive")
+        if self.mamba_dt_rank <= 0:
+            raise ValueError("mamba_dt_rank must be positive after resolution")
+        if self.mamba_dt_min <= 0 or self.mamba_dt_max <= self.mamba_dt_min:
+            raise ValueError("Mamba dt range must satisfy 0 < dt_min < dt_max")
+        if self.deltanet_heads <= 0 or self.deltanet_head_dim <= 0:
+            raise ValueError("DeltaNet head dimensions must be positive")
+        if self.retnet_heads <= 0 or self.retnet_decay_base <= 1.0:
+            raise ValueError("RetNet heads must be positive and decay_base > 1")
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in [0, 1)")
         if self.architecture != "baseline" and self.d_model % self.n_head != 0:
             raise ValueError("d_model must be divisible by n_head")
-        if self.architecture in ("baseline",) :
+        if self.architecture in (
+            "mamba_gqa", "deltanet_gqa_mamba", "conv_mamba_gqa", "dpgm_hybrid"
+        ) and (self.d_model // self.n_head) % 2 != 0:
+            raise ValueError("GQA head dimension must be even for rotary position embeddings")
+        if self.architecture == "baseline":
             if self.n_embd % self.n_head != 0:
                 raise ValueError("n_embd must be divisible by n_head")
+        if self.architecture == "deltanet_gqa_mamba":
+            if self.d_model != self.deltanet_heads * self.deltanet_head_dim:
+                raise ValueError(
+                    "deltanet_heads * deltanet_head_dim must equal d_model "
+                    "for deltanet_gqa_mamba"
+                )
+        if self.architecture == "retnet_mamba" and self.d_model % self.retnet_heads != 0:
+            raise ValueError("d_model must be divisible by retnet_heads for retnet_mamba")
         if self.ffn_type not in ("swiglu", "gelu"):
             raise ValueError("ffn_type must be 'swiglu' or 'gelu'")
         if self.norm_type not in ("rmsnorm", "layernorm"):
@@ -185,7 +228,9 @@ class DataConfig:
     instead (smoke tests; no on-disk corpus required).
     """
 
-    dataset_dir: str = r"E:\Project\Jamshid\dataset\pre-training\tokenized_v1"
+    dataset_dir: str = field(
+        default_factory=lambda: os.environ.get("JAMSHID_DATASET_DIR", "data/tokenized")
+    )
     # When > 0, restrict each split to at most this many tokens (pilot smoke
     # runs on real data; the manifest token counts are *not* modified).
     max_tokens_per_split: int = 0
@@ -215,11 +260,40 @@ class DataConfig:
         if self.stride <= 0:
             self.stride = self.context_length
         if self.synthetic_enabled:
-            if self.vocab_size != self.synthetic_vocab_size:
-                # Synthetic mode uses its own vocabulary everywhere.
-                self.vocab_size = self.synthetic_vocab_size
-                self.eos_id = self.synthetic_vocab_size - 1
+            # Synthetic mode uses its own vocabulary everywhere.
+            self.vocab_size = self.synthetic_vocab_size
+            self.eos_id = self.synthetic_vocab_size - 1
+        self.validate()
         return self
+
+    def validate(self) -> None:
+        if not str(self.dataset_dir).strip():
+            raise ValueError("dataset_dir must not be empty")
+        if self.context_length <= 0:
+            raise ValueError("data context_length must be positive")
+        if self.stride <= 0 or self.stride > self.context_length + 1:
+            raise ValueError("stride must be positive and no larger than context_length + 1")
+        if self.max_tokens_per_split < 0:
+            raise ValueError("max_tokens_per_split cannot be negative")
+        if self.train_batch_size <= 0 or self.eval_batch_size <= 0:
+            raise ValueError("train/eval batch sizes must be positive")
+        if self.seed < 0 or self.synthetic_seed < 0:
+            raise ValueError("data and synthetic seeds must be non-negative")
+        if self.num_workers < 0 or self.prefetch_factor <= 0:
+            raise ValueError("num_workers must be non-negative and prefetch_factor positive")
+        if self.vocab_size < 2 or not 0 <= self.eos_id < self.vocab_size:
+            raise ValueError("vocab_size/eos_id are inconsistent")
+        if self.synthetic_enabled:
+            if self.synthetic_n_samples < self.train_batch_size:
+                raise ValueError("synthetic_n_samples must be at least train_batch_size")
+            if self.synthetic_n_samples <= 0:
+                raise ValueError("synthetic_n_samples must be positive")
+            if self.synthetic_seq_len < 2:
+                raise ValueError("synthetic_seq_len must be at least 2")
+            if self.synthetic_vocab_size < 4:
+                raise ValueError("synthetic_vocab_size must be at least 4")
+            if self.synthetic_pattern not in ("markov", "zipf", "repeat"):
+                raise ValueError("synthetic_pattern must be markov, zipf or repeat")
     
     def to_dict(self) -> dict[str, Any]:
         return dataclasses.asdict(self)
@@ -254,7 +328,7 @@ class TrainingConfig:
     log_interval: int = 10
 
     ckpt_interval: int = 100
-    keep_last_k: int = 2  # rolling checkpoints; 0 = keep all
+    keep_last_k: int = 2  # rolling checkpoints; 0 = disable rolling snapshots
     save_best: bool = True
 
     # Early stopping on validation loss (0/None = disabled)
@@ -263,8 +337,46 @@ class TrainingConfig:
 
     def resolve(self) -> "TrainingConfig":
         if isinstance(self.betas, list):
+            if len(self.betas) != 2:
+                raise ValueError("betas must contain exactly two values")
             self.betas = (float(self.betas[0]), float(self.betas[1]))
+        self.validate()
         return self
+
+    def validate(self) -> None:
+        float_values = (
+            self.learning_rate, self.weight_decay, self.adam_eps,
+            self.min_lr_ratio, self.grad_clip, self.early_stopping_min_delta,
+            *self.betas,
+        )
+        if not all(math.isfinite(float(value)) for value in float_values):
+            raise ValueError("Training floating-point settings must be finite")
+        if self.max_steps <= 0 or self.grad_accum_steps <= 0:
+            raise ValueError("max_steps and grad_accum_steps must be positive")
+        if self.learning_rate <= 0 or self.weight_decay < 0 or self.adam_eps <= 0:
+            raise ValueError("learning_rate/adam_eps must be positive and weight_decay non-negative")
+        if len(self.betas) != 2 or any(not 0.0 <= beta < 1.0 for beta in self.betas):
+            raise ValueError("AdamW betas must each be in [0, 1)")
+        if self.warmup_steps < 0:
+            raise ValueError("warmup_steps cannot be negative")
+        if self.scheduler not in ("cosine", "constant"):
+            raise ValueError("scheduler must be 'cosine' or 'constant'")
+        if not 0.0 <= self.min_lr_ratio <= 1.0:
+            raise ValueError("min_lr_ratio must be in [0, 1]")
+        if self.grad_clip < 0:
+            raise ValueError("grad_clip cannot be negative")
+        if self.precision not in ("auto", "fp32", "fp16", "bf16"):
+            raise ValueError("precision must be auto, fp32, fp16 or bf16")
+        if self.device not in ("auto", "cpu", "cuda") and not self.device.startswith("cuda:"):
+            raise ValueError("device must be auto, cpu, cuda or cuda:<index>")
+        if self.val_interval <= 0 or self.log_interval <= 0:
+            raise ValueError("val_interval and log_interval must be positive")
+        if self.val_batches < 0 or self.ckpt_interval < 0 or self.keep_last_k < 0:
+            raise ValueError("val_batches, ckpt_interval and keep_last_k cannot be negative")
+        if self.early_stopping_patience < 0 or self.early_stopping_min_delta < 0:
+            raise ValueError("early-stopping settings cannot be negative")
+        if self.early_stopping_min_delta != self.early_stopping_min_delta:
+            raise ValueError("early_stopping_min_delta must be finite")
 
 
 # ---------------------------------------------------------------------------
@@ -291,7 +403,26 @@ class EvalConfig:
     generation_seed: int = 1234
 
     def resolve(self) -> "EvalConfig":
+        self.validate()
         return self
+
+    def validate(self) -> None:
+        if not math.isfinite(float(self.generation_temperature)):
+            raise ValueError("generation_temperature must be finite")
+        if self.eval_split not in ("validation", "test"):
+            raise ValueError("eval_split must be validation or test")
+        if self.eval_batches < 0:
+            raise ValueError("eval_batches cannot be negative")
+        if self.benchmark_seq_len <= 0 or self.benchmark_batch_size <= 0:
+            raise ValueError("benchmark sequence length and batch size must be positive")
+        if self.benchmark_warmup_steps < 0 or self.benchmark_steps <= 0:
+            raise ValueError("benchmark warmup must be non-negative and steps positive")
+        if self.generation_max_new_tokens < 0 or self.generation_temperature < 0:
+            raise ValueError("generation token count and temperature cannot be negative")
+        if self.generation_top_k < 0:
+            raise ValueError("generation_top_k cannot be negative")
+        if self.generation_temperature < 0:
+            raise ValueError("generation_temperature cannot be negative")
 
 
 # ---------------------------------------------------------------------------
@@ -323,6 +454,11 @@ class ExperimentConfig:
                 f"{self.architecture!r} vs {self.model.architecture!r}"
             )
         self.model.validate()
+        if self.data.vocab_size != self.model.vocab_size:
+            raise ValueError(
+                "data.vocab_size must match model.vocab_size "
+                f"({self.data.vocab_size} != {self.model.vocab_size})"
+            )
         return self
 
     def to_dict(self) -> dict[str, Any]:
@@ -330,6 +466,7 @@ class ExperimentConfig:
             "experiment_name": self.experiment_name,
             "architecture": self.architecture,
             "notes": self.notes,
+            "output_root": self.output_root,
             "model": self.model.to_dict(),
             "data": self.data.to_dict(),
             "training": {

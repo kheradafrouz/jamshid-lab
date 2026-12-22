@@ -8,7 +8,10 @@ precision policy as the trainer (auto -> bf16/fp16 on CUDA).
 from __future__ import annotations
 
 import argparse
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 

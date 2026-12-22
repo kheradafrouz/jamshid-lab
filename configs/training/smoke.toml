@@ -2,7 +2,7 @@
 # Purpose: verify that every architecture can LEARN a basic next-token task.
 # This is a learning check, not a model-quality experiment.
 #
-# The synthetic corpus is a 2nd-order Markov chain over 1,024 tokens whose
+# The synthetic corpus is a first-order Markov chain over 1,024 tokens whose
 # stationary entropy is far below ln(1024) ~= 6.93; a healthy model must end
 # clearly below the uniform baseline. Smoke runs use vocab 1024 and context
 # 128 for speed, so parameter counts here are NOT the research-budget counts.
@@ -35,7 +35,7 @@ grad_clip = 1.0
 precision = "auto"
 gradient_checkpointing = false
 seed = 42
-device = "cuda"
+device = "auto"
 val_interval = 50
 val_batches = 24
 log_interval = 20

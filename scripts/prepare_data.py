@@ -8,12 +8,12 @@ reader works end-to-end. This script is read-only.
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 from _bootstrap import bootstrap
 
 bootstrap()  # noqa: E402
 
-import numpy as np  # noqa: E402
 
 from jamshid_lab.data import (  # noqa: E402
     U13Dataset,
@@ -48,18 +48,22 @@ def main() -> None:
         manifest, _ = validate_dataset_metadata(dataset_dir)
 
     for split, info in manifest["splits"].items():
+        document_count = info.get("documents")
+        block_count = info.get("non_overlapping_blocks")
+        document_text = f"{document_count:,}" if isinstance(document_count, int) else "?"
+        block_text = f"{block_count:,}" if isinstance(block_count, int) else "?"
         logger.info(
             "%s: documents=%s tokens=%s context=%s blocks=%s",
             split,
-            f"{info.get('documents', '?'):,}",
+            document_text,
             f"{info['total_tokens']:,}",
             info.get("context_length", "?"),
-            f"{info.get('non_overlapping_blocks', '?'):,}",
+            block_text,
         )
 
         if args.spot_decode > 0:
             dataset = U13Dataset(
-                path=f"{dataset_dir.rstrip('/\\')}/{info['file']}",
+                path=Path(dataset_dir) / info["file"],
                 token_count=int(info["total_tokens"]),
                 context_length=int(info.get("context_length", 512)),
             )

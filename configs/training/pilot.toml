@@ -4,7 +4,7 @@
 # These are NOT full-scale trainings and must not be used to declare a winner.
 
 [data]
-dataset_dir = "E:/Project/Jamshid/dataset/pre-training/tokenized_v1"
+dataset_dir = "data/tokenized"
 context_length = 512
 train_batch_size = 24
 eval_batch_size = 24
@@ -25,7 +25,7 @@ grad_clip = 1.0
 precision = "auto"
 gradient_checkpointing = true
 seed = 42
-device = "cuda"
+device = "auto"
 val_interval = 40
 val_batches = 24
 log_interval = 5

@@ -35,8 +35,8 @@ Limitations
 -----------
 - The parallel dual path doubles per-block compute versus a plain Mamba
   block (still linear in T).
-- No experimental superiority claim: preliminary evidence only (see
-  PRELIMINARY_EXPERIMENT_REPORT.md).
+- No experimental superiority claim: this design needs controlled
+  benchmarking on the target corpus and hardware.
 """
 
 from __future__ import annotations

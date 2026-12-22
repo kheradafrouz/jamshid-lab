@@ -23,12 +23,14 @@ from __future__ import annotations
 import logging
 import time
 from pathlib import Path
+import math
 
 import torch
 from torch.utils.data import DataLoader
 
 from ..config.base import ExperimentConfig
 from ..evaluation.engine import run_validation
+from ..modules.losses import next_token_loss
 from ..utils import (
     append_jsonl,
     get_logger,
@@ -38,7 +40,7 @@ from ..utils import (
     set_seed,
     write_json_atomic,
 )
-from .checkpoint import CheckpointManager, load_for_resume
+from .checkpoint import CheckpointManager, load_checkpoint_payload, load_for_resume
 from .optim import build_optimizer, learning_rate_at_step
 
 logger = logging.getLogger("jamshid_lab.training")
@@ -51,23 +53,29 @@ class Trainer:
         model: torch.nn.Module,
         loaders: dict[str, DataLoader],
         run_dir: str | Path,
+        *,
+        trusted_checkpoints: bool = False,
     ):
         self.config = config
-        self.model = model
         self.loaders = loaders
+        self.trusted_checkpoints = bool(trusted_checkpoints)
         self.run_dir = Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
 
         self.device = resolve_device(config.training.device)
         self.precision = resolve_precision(config.training.precision, self.device)
         self.autocast = make_autocast_context(self.precision, self.device)
-        self.scaler = (
-            torch.amp.GradScaler("cuda")
-            if (self.precision == "fp16" and self.device.type == "cuda")
-            else None
-        )
+        # Move the module before optimizer construction; otherwise CUDA runs
+        # feed GPU batches into a CPU model and fail on the first forward pass.
+        self.model = model.to(self.device)
+        self.scaler = None
+        if self.precision == "fp16" and self.device.type == "cuda":
+            try:
+                self.scaler = torch.amp.GradScaler("cuda")
+            except (AttributeError, TypeError):  # pragma: no cover - torch 2.1
+                self.scaler = torch.cuda.amp.GradScaler()
 
-        self.optimizer = build_optimizer(model, config.training)
+        self.optimizer = build_optimizer(self.model, config.training)
         self.checkpoints = CheckpointManager(
             self.run_dir,
             keep_last_k=config.training.keep_last_k,
@@ -80,8 +88,8 @@ class Trainer:
         )
 
         if config.training.gradient_checkpointing:
-            if hasattr(model, "set_gradient_checkpointing"):
-                model.set_gradient_checkpointing(True)
+            if hasattr(self.model, "set_gradient_checkpointing"):
+                self.model.set_gradient_checkpointing(True)
             else:  # pragma: no cover
                 raise ValueError(
                     "gradient_checkpointing=True but model lacks the toggle"
@@ -90,8 +98,6 @@ class Trainer:
 
         # Reproducibility.
         set_seed(config.training.seed)
-        self.generator = torch.Generator()
-        self.generator.manual_seed(config.training.seed)
 
         self.global_step = 0
         self.optimizer_steps = 0
@@ -101,6 +107,8 @@ class Trainer:
         self.completed = False
         self._train_iter = None
         self._resume_checkpoint = None
+        self.steps_without_improvement = 0
+        self.batches_in_epoch = 0
 
     def close(self) -> None:
         """Flush and close this trainer's file handler (safe to call repeatedly)."""
@@ -125,15 +133,46 @@ class Trainer:
 
     # ------------------------------------------------------------------ utils
 
+    def _start_train_iterator(self):
+        """Start a reproducible epoch iterator and skip its saved batch cursor."""
+        loader = self.loaders["train"]
+        generator = getattr(loader, "generator", None)
+        if self.batches_in_epoch < 0 or self.batches_in_epoch > len(loader):
+            raise RuntimeError(
+                "Saved DataLoader batch cursor is outside the current epoch length; "
+                "the dataset or batch configuration may have changed."
+            )
+        if generator is not None:
+            # Each epoch's shuffle is a pure function of the data seed and epoch.
+            # Re-seeding makes the same permutation reproducible after resume.
+            generator.manual_seed(self.config.data.seed + self.epoch)
+        iterator = iter(loader)
+        for _ in range(self.batches_in_epoch):
+            try:
+                next(iterator)
+            except StopIteration as exc:
+                raise RuntimeError(
+                    "Saved DataLoader batch cursor exceeds the current epoch length; "
+                    "the dataset or batch configuration may have changed."
+                ) from exc
+        self._train_iter = iterator
+
     def _next_train_batch(self):
         if self._train_iter is None:
-            self._train_iter = iter(self.loaders["train"])
+            self._start_train_iterator()
         try:
-            return next(self._train_iter)
+            batch = next(self._train_iter)
         except StopIteration:
             self.epoch += 1
-            self._train_iter = iter(self.loaders["train"])
-            return next(self._train_iter)
+            self.batches_in_epoch = 0
+            self._train_iter = None
+            self._start_train_iterator()
+            try:
+                batch = next(self._train_iter)
+            except StopIteration as exc:
+                raise RuntimeError("Training DataLoader contains no batches.") from exc
+        self.batches_in_epoch += 1
+        return batch
 
     def _training_signature(self) -> dict:
         config = self.config
@@ -144,6 +183,7 @@ class Trainer:
         return {
             "architecture": config.architecture,
             "model": config.model.to_dict(),
+            "data": config.data.to_dict(),
             "training": training_signature,
         }
 
@@ -151,37 +191,91 @@ class Trainer:
         latest = self.run_dir / "latest.pt"
         if not latest.exists():
             return
+        payload = load_checkpoint_payload(
+            latest, trusted=self.trusted_checkpoints
+        )
+        saved_signature = payload.get("run_config", {}).get("_signature")
+        current_signature = self._training_signature()
+        if saved_signature is not None:
+            # Older v3 checkpoints predate data-pipeline signatures. Preserve
+            # their resume compatibility, but compare every field they did
+            # record and make the missing dataset verification explicit.
+            if "data" not in saved_signature:
+                legacy_current = {
+                    key: value for key, value in current_signature.items()
+                    if key != "data"
+                }
+                signature_matches = saved_signature == legacy_current
+                if signature_matches:
+                    self.log.warning(
+                        "Resuming a legacy checkpoint without a saved data "
+                        "signature; dataset identity/settings cannot be verified."
+                    )
+            else:
+                signature_matches = saved_signature == current_signature
+            if not signature_matches:
+                raise RuntimeError(
+                    "Refusing to resume: model, data or training signature differs "
+                    "from the saved checkpoint. Model and optimizer were left unchanged."
+                )
         self._resume_checkpoint = load_for_resume(
             latest,
             self.model,
             optimizer=self.optimizer,
             scaler=self.scaler,
             expect_config=None,
+            trusted=self.trusted_checkpoints,
+            checkpoint_data=payload,
         )
         checkpoint = self._resume_checkpoint
-        saved_signature = checkpoint.get("run_config", {}).get("_signature")
-        if saved_signature is not None and saved_signature != self._training_signature():
-            raise RuntimeError(
-                "Refusing to resume: training/model signature differs from the "
-                "saved checkpoint."
-            )
         self.global_step = checkpoint["global_step"]
         self.optimizer_steps = checkpoint["optimizer_steps"]
         self.epoch = checkpoint["epoch"]
         self.best_val_loss = checkpoint["best_val_loss"]
-        self.completed = checkpoint["completed"]
+        # A checkpoint marked completed may still be extended by increasing
+        # max_steps. Its completion is relative to the previous run horizon.
+        self.completed = bool(checkpoint["completed"]) and self.global_step >= self.config.training.max_steps
+        extra_state = checkpoint.get("extra_state", {})
+        self.steps_without_improvement = int(
+            extra_state.get("steps_without_improvement", 0)
+        )
+        if "batches_in_epoch" in extra_state:
+            self.batches_in_epoch = int(extra_state["batches_in_epoch"])
+        elif self.global_step > 0:
+            self.log.warning(
+                "Checkpoint predates exact DataLoader cursor tracking; resume will "
+                "restart the current epoch's sample order."
+            )
         if self.completed:
             self.log.info("Previous run already completed; nothing to resume.")
+        elif checkpoint.get("completed", False):
+            self.log.info(
+                "Extending completed run from step %d to new max_steps=%d.",
+                self.global_step, self.config.training.max_steps,
+            )
 
     # ------------------------------------------------------------------ steps
 
     def _train_step(self) -> dict:
         config = self.config.training
         model = self.model
-        accum = max(1, config.grad_accum_steps)
+        accum = config.grad_accum_steps
         total_loss = 0.0
         tokens = 0
         grad_norm_value = None
+
+        # The schedule is indexed by successful optimizer updates and must be
+        # applied before the update, not after it.
+        lr = learning_rate_at_step(
+            self.optimizer_steps,
+            config.learning_rate,
+            config.warmup_steps,
+            config.max_steps,
+            config.scheduler,
+            config.min_lr_ratio,
+        )
+        for group in self.optimizer.param_groups:
+            group["lr"] = lr
 
         model.train()
         self.optimizer.zero_grad(set_to_none=True)
@@ -191,8 +285,9 @@ class Trainer:
             x = x.to(self.device, non_blocking=True)
             y = y.to(self.device, non_blocking=True)
             with self.autocast:
-                out = model(x, labels=y)
-                loss = out["loss"] / accum
+                out = model(x)
+                micro_loss = next_token_loss(out["logits"], y)
+                loss = micro_loss / accum
             if not torch.isfinite(loss.detach().float()):
                 raise FloatingPointError(
                     f"Non-finite training loss at micro-step {micro} "
@@ -202,55 +297,59 @@ class Trainer:
                 self.scaler.scale(loss).backward()
             else:
                 loss.backward()
-            total_loss += loss.detach().float().item()
+            # Keep the unscaled loss for accurate metrics; dividing it again
+            # here would under-report loss by grad_accum_steps.
+            total_loss += micro_loss.detach().float()
             tokens += x.numel()
 
         if self.scaler is not None:
             self.scaler.unscale_(self.optimizer)
-        if config.grad_clip > 0:
-            grad_norm_value = torch.nn.utils.clip_grad_norm_(
-                model.parameters(), config.grad_clip
+        # clip_grad_norm_ also computes the total norm when max_norm is +inf.
+        # This lets us reject NaN/Inf gradients even when clipping is disabled.
+        grad_norm = torch.nn.utils.clip_grad_norm_(
+            model.parameters(), config.grad_clip if config.grad_clip > 0 else math.inf
+        )
+        grad_norm_value = float(grad_norm)
+        if not math.isfinite(grad_norm_value):
+            self.optimizer.zero_grad(set_to_none=True)
+            self.skipped_updates += 1
+            self.log.warning(
+                "Non-finite gradient norm at step %d; update skipped.",
+                self.global_step,
             )
-            grad_norm_value = float(grad_norm_value)
-            if not torch.isfinite(torch.tensor(grad_norm_value)):
-                self.optimizer.zero_grad(set_to_none=True)
-                self.skipped_updates += 1
-                self.log.warning(
-                    "Non-finite gradient norm at step %d; update skipped.",
-                    self.global_step,
-                )
-                return {
-                    "loss": total_loss / accum,
-                    "tokens": tokens,
-                    "grad_norm": None,
-                    "lr": learning_rate_at_step(
-                        self.global_step, config.learning_rate, config.warmup_steps,
-                        config.max_steps, config.scheduler, config.min_lr_ratio,
-                    ),
-                    "skipped": True,
-                }
+            return {
+                "loss": float(total_loss.item()) / accum,
+                "tokens": tokens,
+                "grad_norm": None,
+                "lr": lr,
+                "skipped": True,
+            }
 
+        did_update = True
         if self.scaler is not None:
+            old_scale = float(self.scaler.get_scale())
             self.scaler.step(self.optimizer)
             self.scaler.update()
+            # GradScaler lowers its scale when it skips an update due to Inf/NaN.
+            did_update = float(self.scaler.get_scale()) >= old_scale
         else:
             self.optimizer.step()
         self.optimizer.zero_grad(set_to_none=True)
 
-        self.optimizer_steps += 1
-        lr = learning_rate_at_step(
-            self.optimizer_steps - 1, config.learning_rate, config.warmup_steps,
-            config.max_steps, config.scheduler, config.min_lr_ratio,
-        )
-        for group in self.optimizer.param_groups:
-            group["lr"] = lr
+        if did_update:
+            self.optimizer_steps += 1
+        else:
+            self.skipped_updates += 1
+            self.log.warning(
+                "AMP skipped optimizer update at global step %d.", self.global_step
+            )
 
         return {
-            "loss": total_loss / accum,
+            "loss": float(total_loss.item()) / accum,
             "tokens": tokens,
             "grad_norm": grad_norm_value,
             "lr": lr,
-            "skipped": False,
+            "skipped": not did_update,
         }
 
     # ------------------------------------------------------------------ loop
@@ -266,7 +365,6 @@ class Trainer:
         config = self.config.training
         started = time.time()
         val_loss = None
-        steps_without_improvement = 0
         resumed = self._resume_checkpoint is not None
 
         self.log.info(
@@ -280,7 +378,16 @@ class Trainer:
             self.completed = True
 
         if self.global_step == 0:
-            self._validate_and_record(initial=True)
+            val_loss = self._validate_and_record(initial=True)
+            self.best_val_loss = val_loss
+            if config.save_best:
+                self.checkpoints.save(
+                    self.model, self.optimizer, self.scaler,
+                    self._run_config_record(), self.global_step,
+                    self.optimizer_steps, self.epoch,
+                    self.best_val_loss, False, kind="best",
+                    extra_state=self._checkpoint_extra_state(),
+                )
 
         while self.global_step < config.max_steps and not self.completed:
             step_started = time.time()
@@ -308,48 +415,72 @@ class Trainer:
                     grad_text, record["tokens_per_second"],
                 )
 
-            if (
+            is_validation_step = (
                 self.global_step % config.val_interval == 0
                 or self.global_step == config.max_steps
-            ):
+            )
+            is_best = False
+            if is_validation_step:
                 val_loss = self._validate_and_record()
-                is_best = val_loss < self.best_val_loss
+                is_best = val_loss < (self.best_val_loss - config.early_stopping_min_delta)
                 if is_best:
                     self.best_val_loss = val_loss
-                    steps_without_improvement = 0
+                    self.steps_without_improvement = 0
                 else:
-                    steps_without_improvement += 1
+                    self.steps_without_improvement += 1
 
-                self.checkpoints.save(
-                    self.model, self.optimizer, self.scaler,
-                    self._run_config_record(), self.global_step,
-                    self.optimizer_steps, self.epoch,
-                    self.best_val_loss, False, kind="latest",
-                )
                 if config.save_best and is_best:
                     self.checkpoints.save(
                         self.model, self.optimizer, self.scaler,
                         self._run_config_record(), self.global_step,
                         self.optimizer_steps, self.epoch,
                         self.best_val_loss, False, kind="best",
+                        extra_state=self._checkpoint_extra_state(),
                     )
 
-                if (
-                    config.early_stopping_patience > 0
-                    and steps_without_improvement >= config.early_stopping_patience
-                ):
-                    self.log.info(
-                        "Early stopping at step %d (no improvement for %d validations).",
-                        self.global_step, steps_without_improvement,
-                    )
-                    break
+            should_checkpoint = (
+                config.ckpt_interval > 0
+                and self.global_step % config.ckpt_interval == 0
+            ) or self.global_step == config.max_steps or is_validation_step
+            if should_checkpoint:
+                self.checkpoints.save(
+                    self.model, self.optimizer, self.scaler,
+                    self._run_config_record(), self.global_step,
+                    self.optimizer_steps, self.epoch,
+                    self.best_val_loss, False, kind="latest",
+                    extra_state=self._checkpoint_extra_state(),
+                )
+
+            if (
+                config.early_stopping_patience > 0
+                and self.steps_without_improvement >= config.early_stopping_patience
+                and is_validation_step
+            ):
+                self.log.info(
+                    "Early stopping at step %d (no improvement for %d validations).",
+                    self.global_step, self.steps_without_improvement,
+                )
+                break
 
         self.completed = True
+        self.checkpoints.save(
+            self.model, self.optimizer, self.scaler,
+            self._run_config_record(), self.global_step,
+            self.optimizer_steps, self.epoch,
+            self.best_val_loss, True, kind="latest",
+            extra_state=self._checkpoint_extra_state(),
+        )
         elapsed = time.time() - started
         summary = self.build_summary(elapsed, val_loss)
         write_json_atomic(summary, self.run_dir / "summary.json")
         self.log.info("Training complete in %.1fs. Summary written.", elapsed)
         return summary
+
+    def _checkpoint_extra_state(self) -> dict:
+        return {
+            "steps_without_improvement": self.steps_without_improvement,
+            "batches_in_epoch": self.batches_in_epoch,
+        }
 
     def _run_config_record(self) -> dict:
         record = self.config.to_dict()

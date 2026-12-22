@@ -15,12 +15,13 @@ requested (pure loss/parameter work does not need it).
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 
 logger = logging.getLogger("jamshid_lab.tokenization")
 
-DEFAULT_TOKENIZER_DIR = (
-    r"E:\Project\Jamshid\laboratory\tokenizer\v0.1\models\Jamshid_v0.0.2_8k"
+DEFAULT_TOKENIZER_DIR = os.environ.get(
+    "JAMSHID_TOKENIZER_DIR", "tokenizer/models/Jamshid_v0.0.2_8k"
 )
 
 
@@ -31,8 +32,8 @@ class TokenizerUnavailableError(RuntimeError):
 class HekmatTokenizerAdapter:
     """Thin, uniform wrapper around HekmatTokenizer."""
 
-    def __init__(self, model_dir: str | Path = DEFAULT_TOKENIZER_DIR):
-        model_dir = Path(model_dir)
+    def __init__(self, model_dir: str | Path | None = None):
+        model_dir = Path(model_dir or DEFAULT_TOKENIZER_DIR).expanduser()
         primary = model_dir / "hekmat.htok"
         if not model_dir.exists():
             raise TokenizerUnavailableError(

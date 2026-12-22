@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import logging
 import os
+import tempfile
 from pathlib import Path
 
 import torch
@@ -46,6 +47,8 @@ class CheckpointManager:
 
     def __init__(self, run_dir: str | Path, keep_last_k: int = 2,
                  save_best: bool = True):
+        if keep_last_k < 0:
+            raise ValueError("keep_last_k must be non-negative")
         self.run_dir = Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.keep_last_k = keep_last_k
@@ -53,9 +56,17 @@ class CheckpointManager:
         self._rolling: list[Path] = sorted(self.run_dir.glob("step_*.pt"))
 
     def _atomic_save(self, payload: dict, path: Path) -> None:
-        tmp = path.with_name(path.name + ".tmp")
-        torch.save(payload, tmp)
-        os.replace(tmp, path)
+        # Unique temporary file avoids collisions between concurrent writers.
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+        )
+        os.close(fd)
+        tmp = Path(tmp_name)
+        try:
+            torch.save(payload, tmp)
+            os.replace(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
     def save(
         self,
@@ -69,6 +80,7 @@ class CheckpointManager:
         best_val_loss: float,
         completed: bool,
         kind: str = "latest",
+        extra_state: dict | None = None,
     ) -> Path:
         payload = {
             "version": CHECKPOINT_VERSION,
@@ -84,6 +96,7 @@ class CheckpointManager:
             "optimizer": optimizer.state_dict(),
             "scaler": scaler.state_dict() if scaler is not None else None,
             "rng": capture_rng_state(),
+            "extra_state": extra_state or {},
         }
         if kind == "latest":
             path = self.run_dir / "latest.pt"
@@ -107,16 +120,53 @@ class CheckpointManager:
         return path
 
 
+def load_checkpoint_payload(
+    checkpoint_path: str | Path,
+    *,
+    trusted: bool = False,
+) -> dict:
+    """Load a checkpoint safely unless the caller explicitly trusts its source.
+
+    Version-3 checkpoints written by this release contain only tensors and
+    primitive metadata and therefore load with ``weights_only=True``. Older
+    checkpoints may pickle NumPy objects; loading those requires the explicit
+    ``trusted=True`` opt-in because pickle can execute arbitrary code.
+    """
+    checkpoint_path = Path(checkpoint_path)
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError(checkpoint_path)
+    try:
+        payload = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+    except Exception as exc:
+        if not trusted:
+            raise RuntimeError(
+                "Checkpoint is not compatible with safe weights-only loading. "
+                "Only set trusted=True for a checkpoint from a source you control."
+            ) from exc
+        logger.warning(
+            "Loading trusted checkpoint with pickle deserialization: %s",
+            checkpoint_path,
+        )
+        payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"Invalid checkpoint file: {checkpoint_path}")
+    return payload
+
+
 def load_for_resume(
     checkpoint_path: str | Path,
     model,
     optimizer=None,
     scaler=None,
     expect_config: dict | None = None,
+    trusted: bool = False,
+    checkpoint_data: dict | None = None,
 ) -> dict:
     """Load a v3 checkpoint into (model, optimizer[, scaler]) and restore RNG."""
-    checkpoint = torch.load(
-        checkpoint_path, map_location="cpu", weights_only=False
+    checkpoint = (
+        checkpoint_data
+        if checkpoint_data is not None
+        else load_checkpoint_payload(checkpoint_path, trusted=trusted)
     )
     if not isinstance(checkpoint, dict) or checkpoint.get("version") != CHECKPOINT_VERSION:
         raise RuntimeError(
@@ -144,12 +194,16 @@ def load_state_from_checkpoint(
     checkpoint_path: str | Path,
     model,
     strict: bool = True,
+    trusted: bool = False,
+    checkpoint_data: dict | None = None,
 ) -> dict:
     """Load model weights from a v3 (new) or v2 (legacy baseline) checkpoint."""
     checkpoint_path = Path(checkpoint_path)
-    if not checkpoint_path.exists():
-        raise FileNotFoundError(checkpoint_path)
-    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    checkpoint = (
+        checkpoint_data
+        if checkpoint_data is not None
+        else load_checkpoint_payload(checkpoint_path, trusted=trusted)
+    )
     if not isinstance(checkpoint, dict):
         raise RuntimeError(f"Invalid checkpoint file: {checkpoint_path}")
     version = checkpoint.get("version")

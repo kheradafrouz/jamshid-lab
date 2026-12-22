@@ -7,3 +7,6 @@ numpy>=1.26
 
 # Optional: test runner
 # pytest>=8.0
+
+# Python 3.10 TOML parser fallback
+tomli>=2; python_version < "3.11"

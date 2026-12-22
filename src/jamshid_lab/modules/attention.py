@@ -78,7 +78,6 @@ class GQAAttention(nn.Module):
     def _window_mask(self, seq_len: int, device, dtype) -> torch.Tensor | None:
         if self.window_size <= 0:
             return None
-        key = (seq_len, device, dtype)
         if self._mask_cache is None or (
             self._mask_cache.shape[-1] != seq_len
             or self._mask_cache.device != device
@@ -111,18 +110,29 @@ class GQAAttention(nn.Module):
         q = apply_rope(q, cos, sin)
         k = apply_rope(k, cos, sin)
 
+        # The additive mask must use the projected query dtype under autocast.
+        attn_mask = self._window_mask(seq_len, q.device, q.dtype)
+        attention_kwargs = {
+            "attn_mask": attn_mask,
+            "dropout_p": self.dropout if self.training else 0.0,
+            "is_causal": attn_mask is None,
+        }
         if self.n_kv_head != self.n_head:
-            repeat = self.n_head // self.n_kv_head
-            k = k.repeat_interleave(repeat, dim=1)
-            v = v.repeat_interleave(repeat, dim=1)
-
-        attn_mask = self._window_mask(seq_len, x.device, x.dtype)
-        out = F.scaled_dot_product_attention(
-            q, k, v,
-            attn_mask=attn_mask,
-            dropout_p=self.dropout if self.training else 0.0,
-            is_causal=attn_mask is None,
-        )
+            # Newer PyTorch SDPA kernels support GQA directly, avoiding the
+            # repeat_interleave allocation of expanded K/V tensors. Retain a
+            # compatible fallback for the project's torch>=2.1 baseline.
+            try:
+                out = F.scaled_dot_product_attention(
+                    q, k, v, enable_gqa=True, **attention_kwargs
+                )
+            except TypeError:  # enable_gqa is absent on older torch versions
+                repeat = self.n_head // self.n_kv_head
+                out = F.scaled_dot_product_attention(
+                    q, k.repeat_interleave(repeat, dim=1),
+                    v.repeat_interleave(repeat, dim=1), **attention_kwargs
+                )
+        else:
+            out = F.scaled_dot_product_attention(q, k, v, **attention_kwargs)
 
         out = out.transpose(1, 2).contiguous().view(batch, seq_len, self.d_model)
         return self.o_proj(out)
@@ -143,19 +153,11 @@ class GPT2Attention(nn.Module):
         self.c_proj = nn.Linear(n_embd, n_embd, bias=True)
         self.attn_dropout = nn.Dropout(dropout)
         self.resid_dropout = nn.Dropout(dropout)
-
-        causal_mask = torch.tril(
-            torch.ones(n_positions, n_positions, dtype=torch.bool)
-        )
-        self.register_buffer(
-            "causal_mask",
-            causal_mask.view(1, 1, n_positions, n_positions),
-            persistent=False,
-        )
+        self.n_positions = int(n_positions)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         batch_size, sequence_length, _ = x.shape
-        if sequence_length > self.causal_mask.size(-1):
+        if sequence_length > self.n_positions:
             raise ValueError("Sequence length exceeds maximum context length")
 
         q, k, v = self.c_attn(x).split(self.n_embd, dim=-1)

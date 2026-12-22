@@ -38,7 +38,10 @@ from jamshid_lab.models import (  # noqa: E402
     parameter_breakdown,
 )
 from jamshid_lab.tokenization import load_tokenizer  # noqa: E402
-from jamshid_lab.training import load_state_from_checkpoint  # noqa: E402
+from jamshid_lab.training import (  # noqa: E402
+    load_checkpoint_payload,
+    load_state_from_checkpoint,
+)
 from jamshid_lab.utils import (  # noqa: E402
     get_logger,
     make_autocast_context,
@@ -59,10 +62,16 @@ def main() -> None:
     parser.add_argument("--generate", action="store_true",
                         help="Add a text-generation sample (requires tokenizer)")
     parser.add_argument("--max-new-tokens", type=int, default=64)
+    parser.add_argument("--tokenizer-dir", default=None,
+                        help="Override the Hekmat tokenizer model directory")
     parser.add_argument("--prompt", default="")
     parser.add_argument("--benchmark", action="store_true",
                         help="Also run a throughput benchmark")
     parser.add_argument("--device", default="auto")
+    parser.add_argument("--dataset-dir", default=None,
+                        help="Override the tokenized dataset directory")
+    parser.add_argument("--trust-checkpoint", action="store_true",
+                        help="Allow pickle loading for a checkpoint from a source you trust")
     parser.add_argument("--output", default=None, help="JSON output path")
     args = parser.parse_args()
 
@@ -74,7 +83,9 @@ def main() -> None:
     log = get_logger("jamshid_lab.scripts.evaluate")
 
     # --- build the model from checkpoint metadata -------------------------
-    raw = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    raw = load_checkpoint_payload(
+        checkpoint_path, trusted=args.trust_checkpoint
+    )
     version = raw.get("version")
     if version == 3:
         architecture = raw["architecture"]
@@ -88,7 +99,9 @@ def main() -> None:
 
     info = get_architecture_info(architecture)
     model = create_model(model_config)
-    metadata = load_state_from_checkpoint(checkpoint_path, model, strict=True)
+    metadata = load_state_from_checkpoint(
+        checkpoint_path, model, strict=True, checkpoint_data=raw
+    )
     model.to(device)
     model.eval()
     log.info(
@@ -101,9 +114,15 @@ def main() -> None:
     autocast = make_autocast_context(precision, device)
 
     # --- data ---------------------------------------------------------------
-    data_config = DataConfig()
-    if model_config.context_length:
-        data_config.context_length = model_config.context_length
+    saved_data_config = raw.get("run_config", {}).get("data", {})
+    if not isinstance(saved_data_config, dict):
+        saved_data_config = {}
+    data_config = DataConfig(**saved_data_config)
+    if args.dataset_dir:
+        data_config.dataset_dir = args.dataset_dir
+    # Keep the saved data context intact here; build_dataloaders receives
+    # the model context explicitly and adapts an automatic stride safely.
+    data_config.resolve()
     loaders = build_dataloaders(data_config, context_length=model_config.context_length)
     if args.split not in loaders:
         raise SystemExit(f"Split {args.split!r} not available.")
@@ -142,7 +161,7 @@ def main() -> None:
         )
 
     if args.generate:
-        tokenizer = load_tokenizer()
+        tokenizer = load_tokenizer(args.tokenizer_dir)
         generation = generate_text(
             model, tokenizer,
             prompt=args.prompt or eval_config.generation_prompt,

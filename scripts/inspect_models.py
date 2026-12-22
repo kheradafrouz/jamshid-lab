@@ -32,7 +32,10 @@ LAB_ROOT = Path(__file__).resolve().parent.parent
 def load_arch_config(key: str) -> ModelConfig:
     path = LAB_ROOT / "configs" / "architectures" / f"{key}.toml"
     with path.open("rb") as handle:
-        import tomllib
+        try:
+            import tomllib
+        except ModuleNotFoundError:  # Python 3.10
+            import tomli as tomllib
 
         data = tomllib.load(handle)
     return ModelConfig.from_dict({**data.get("model", {}),
