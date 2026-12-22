@@ -24,14 +24,10 @@ class CausalDepthwiseConv1d(nn.Module):
     layer never accesses future tokens. Operates on [B, T, D] inputs.
     """
 
-    def __init__(self, channels: int, kernel_size: int):
+    def __init__(self, channels: int, kernel_size: int, bias: bool = True):
         super().__init__()
         if kernel_size <= 0:
             raise ValueError("kernel_size must be positive")
-        if kernel_size % 2 == 0 and kernel_size > 1:
-            # Even kernels are allowed (Mamba uses kernel 4) as long as the
-            # padding rule above is honored; kept informational only.
-            pass
         self.channels = channels
         self.kernel_size = kernel_size
         self.conv = nn.Conv1d(
@@ -39,7 +35,7 @@ class CausalDepthwiseConv1d(nn.Module):
             channels,
             kernel_size=kernel_size,
             groups=channels,
-            bias=True,
+            bias=bias,
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

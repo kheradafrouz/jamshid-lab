@@ -183,7 +183,7 @@ class ModelConfig:
         if self.layer_schedule:
             allowed_ops = {
                 "conv", "sliding_attention", "full_attention", "gqa", "mamba",
-                "deltanet", "retnet", "dualpath",
+                "deltanet", "retnet", "dualpath", "gqa_window", "gqa_global",
             }
             unknown_ops = set(self.layer_schedule) - allowed_ops
             if unknown_ops:
