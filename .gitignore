@@ -22,3 +22,6 @@ chat_template.jinja
 # Python generated files
 __pycache__/
 *.py[cod]
+*.egg-info/
+**/.benchmarks/
+**/.pytest_cache/

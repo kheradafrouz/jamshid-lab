@@ -60,7 +60,6 @@ def run_validation(model, loader, device, autocast_context,
     return evaluate_loss(model, loader, device, autocast_context, max_batches)
 
 
-@torch.no_grad()
 def throughput_benchmark(
     model,
     device,

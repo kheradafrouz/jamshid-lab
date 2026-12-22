@@ -49,7 +49,7 @@ def main() -> None:
     parser.add_argument("--arch", default="all",
                         help="Architecture key or 'all'")
     parser.add_argument("--seq-len", type=int, default=512)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=24)
     parser.add_argument("--measure-steps", type=int, default=20)
     parser.add_argument("--warmup-steps", type=int, default=5)
     parser.add_argument("--device", default="auto")
