@@ -155,14 +155,15 @@ def parameter_breakdown(model: nn.Module) -> dict[str, int]:
             owner = name.rsplit(".core.", 1)[0] + ".core"
             group = owner_group.get(owner, "core")
         elif ".operator." in name:
-            group = "sequence operator"
+            owner = name.rsplit(".operator.", 1)[0] + ".operator"
+            group = owner_group.get(owner, "sequence operator")
         elif ".attn." in name or ".attention." in name:
             group = "attention"
         elif ".ffn." in name:
             group = "feedforward"
         elif ".merge_proj" in name:
             group = "gating (dual-path merge)"
-        elif ".norm" in name or ".ln_" in name:
+        elif "norm" in name.lower() or ".ln_" in name:
             group = "normalization"
         elif ".dwconv." in name:
             group = "convolution"

@@ -39,6 +39,8 @@ def test_available_models_include_base_and_letters():
 def test_legacy_aliases_resolve():
     assert resolve_architecture_name("gpt2") == "baseline"
     assert resolve_architecture_name("model_a") == "mamba_gqa"
+    assert get_architecture_info("model_g").key == "gated_conv_hybrid"
+    assert get_architecture_info("model_h").key == "lfm3"
     with pytest.raises(ArchitectureRegistryError):
         get_architecture_info("does_not_exist")
 

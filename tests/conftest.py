@@ -22,7 +22,7 @@ from core.config.base import ModelConfig  # noqa: E402
 
 ARCHITECTURE_KEYS = [
     "baseline", "mamba_gqa", "deltanet_gqa_mamba", "conv_mamba_gqa",
-    "retnet_mamba", "pure_mamba", "dpgm_hybrid",
+    "retnet_mamba", "pure_mamba", "dpgm_hybrid", "gated_conv_hybrid", "lfm3",
 ]
 
 
@@ -37,6 +37,17 @@ _LAYER_MAP = {
     "pure_mamba": {},
     "dpgm_hybrid": {"gqa_layers": [3, 5], "mamba_layers": [1],
                     "dualpath_layers": [0, 2, 4]},
+    "gated_conv_hybrid": {"layer_schedule": [
+        "conv", "conv", "sliding_attention", "conv", "sliding_attention",
+        "full_attention",
+    ]},
+    "lfm3": {"layer_schedule": [
+        "conv", "conv", "full_attention", "conv", "sliding_attention",
+        "full_attention",
+    ], "conv_kernel": 7, "conv_bias": False, "use_sandwich_norm": True,
+        "qk_norm": True, "attn_gate": True, "partial_rotary_factor": 0.5,
+        "global_rope_theta": 1000000.0, "sliding_rope_theta": 10000.0,
+        "rms_norm_epsilon": 1e-5, "norm_type": "rmsnorm"},
 }
 
 
@@ -55,6 +66,7 @@ def tiny_model_config(architecture: str, **overrides) -> ModelConfig:
         ffn_type="swiglu",
         ffn_hidden=96,
         norm_type="rmsnorm" if architecture != "baseline" else "layernorm",
+        head_dim=16 if architecture == "lfm3" else 0,
         weight_tying=True,
         mamba_d_state=8,
         mamba_d_conv=4,

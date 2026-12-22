@@ -33,6 +33,8 @@ EXPECTED_COMPOSITION = {
     "retnet_mamba": {"retnet": 4, "mamba": 2},
     "pure_mamba": {"mamba": 6},
     "dpgm_hybrid": {"dualpath": 3, "gqa": 2, "mamba": 1},
+    "gated_conv_hybrid": {"conv": 3, "gqa": 3},
+    "lfm3": {"conv": 3, "sliding_attention": 1, "full_attention": 2},
 }
 
 
