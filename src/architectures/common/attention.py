@@ -69,9 +69,12 @@ class GQAAttention(nn.Module):
             or self._cache[0].shape[0] < seq_len
             or self._cache[0].device != device
         ):
-            self._cache = build_rope_cache(
-                self._n_positions, self.head_dim, self.rope_theta, device=device
-            )
+            # Build caches outside torch.inference_mode so they stay usable
+            # during later autograd-enabled training passes.
+            with torch.inference_mode(False):
+                self._cache = build_rope_cache(
+                    self._n_positions, self.head_dim, self.rope_theta, device=device
+                )
         cos, sin = self._cache
         return cos[:seq_len].to(dtype), sin[:seq_len].to(dtype)
 
@@ -83,12 +86,13 @@ class GQAAttention(nn.Module):
             or self._mask_cache.device != device
             or self._mask_cache.dtype != dtype
         ):
-            positions = torch.arange(seq_len, device=device)
-            diff = positions.view(-1, 1) - positions.view(1, -1)  # q - k
-            allowed = (diff >= 0) & (diff < self.window_size)
-            mask = torch.zeros(seq_len, seq_len, dtype=dtype, device=device)
-            mask = mask.masked_fill(~allowed, float("-inf"))
-            self._mask_cache = mask
+            with torch.inference_mode(False):
+                positions = torch.arange(seq_len, device=device)
+                diff = positions.view(-1, 1) - positions.view(1, -1)  # q - k
+                allowed = (diff >= 0) & (diff < self.window_size)
+                mask = torch.zeros(seq_len, seq_len, dtype=dtype, device=device)
+                mask = mask.masked_fill(~allowed, float("-inf"))
+                self._mask_cache = mask
         return self._mask_cache
 
     # -- forward -----------------------------------------------------------

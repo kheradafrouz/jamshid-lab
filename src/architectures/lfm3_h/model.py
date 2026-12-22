@@ -179,14 +179,15 @@ class LFM3Attention(nn.Module):
         cached = self._mask_cache.get(key)
         if cached is not None:
             return cached
-        q_pos = torch.arange(q_offset, q_offset + q_len, device=device).view(-1, 1)
-        k_pos = torch.arange(k_offset, k_offset + k_len, device=device).view(1, -1)
-        allowed = k_pos <= q_pos
-        if self.window_size > 0:
-            allowed = allowed & ((q_pos - k_pos) < self.window_size)
-        mask = torch.zeros(q_len, k_len, device=device, dtype=dtype)
-        mask = mask.masked_fill(~allowed, float("-inf"))
-        self._mask_cache[key] = mask
+        with torch.inference_mode(False):
+            q_pos = torch.arange(q_offset, q_offset + q_len, device=device).view(-1, 1)
+            k_pos = torch.arange(k_offset, k_offset + k_len, device=device).view(1, -1)
+            allowed = k_pos <= q_pos
+            if self.window_size > 0:
+                allowed = allowed & ((q_pos - k_pos) < self.window_size)
+            mask = torch.zeros(q_len, k_len, device=device, dtype=dtype)
+            mask = mask.masked_fill(~allowed, float("-inf"))
+            self._mask_cache[key] = mask
         return mask
 
     # -- forward -------------------------------------------------------------
