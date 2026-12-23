@@ -69,11 +69,11 @@ class HekmatTokenizerAdapter:
     # -- API ----------------------------------------------------------------
 
     def encode(self, text: str) -> list[int]:
-        return list(self._tokenizer.encode(text).ids)
+        return list(self._tokenizer.encode(text))
 
     def encode_batch(self, texts: list[str]) -> list[list[int]]:
         encodings = self._tokenizer.encode_batch(list(texts))
-        return [list(enc.ids) for enc in encodings]
+        return [list(enc) for enc in encodings]
 
     def decode(self, ids: list[int]) -> str:
         return self._tokenizer.decode([int(i) for i in ids])

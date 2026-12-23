@@ -1,6 +1,6 @@
 # Final Engineering Report — Jamshid Lab
 
-Date: 2026-12-22 · Branch: `freebuff/98e9e92df598b22a6f0cd7a0` ·
+Date: 2026-12-22 · Branch: `overhaul/v0.0.1` ·
 Baseline before cleanup: `cbec4e0` ("mess project!")
 
 This report distinguishes **completed and verified work** from **unmeasured or

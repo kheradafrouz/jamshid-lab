@@ -1,8 +1,7 @@
 # Jamshid Lab
 
 A compact, reproducible language-model research laboratory. It contains nine
-small autoregressive architectures (**Base, Models A–F, Model G, Model H /
-LFM3**), one shared configuration/registry layer, one shared training engine,
+small autoregressive architectures (**Base, Models A–H**), one shared configuration/registry layer, one shared training engine,
 and unified pilot, evaluation, checkpointing and benchmarking tools. Every
 model is kept at or below **12,000,000 total parameters** (tied weights
 counted once).
@@ -10,25 +9,11 @@ counted once).
 [فارسی](README.fa.md) · [Documentation index](docs/README.md) ·
 [Final engineering report](docs/reports/final_report.md)
 
+**This overhaul has made with AI**
+
 ---
 
-## 1. Research objective
-
-- Keep all earlier architectures (Base and A–F) intact, understood and
-  tested inside one laboratory.
-- Replace scattered scripts and hard-coded model code with a configuration
-  and architecture registry: models are selected by TOML files, not by
-  editing Python.
-- Provide one trusted, optimized central engine for training, pilot runs,
-  evaluation, checkpointing and benchmarking.
-- Design **Model G** from evidence already present in the repository, stated
-  explicitly as a falsifiable hypothesis.
-- Implement **Model H** faithfully as the LFM3 text backbone, scaled down to
-  the strict 12M-parameter budget.
-- Record every important result together with its model configuration and
-  hardware/software environment.
-
-## 2. Model catalog
+## 1. Model catalog
 
 Exact parameter counts at the production configuration (`configs/models/*.toml`,
 vocab 8192, context 512, tied embeddings). All are well below the 12M ceiling.
@@ -61,7 +46,7 @@ the total parameter count (counting tied weights once) and raises
 `tests/conftest.py` and `tests/test_architecture.py` check every registered
 architecture.
 
-## 3. Laboratory architecture
+## 2. Laboratory architecture
 
 ```mermaid
 flowchart LR
@@ -95,7 +80,7 @@ flowchart TD
     G --> I["comparison + charts (optional)"]
 ```
 
-## 4. Repository layout
+## 3. Repository layout
 
 ```
 configs/
@@ -122,7 +107,7 @@ archive/           # archived corpus/tokenizer project and legacy material
 results/           # measured CPU benchmarks, experiment runs and reports
 ```
 
-## 5. Installation
+## 4. Installation
 
 ```bash
 python3 -m venv .venv
@@ -136,7 +121,7 @@ PyTorch 2.16.0+cpu, NumPy 2.5.5, pytest 9.2.0). CUDA is optional; `device =
 "auto"` selects CUDA when available, else CPU. Python 3.10 installs `tomli`
 as a TOML parser fallback.
 
-## 6. Quick start
+## 5. Quick start
 
 All commands below run from the repository root.
 
@@ -185,7 +170,7 @@ python3 scripts/prepare_data.py --dataset-dir /path/to/tokenized_data
 
 **No tokenized corpus, tokenizer assets, trained checkpoints or historical
 training curves are present in this repository**, so real-corpus quality
-comparisons could not be run here. See [Limitations](#10-limitations-and-known-gaps).
+comparisons could not be run here. See
 
 ### Evaluation
 
@@ -234,32 +219,11 @@ Aliases: `scripts/benchmark_suite.py` (performance benchmark) and
 python3 -m pytest -q
 ```
 
-## 7. Measured results in this repository
-
-All numbers below were measured on this CPU-only machine and are stored with
-their full configuration, environment snapshot, JSON, CSV, Markdown reports,
-SVG charts and chart data.
-
-- **Performance benchmark, all 9 models, CPU fp32, batch 2 × 32 tokens:**
-  [`results/benchmarks/bench_20261222T161330Z/`](results/benchmarks/bench_20261222T161330Z/report.md)
-  (charts in `charts/`). Example: Model G reaches the highest inference
-  throughput (about 2600 tok/s) and Model H about 1800 tok/s; the recurrent
-  models A/B/D/E are slower per token on CPU (e.g. E about 247 tok/s) because
-  their exact scans are Python loops.
-- **Synthetic training smoke comparison, all 9 models, 5 steps, batch 4 ×
-  32 tokens, vocab 256:** [`results/experiments/training_compare_smoke/`](results/experiments/training_compare_smoke/comparison_report.md).
-  All 9 models completed forward/backward/validation and checkpointing. This
-  is a **plumbing smoke test**, not a quality comparison: 5 steps on random
-  synthetic data cannot rank architectures, and model parameter counts differ
-  from production because the synthetic vocabulary is 256.
-- **Link budget fields:** GPU CUDA memory fields are `null` on CPU and are
-  reported as `n/a (CPU)`; GPU paths exist but are unverified here.
-
 See [Benchmarking](docs/benchmarks/benchmarking.md) and
 [Experiments & results](docs/experiments/results.md) for methods,
 interpretation and historical evidence.
 
-## 8. Model highlights
+## 6. Model highlights
 
 - **Base** — GPT-2 baseline: 12 blocks, learned absolute positions, LayerNorm,
   GELU MLP. Keeps legacy parameter names for checkpoint loading.
@@ -289,7 +253,7 @@ flowchart LR
     end
 ```
 
-## 9. Adding a model
+## 7. Adding a model
 
 - **Variant of an existing architecture** (different depth, width, schedule,
   kernel size, window, FFN size, etc.): add or edit a TOML file under
@@ -304,26 +268,7 @@ flowchart LR
 See the [Laboratory guide](docs/guides/laboratory_guide.md) for the full
 lifecycle and a worked example.
 
-## 10. Limitations and known gaps
-
-- **No real corpus, tokenizer files, checkpoints or historical training
-  curves** exist in the repository. Real-corpus training/pilot quality
-  comparisons are therefore **not measured**; only synthetic smoke training
-  and CPU performance/system checks are measured.
-- **No GPU/CUDA** was available. CUDA memory accounting, autocast/bf16 and GPU
-  throughput are implemented but were not measured; only CPU fp32 benchmark
-  numbers are reported here.
-- **Model G** is a hypothesis derived from architectural/evidence analysis, not
-  a proven improvement; its quality must be tested on the real corpus.
-- **Model H** is a faithful LFM3 *architecture scaled to 12M*, not the 1.7B
-  checkpoint.
-- Benchmark measurements are a single CPU process with two measurement
-  iterations (after one warmup), so fine-grained throughput differences are
-  noisy; use `--repetitions`/`--iterations` for publication-quality numbers.
-- The legacy corpus/tokenizer production pipeline is archived under
-  `archive/`; it is not part of the active package.
-
-## 11. Documentation
+## 8. Documentation
 
 - [Documentation index](docs/README.md) (English + Persian)
 - [Architecture docs](docs/architectures/model_h_lfm3.md)
@@ -336,6 +281,6 @@ lifecycle and a worked example.
   [معماری‌ها](docs/fa/architectures_fa.md), [آموزش و ارزیابی](docs/fa/training_fa.md),
   [بنچمارک](docs/fa/benchmarking_fa.md).
 
-## 12. License
+## License
 
 See [LICENSE](LICENSE).
