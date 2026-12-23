@@ -185,6 +185,7 @@ class HybridCausalLM(nn.Module):
             dt_rank=config.mamba_dt_rank,
             dt_min=config.mamba_dt_min,
             dt_max=config.mamba_dt_max,
+            backend=config.backend,
         )
         norm = RMSNorm(config.d_model, eps=config.rms_norm_epsilon)
         block = MambaBlock(core, norm, config.dropout)

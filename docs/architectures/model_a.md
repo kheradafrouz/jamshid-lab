@@ -18,12 +18,6 @@ mixer and every fourth layer supplies exact token interaction.
 - Mamba parameters: `d_state = 64`, `d_conv = 4`, `dt_rank = 16`,
   `expand = 2`.
 
-## Implementation notes
-
-The Mamba S6 scan is implemented as an exact Python time-step loop (no fused
-CUDA kernel in this repository). It is numerically tested and causal, but
-slower per token on CPU than parallel convolution (see measured results).
-
 ## References
 
 Gu & Dao 2023 (Mamba); Ainslie et al. 2023 (GQA); Su et al. 2021 (RoPE).

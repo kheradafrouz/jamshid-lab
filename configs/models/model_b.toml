@@ -29,3 +29,5 @@ mamba_d_state = 32
 mamba_d_conv = 4
 mamba_dt_rank = 16
 mamba_expand = 2
+
+backend = "triton"

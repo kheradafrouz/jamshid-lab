@@ -22,3 +22,5 @@ data/*
 /results/experiments/*
 !/results/experiments/training_compare_smoke/
 !/results/experiments/training_compare_smoke/**
+
+/results/reports/triton

@@ -42,6 +42,11 @@ class ModelConfig:
     # | retnet_mamba | pure_mamba | dpgm_hybrid
     architecture: str = "baseline"
 
+    # Execution backend
+    # torch = native PyTorch implementation
+    # triton = Triton-accelerated implementation
+    backend: str = "torch"
+
     # Global shape
     vocab_size: int = 8192
     context_length: int = 512
@@ -150,6 +155,16 @@ class ModelConfig:
         )
         if not all(math.isfinite(float(value)) for value in numeric_values):
             raise ValueError("Model floating-point settings must be finite")
+        
+        # Backend validation
+        allowed_backends = {"torch", "triton"}
+
+        if self.backend not in allowed_backends:
+            raise ValueError(
+                f"Unknown backend: {self.backend!r}. "
+                f"Supported backends: {sorted(allowed_backends)}"
+            )
+        
         if self.vocab_size < 2:
             raise ValueError("vocab_size must be at least 2")
         if self.context_length <= 0 or self.context_length > 1_000_000:

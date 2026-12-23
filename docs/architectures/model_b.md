@@ -19,12 +19,6 @@ number of softmax GQA layers.
 - Gated DeltaNet: 4 heads, `head_dim = 64`; exact recurrence with decay/update
   gates. Mamba: `d_state = 32`, `d_conv = 4`, `dt_rank = 16`, `expand = 2`.
 
-## Implementation notes
-
-Exact Python recurrence loops are used. Correctness, causality and
-incremental-vs-full agreement are covered by the architecture/causality tests.
-Performance is CPU-bound by the Python loop; see benchmark results.
-
 ## References
 
 Yang et al. 2024 (Gated Delta Networks); Schlag et al. 2021 (Fast Weight

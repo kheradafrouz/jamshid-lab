@@ -28,3 +28,5 @@ mamba_dt_rank = 16
 mamba_expand = 2
 mamba_dt_min = 0.001
 mamba_dt_max = 0.1
+
+backend = "triton"
